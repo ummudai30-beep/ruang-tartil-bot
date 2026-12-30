@@ -1,0 +1,37 @@
+name: "0. Bot Telegram"
+
+on:
+  schedule:
+    # Bot aktif ~5,5 jam per giliran. Jadwal baru tiap 5 jam, jadi giliran
+    # berikutnya menunggu di antrean dan langsung menyambung: bot aktif 24 jam.
+    - cron: "0 */5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: telegram-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Jalankan bot Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOT_MAX_MINUTES: "330"
+        run: node bot/index.js

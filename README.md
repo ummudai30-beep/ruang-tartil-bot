@@ -1,0 +1,235 @@
+# Mesin Konten Otomatis Instagram Ruang Tartil
+
+Semua berjalan otomatis di GitHub. Anda mengendalikannya lewat Telegram.
+
+Alurnya:
+
+1. **🧠 Tim perencana** memilih ide konten baru (tajwid, makhraj, adab, tips tartil) memakai AI.
+2. **✍️ Tim editor** merapikan poin, menulis caption, hashtag, dan kalimat untuk cerita (story).
+3. **🎨 Tim render di GitHub** membuat bahan postingan sesuai mode: gambar biasa (single), carousel (beberapa slide), motion (video pendek 5 detik), atau **cerita** (video ±15 detik dengan narasi suara). Cerita juga dibuat otomatis.
+
+Ingin memakai poster atau desain sendiri? **Kirim fotonya ke bot Telegram** (boleh sekaligus dengan caption). Sistem menyimpan foto, membuat versi feed dan cerita, lalu mengirim pratinjau.
+4. **📲 Bot Telegram** mengirim pratinjau dengan tombol **Setujui & jadwalkan**, **Revisi**, **Tolak**.
+5. **🚀 Penjadwal** mengunggah feed ke slot kosong berikutnya (jam bisa diatur lewat `/jam`, bawaan **07.00, 13.00, 19.00 WIB**, dengan geseran acak ±12 menit) dan cerita (story) **30 menit setelah feed**.
+6. Bot mengabarkan hasilnya ke Telegram.
+
+Semua berjalan sendiri setiap hari: perencana otomatis membuat **3 konten per hari (2 konten gambar + 1 video cerita)**. Anda hanya perlu menekan tombol setujui di Telegram.
+
+## Isi folder
+
+| File | Fungsi |
+| --- | --- |
+| `bot/index.js` | Bot Telegram: perintah dan tombol persetujuan |
+| `lib/ai.js` | Otak tim perencana dan editor (AI) |
+| `lib/render.js` | Menggambar feed dan cerita (mode single) |
+| `lib/carousel.js` | Menggambar slide carousel (sampul, 1 poin per slide, penutup) |
+| `lib/motion.js` | Membuat video pendek MP4 untuk reel dan cerita (mode motion) |
+| `lib/motion-story.js` | Membuat video motion cerita bernarasi suara (mode cerita) |
+| `lib/photo.js` | Mengolah foto kiriman pengguna menjadi feed (1080×1080) dan cerita (1080×1920) |
+| `lib/telegram.js`, `lib/github.js`, `lib/common.js` | Pembantu Telegram, GitHub, dan data |
+| `scripts/plan.js` | Menjalankan perencana + editor, menyimpan ke antrean |
+| `scripts/render.js` | Membuat bahan postingan untuk 1 konten sesuai mode |
+| `scripts/notify-review.js` | Mengirim pratinjau ke Telegram |
+| `scripts/publish-due.js` | Mengunggah feed/cerita yang sudah jatuh tempo |
+| `content/posts.json` | Info akun (handle, nomor WA) + 18 konten cadangan |
+| `content/queue.json` | Antrean konten dan statusnya |
+| `content/uploads/` | Foto kiriman Anda dari Telegram (dibuat otomatis) |
+| `content/settings.json` | Mode postingan aktif, nama akun & nomor WA, jadwal posting, dan pengaturan API AI dari bot (kunci terenkripsi) |
+| `.github/workflows/` | Jadwal otomatis di GitHub (4 workflow) |
+
+## Bagian otomatis di GitHub
+
+| Workflow | Kapan jalan | Tugas |
+| --- | --- | --- |
+| `0. Bot Telegram` | tiap 5 jam, aktif 24 jam | Giliran bot hidup ±5,5 jam; jadwal berikutnya menunggu lalu menyambung |
+| `1. Perencana & Editor` | 3x sehari: 05.00, 11.00, 17.00 WIB | Membuat ide baru (2 gambar + 1 video cerita), lalu meminta tim render |
+| `2. Tim Render (GitHub)` | dipicu oleh workflow 1 | Membuat gambar / slide / video + cerita, mengirim pratinjau |
+| `3. Penjadwal Feed & Cerita` | tiap 15 menit | Mengunggah konten yang waktunya sudah tiba |
+
+Bot Telegram aktif **24 jam** setiap hari, termasuk akhir pekan. GitHub Actions gratis untuk repo Public, jadi tidak ada biaya. Kalau jadwal GitHub sedang sibuk, bot bisa mulai terlambat beberapa menit saja.
+
+## Persiapan (sekali saja)
+
+### 1. Buat bot Telegram
+
+1. Buka Telegram, cari **@BotFather**, kirim `/newbot`, ikuti langkahnya. Simpan **token** yang diberikan.
+2. Cari **@userinfobot**, kirim pesan apa saja. Simpan angka **Id** Anda (itu `TELEGRAM_CHAT_ID`).
+3. Buka chat dengan bot baru Anda, tekan **Start** (supaya bot boleh mengirim pesan ke Anda).
+
+### 2. Siapkan akun Instagram
+
+- Akun Instagram harus akun **Business** atau **Creator**, dan terhubung ke sebuah **Halaman Facebook**.
+- Buat aplikasi di [developers.facebook.com](https://developers.facebook.com) (tipe Business), tambahkan produk **Instagram Graph API**.
+- Buat token akses dengan izin `instagram_basic`, `instagram_content_publish`, `pages_show_list` (paling mudah lewat **Graph API Explorer**).
+- Ambil **IG User ID** dengan perintah `me/accounts` lalu `/{page-id}?fields=instagram_business_account`.
+- Token ini berlaku sekitar 60 hari. Perbarui sebelum kedaluwarsa.
+
+### 3. (Disarankan) Siapkan kunci AI
+
+Tanpa kunci AI, tim perencana dan editor memakai 18 konten cadangan di `content/posts.json` (lalu berulang). Dengan kunci AI, konten selalu baru dan bervariasi.
+
+Cara termudah: **tautkan API Gemini langsung dari bot Telegram** (lihat bagian "Tautkan API AI dari bot" di bawah). Bisa juga lewat Secrets repo: isi `AI_API_KEY`, `AI_MODEL`, `AI_BASE_URL` (dan `AI_API_KEY_2`, `AI_API_KEY_3` untuk cadangan). Sistem memakai API yang kompatibel dengan OpenAI.
+
+Untuk Gemini di Secrets repo:
+
+- `AI_BASE_URL` = `https://generativelanguage.googleapis.com/v1beta/openai`
+- `AI_MODEL` = `gemini-2.5-flash`
+- `AI_API_KEY` = kunci utama, `AI_API_KEY_2` dan `AI_API_KEY_3` = 2 kunci cadangan
+
+### 4. Unggah ke GitHub
+
+- Buat repo baru di GitHub, unggah semua isi folder ini. Repo harus **Public** karena Instagram mengambil gambar dari alamat publik repo.
+- Buka **Settings → Secrets and variables → Actions → New repository secret**, isi:
+
+| Nama | Wajib | Isi |
+| --- | --- | --- |
+| `TELEGRAM_BOT_TOKEN` | ya | Token dari @BotFather |
+| `TELEGRAM_CHAT_ID` | ya | ID chat Anda dari @userinfobot |
+| `IG_USER_ID` | ya | ID akun Instagram Business |
+| `IG_ACCESS_TOKEN` | ya | Token akses dari Meta |
+| `AI_API_KEY` | tidak | API key layanan AI (utama) |
+| `AI_API_KEY_2` | tidak | API key cadangan 1 |
+| `AI_API_KEY_3` | tidak | API key cadangan 2 |
+| `AI_MODEL` | tidak | Nama model / endpoint ID |
+| `AI_BASE_URL` | tidak | Alamat API AI, default BytePlus ModelArk |
+
+- Buka **Settings → Actions → General → Workflow permissions**, pilih **Read and write permissions**, lalu simpan. Ini dibutuhkan bot untuk mengubah antrean dan memicu workflow lain.
+
+### 5. Ubah info akun
+
+Di `content/posts.json`, bagian `config`: ganti nomor WhatsApp (`6281234567890` masih contoh), handle, tagline, dan kalimat ajakan.
+
+## Cara pakai
+
+Buka chat dengan bot Anda di Telegram:
+
+| Perintah | Fungsi |
+| --- | --- |
+| `/buat` | Buat konten baru sekarang juga, tidak perlu menunggu jadwal (boleh `/buat cerita`, `/buat carousel`, `/buat single`, `/buat motion`) |
+| `/mulai` | Sama dengan `/buat` memakai mode aktif |
+| `/mode` | Lihat atau ganti mode postingan (`single`, `carousel`, `motion`, `cerita`) |
+| `/akun` | Lihat atau ganti nama akun Instagram dan nomor WhatsApp, misalnya `/akun @namaakun 6281234567890` |
+| `/wa` | Ganti nomor WhatsApp saja, misalnya `/wa 6281234567890` |
+| `/jam` | Lihat atau ganti jam posting feed, misalnya `/jam 7 13 19` atau `/jam 7:30 13:00 19:30` |
+| `/jeda` | Lihat atau ganti jeda cerita setelah feed, misalnya `/jeda 30` (menit) |
+| `/acak` | Lihat atau ganti geseran jam acak, misalnya `/acak 12` (menit, 0 = mati) |
+| `/api` | Lihat status API AI, tautkan kunci Gemini + 2 cadangan, ganti model, atau hapus kunci |
+| `/antri` | Lihat antrean dan jadwal konten |
+| `/terbit` | Lihat konten yang sudah terbit |
+| `/bantuan` | Daftar perintah |
+
+Saat pratinjau masuk, tekan salah satu tombol:
+
+- **✅ Setujui & jadwalkan** — feed masuk slot kosong berikutnya sesuai jam di `/jam` (bawaan 07.00, 13.00, atau 19.00 WIB) dengan geseran acak, cerita terbit 30 menit setelah feed.
+- **🚀 Terbitkan sekarang** — feed dan cerita langsung diunggah ke Instagram saat itu juga, tanpa menunggu jam jadwal. Bila belum ada konten lain yang sedang diunggah, postingan biasanya terbit dalam 1–5 menit (video lebih lama karena diproses Instagram).
+- **✏️ Revisi** — tim editor memperbaiki konten, lalu pratinjau baru dikirim.
+- **❌ Tolak** — konten dibuang.
+
+Mau pakai poster atau desain sendiri? **Kirim foto ke bot Telegram.** Tulis caption di kolom pesan foto, lalu kirim. Sistem akan:
+
+1. Menyimpan foto ke `content/uploads/`.
+2. Membuat versi feed 1080×1080 dan cerita 1080×1920. Gambar asli tidak dipotong; sisa ruang diisi latar gelap dari gambar itu sendiri.
+3. Mengirim pratinjau dengan tombol Setujui / Revisi / Tolak, seperti konten lain.
+
+Poster juga bisa menjadi slide carousel:
+
+- **Kirim beberapa foto sekaligus (album).** Tiap foto menjadi satu slide (1080×1350) dengan urutan sesuai pilihan Anda. Carousel tetap dibuat walau mode aktif `single`.
+- **Mode aktif `carousel`, kirim 1 foto.** Foto menjadi slide 1, lalu sistem menambah slide penutup ajakan (handle, tagline, nomor WA) sebagai slide 2.
+- Cerita (story) memakai foto pertama.
+
+Catatan: kirim foto dalam satu pesan bersama caption. Format yang didukung: JPG, PNG, WebP (maksimal 10 MB). Foto juga bisa dikirim sebagai **File** agar resolusinya tidak dikompres Telegram.
+
+Mau uji tanpa menunggu jam 05.00? Jalankan **Actions → "1. Perencana & Editor" → Run workflow**.
+
+## Jadwal 3 konten sehari
+
+Perencana otomatis berjalan 3x sehari (05.00, 11.00, 17.00 WIB) dan membuat 2 konten gambar + 1 konten video `cerita`. Urutan giliran video berganti tiap hari (awal, tengah, akhir) supaya pola tidak selalu sama.
+
+Setelah Anda setujui, tiap konten mengisi slot feed kosong berikutnya sesuai jam di `/jam` (bawaan **07.00, 13.00, atau 19.00 WIB**). Cerita (story) terbit **30 menit setelah feed** (bisa diubah lewat `/jeda`). Bila slot hari ini sudah lewat atau terisi, konten masuk slot hari berikutnya.
+
+Jam posting tidak selalu tepat di menit yang sama: tiap slot digeser acak ±12 menit (bawaan, bisa diubah lewat `/acak`). Penjadwal GitHub memeriksa tiap 15 menit, jadi waktu terbit nyata jatuh di putaran 10–15 menit terdekat. Untuk variasi lebih, campur jam manual (`/jam`) dan kirim foto sendiri sesekali.
+
+Perintah `/buat` dan `/mulai` dari bot memakai mode aktif hasil `/mode` (tidak ikut pola otomatis). `/buat` bisa dipakai kapan saja tanpa menunggu jam perencana otomatis.
+
+Tombol **🚀 Terbitkan sekarang** di pratinjau mengabaikan jam jadwal: feed dan cerita langsung masuk antrean unggah saat tombol ditekan.
+
+## Ganti profil dan jadwal lewat bot
+
+Tanpa ubah kode, kirim perintah ini di chat bot:
+
+- `/akun` — lihat nama akun Instagram dan nomor WA yang dipakai sekarang.
+- `/akun @namaakun` — ganti nama akun saja.
+- `/akun @namaakun 6281234567890` — ganti nama akun dan nomor WA.
+- `/wa 6281234567890` — ganti nomor WA saja (boleh ditulis `0812...`, otomatis jadi `62812...`).
+- `/jam 7 13 19` — ganti jam feed (1–4 jam, WIB, boleh pakai menit seperti `7:30`).
+- `/jeda 30` — jeda cerita setelah feed (0–240 menit).
+- `/acak 12` — besar geseran jam acak (0–45 menit, 0 = mati).
+
+Nilai tersimpan di `content/settings.json` (field `profile` dan `schedule`) dan dipakai untuk konten baru berikutnya: tulisan di gambar, caption, dan video. Konten yang sudah terlanjur dijadwalkan tidak berubah jamnya; ubah jam lalu jadwalkan ulang atau tunggu konten berikutnya.
+
+## Tautkan API AI dari bot (Gemini + 2 kunci cadangan)
+
+Kirim perintah ini di chat bot (hanya bisa dari chat Anda sendiri):
+
+```
+/api gemini KUNCI1 KUNCI2 KUNCI3
+```
+
+- Kunci 1 dipakai utama. Kunci 2 dan 3 jadi cadangan.
+- Bila kunci utama gagal (misalnya kuota harian gratis habis), sistem otomatis mencoba kunci cadangan berikutnya.
+- Kunci disimpan **terenkripsi** di `content/settings.json` (kuncinya diturunkan dari `TELEGRAM_BOT_TOKEN`), jadi tidak terbaca walau repo Public. Pesan berisi kunci dihapus dari chat bila memungkinkan.
+- `/api` — lihat status (kunci ditampilkan tertutup).
+- `/api model gemini-2.5-flash` — ganti nama model.
+- `/api hapus` — hapus kunci yang disimpan lewat bot.
+
+Kunci cadangan juga bisa diisi lewat Secrets repo: `AI_API_KEY`, `AI_API_KEY_2`, `AI_API_KEY_3`.
+
+## Mode postingan
+
+Ganti mode lewat Telegram: `/mode carousel`, `/mode motion`, `/mode cerita`, atau `/mode single`. Mode berlaku untuk konten baru berikutnya lewat `/buat` atau `/mulai`.
+
+| Mode | Hasil di Instagram |
+| --- | --- |
+| `single` | 1 gambar feed (1080×1350) + 1 gambar cerita (1080×1920). Ini mode bawaan. |
+| `carousel` | 1 postingan feed berisi 5 slide: sampul, 1 slide per poin (3–4 slide), dan penutup. Cerita tetap 1 gambar. Slide dibuat otomatis dari poin konten. |
+| `motion` | Video pendek 5 detik (1080×1920, 30 fps, tanpa suara) untuk reel feed dan video untuk cerita. Judul dan poin masuk satu per satu. |
+| `cerita` | Video motion ±15–30 detik (1080×1920, 30 fps) dengan **narasi suara Bahasa Indonesia** (edge-tts, gratis), **suara pria** `id-ID-ArdiNeural`. 5 adegan: judul, 3 poin, dan ajakan. Transisi sapuan oranye. Video yang sama dipakai untuk reel feed dan cerita. |
+
+Ganti suara narasi mode cerita? Ubah `VOICE` di `lib/motion-story.js` (atau isi env `CERITA_VOICE` di workflow render). Pilihan suara edge-tts: `id-ID-ArdiNeural` (pria) dan `id-ID-GadisNeural` (wanita).
+
+Semua mode tetap gratis: gambar dan video dibuat di GitHub memakai ffmpeg (sudah tersedia di GitHub Actions), tanpa layanan berbayar dan tanpa kunci AI. Narasi mode cerita memakai edge-tts (gratis, dipasang otomatis di workflow render). Bila layanan narasi sedang gagal, video tetap dibuat tanpa suara.
+
+Catatan untuk mode motion: Instagram butuh waktu lebih lama memproses video (biasanya 1–3 menit). Penjadwal menunggu sampai 5 menit. Repo tetap harus Public agar Instagram bisa mengambil file video.
+
+## Ganti jam tayang
+
+Cara termudah lewat bot: `/jam`, `/jeda`, `/acak` (lihat bagian "Ganti profil dan jadwal lewat bot"). Nilai bawaan di kode:
+
+- Slot feed: `FEED_SLOTS_WIB` di `lib/common.js` (sekarang 07.00, 13.00, 19.00 WIB).
+- Jeda cerita setelah feed: `STORY_DELAY_MINUTES` di file yang sama (sekarang 30 menit).
+- Geseran jam acak: `JITTER_MINUTES` di file yang sama (sekarang 12 menit).
+- Jam perencana otomatis: baris `cron` di `.github/workflows/plan.yml` (sekarang 22.00, 04.00, 10.00 UTC = 05.00, 11.00, 17.00 WIB).
+- Giliran bot Telegram: baris `cron` di `.github/workflows/telegram-bot.yml` (sekarang tiap 5 jam, disambung terus).
+
+GitHub terkadang menjalankan jadwal terlambat beberapa menit saat sibuk. Ini normal.
+
+## Contoh hasil
+
+- Mode single: `public/contoh-feed.png` dan `public/contoh-cerita.png`.
+- Mode carousel: `public/contoh-carousel-1-cover.png` sampai `public/contoh-carousel-5-penutup.png`.
+- Mode motion: `public/contoh-motion-feed.mp4` (reel).
+- Mode cerita: `public/contoh-motion-cerita-pria.mp4` (suara pria, sekarang bawaan) dan `public/contoh-motion-cerita.mp4` (suara wanita, untuk pembanding).
+- Foto kiriman: `public/contoh-foto-feed.png` (1080×1080) dan `public/contoh-foto-cerita.png` (1080×1920), dibuat dari poster "Mari Semangat Belajar Al-Qur'an".
+
+## Jika gagal
+
+Cek pesan ⚠️ di Telegram, lalu lihat log di tab **Actions** pada workflow yang gagal.
+
+- **Bot tidak membalas** → pastikan `TELEGRAM_BOT_TOKEN` dan `TELEGRAM_CHAT_ID` benar, dan Anda sudah menekan Start di chat bot.
+- **`Graph API error ... code 190`** → token Meta kedaluwarsa, buat token baru.
+- **`Instagram gagal memproses gambar`** → pastikan repo Public dan gambar sudah ter-push sebelum upload.
+- **`Instagram gagal memproses media`** atau **`Waktu tunggu proses media habis`** (mode motion) → video masih diproses Instagram atau file terlalu besar. Coba jalankan ulang workflow penjadwal.
+- **`ffmpeg tidak ditemukan`** → hanya terjadi di komputer lokal. Di GitHub Actions ffmpeg sudah tersedia.
+- **`Semua kunci AI gagal dipakai`** → periksa kunci/model lewat `/api` di bot, atau isi ulang dengan `/api gemini KUNCI1 KUNCI2 KUNCI3`. Cek juga kuota harian tiap kunci.
+- **Narasi suara tidak ada (mode cerita)** → lihat log workflow "2. Tim Render (GitHub)". Pastikan langkah `pip install edge-tts` berhasil. Video tetap dibuat tanpa suara.
+- **Bot berhenti sebentar** → GitHub kadang menjalankan jadwal terlambat beberapa menit; bot menyambung sendiri.

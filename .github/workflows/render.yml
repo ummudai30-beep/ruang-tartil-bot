@@ -1,0 +1,68 @@
+name: "2. Tim Render (GitHub)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      item_id:
+        description: "ID konten di content/queue.json"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-content
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Siapkan Python (untuk narasi suara mode cerita)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang edge-tts (narasi suara gratis)
+        run: pip install edge-tts
+
+      - name: Pastikan ffmpeg tersedia (untuk mode motion dan cerita)
+        run: ffmpeg -version | head -1
+
+      - name: Buat bahan postingan (gambar / carousel / video)
+        env:
+          ITEM_ID: ${{ inputs.item_id }}
+        run: node scripts/render.js
+
+      - name: Simpan gambar ke repo
+        run: |
+          git config user.name "ruang-tartil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase
+          git add public content/queue.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+          else
+            git commit -m "render: ${{ inputs.item_id }}"
+            git push
+          fi
+
+      - name: Kirim pratinjau ke Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ITEM_ID: ${{ inputs.item_id }}
+        run: node scripts/notify-review.js

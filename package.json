@@ -1,0 +1,16 @@
+{
+  "name": "ruang-tartil-bot",
+  "version": "2.4.0",
+  "private": true,
+  "description": "Mesin konten otomatis Instagram Ruang Tartil: bot Telegram, tim perencana & editor (AI, kunci cadangan), tim render di GitHub (single, carousel, motion, cerita), dan penjadwal 3 konten sehari.",
+  "scripts": {
+    "plan": "node scripts/plan.js",
+    "render": "node scripts/render.js",
+    "notify": "node scripts/notify-review.js",
+    "publish": "node scripts/publish-due.js",
+    "bot": "node bot/index.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

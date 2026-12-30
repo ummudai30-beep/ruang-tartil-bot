@@ -1,0 +1,48 @@
+name: "3. Penjadwal Feed & Cerita"
+
+on:
+  schedule:
+    # Cek setiap 15 menit
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-content
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Terbitkan konten yang jatuh tempo
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/publish-due.js
+
+      - name: Simpan status ke repo
+        run: |
+          git config user.name "ruang-tartil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase
+          git add content/queue.json
+          if git diff --cached --quiet; then
+            echo "Status tidak berubah."
+          else
+            git commit -m "publish: perbarui status konten"
+            git push
+          fi

@@ -1,0 +1,75 @@
+name: "1. Perencana & Editor"
+
+on:
+  schedule:
+    # 3x sehari: jam 05.00, 11.00, 17.00 WIB (22.00, 04.00, 10.00 UTC).
+    # Jadwal otomatis memakai pola: 2 konten gambar + 1 konten video cerita.
+    - cron: "0 22,4,10 * * *"
+  workflow_dispatch:
+    inputs:
+      revision_of:
+        description: "ID konten yang direvisi (kosongkan untuk konten baru)"
+        type: string
+        default: ""
+      mode:
+        description: "Mode konten baru: single / carousel / motion / cerita (kosongkan untuk pola otomatis)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: plan-content
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Jalankan tim perencana dan editor
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_API_KEY_2: ${{ secrets.AI_API_KEY_2 }}
+          AI_API_KEY_3: ${{ secrets.AI_API_KEY_3 }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          REVISION_OF: ${{ inputs.revision_of }}
+          MODE: ${{ inputs.mode }}
+        run: node scripts/plan.js
+
+      - name: Simpan konten ke repo
+        run: |
+          git config user.name "ruang-tartil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          ITEM_ID="$(node -p "require('./meta.json').itemId")"
+          git pull --rebase
+          git add content/queue.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+          else
+            git commit -m "plan: ${ITEM_ID}"
+            git push
+          fi
+
+      - name: Minta tim render membuat gambar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ITEM_ID="$(node -p "require('./meta.json').itemId")"
+          gh workflow run render.yml --ref "${{ github.ref_name }}" -f item_id="$ITEM_ID"

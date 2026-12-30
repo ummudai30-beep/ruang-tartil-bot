@@ -1,0 +1,218 @@
+{
+  "config": {
+    "handle": "@ruang.tartil",
+    "whatsapp": "6281234567890",
+    "tagline": "Kelas online anak TK–SMP",
+    "cta": "Belajar tartil lebih terarah?"
+  },
+  "hashtags": [
+    "#RuangTartil",
+    "#WadahBelajarAlQuran",
+    "#BelajarAlQuran",
+    "#Tartil",
+    "#Tajwid",
+    "#BacaAlQuran",
+    "#KelasOnline"
+  ],
+  "items": [
+    {
+      "id": "01-apa-itu-tartil",
+      "category": "Fakta Singkat",
+      "title": "Apa Itu Tartil?",
+      "points": [
+        "Tartil adalah membaca Al-Qur'an dengan perlahan dan jelas.",
+        "Setiap huruf dibaca sesuai makhraj dan sifatnya.",
+        "Rasulullah SAW memerintahkan kita membaca Al-Qur'an dengan tartil."
+      ],
+      "caption": "Tartil bukan soal cepat. Tartil adalah membaca dengan tenang, jelas, dan sesuai kaidah tajwid. Mulailah dari satu huruf yang benar."
+    },
+    {
+      "id": "02-mad-thabii",
+      "category": "Tajwid Dasar",
+      "title": "Mad Thabi'i: Panjang 2 Harakat",
+      "points": [
+        "Mad thabi'i dibaca panjang 2 harakat.",
+        "Terjadi saat fathah bertemu alif, kasrah bertemu ya sukun, dan dhammah bertemu wawu sukun.",
+        "Contoh: qaala, qiila, yaquulu."
+      ],
+      "caption": "Panjang dan pendek adalah dasar bacaan yang indah. Latih mad thabi'i dulu sebelum masuk ke mad yang lebih panjang."
+    },
+    {
+      "id": "03-hukum-nun-sukun",
+      "category": "Tajwid Dasar",
+      "title": "Empat Hukum Nun Sukun",
+      "points": [
+        "Izhar: dibaca jelas jika bertemu huruf halqi.",
+        "Idgham: nun sukun melebur ke huruf berikutnya.",
+        "Iqlab: nun sukun berubah menjadi bunyi mim.",
+        "Ikhfa: nun sukun dibaca samar dengan dengung."
+      ],
+      "caption": "Nun sukun dan tanwin punya empat hukum. Kenali hurufnya, lalu latih satu per satu setiap hari."
+    },
+    {
+      "id": "04-mengenal-makhraj",
+      "category": "Makhraj",
+      "title": "Mengenal Makhraj Huruf",
+      "points": [
+        "Makhraj adalah tempat keluarnya huruf.",
+        "Ada 5 kelompok: rongga mulut, tenggorokan, lidah, bibir, dan rongga hidung.",
+        "Latih huruf yang mirip, seperti ha dan 'ain."
+      ],
+      "caption": "Bacaan yang benar dimulai dari makhraj yang tepat. Semakin sering dilatih, huruf akan makin mudah dibedakan."
+    },
+    {
+      "id": "05-qalqalah",
+      "category": "Tajwid Dasar",
+      "title": "Qalqalah: Pantulan Suara",
+      "points": [
+        "Qalqalah adalah pantulan suara saat huruf dibaca sukun.",
+        "Hurufnya ada 5: qaf, tha, ba, jim, dan dal.",
+        "Qalqalah kubra terjadi di akhir ayat."
+      ],
+      "caption": "Qalqalah yang tepat membuat bacaan makin tegas, tidak berlebihan dan tidak hilang."
+    },
+    {
+      "id": "06-ghunnah",
+      "category": "Tajwid Dasar",
+      "title": "Ghunnah: Nun dan Mim Tasydid",
+      "points": [
+        "Ghunnah adalah suara dengung dari rongga hidung.",
+        "Dibaca saat nun atau mim bertasydid.",
+        "Jaga dengung tetap jelas dan tidak berlebihan."
+      ],
+      "caption": "Dengung ghunnah ada di banyak ayat. Biasakan mendengarkan contoh dari guru atau qari yang baik."
+    },
+    {
+      "id": "07-hukum-mim-sukun",
+      "category": "Tajwid Dasar",
+      "title": "Tiga Hukum Mim Sukun",
+      "points": [
+        "Ikhfa syafawi: mim sukun bertemu ba, dibaca samar.",
+        "Idgham mitslain: mim sukun bertemu mim, dilebur.",
+        "Izhar syafawi: mim sukun dibaca jelas pada huruf lain."
+      ],
+      "caption": "Mim sukun sering muncul dalam bacaan harian. Hafalkan tiga hukum ini agar bacaan makin rapi."
+    },
+    {
+      "id": "08-alif-lam",
+      "category": "Tajwid Dasar",
+      "title": "Alif Lam Qamariyah dan Syamsiyah",
+      "points": [
+        "Alif lam qamariyah dibaca jelas, contohnya al-qamar.",
+        "Alif lam syamsiyah melebur ke huruf setelahnya, contohnya asy-syams.",
+        "Ciri syamsiyah: ada tanda tasydid pada huruf berikutnya."
+      ],
+      "caption": "Perhatikan tanda tasydid setelah alif lam. Tanda itu menunjukkan huruf alif lam dibaca melebur."
+    },
+    {
+      "id": "09-hukum-ra",
+      "category": "Tajwid Dasar",
+      "title": "Kapan Ra Dibaca Tebal dan Tipis?",
+      "points": [
+        "Ra dibaca tebal (tafkhim) bila berharakat fathah atau dhammah.",
+        "Ra dibaca tipis (tarqiq) bila berharakat kasrah.",
+        "Perhatikan juga sukun sebelum ra; kasrah membuatnya tipis."
+      ],
+      "caption": "Ra tebal dan tipis sering tertukar. Coba baca ulang ayat yang kamu hafal, lalu tandai bagian ra."
+    },
+    {
+      "id": "10-adab-tilawah",
+      "category": "Adab",
+      "title": "Adab Sebelum Membaca Al-Qur'an",
+      "points": [
+        "Mulai dengan niat ikhlas dan berwudhu.",
+        "Pilih tempat yang bersih dan tenang.",
+        "Awali dengan ta'awudz dan basmalah."
+      ],
+      "caption": "Adab yang baik membantu hati lebih siap menerima bacaan. Ajarkan juga kepada anak sejak kecil."
+    },
+    {
+      "id": "11-latih-tartil",
+      "category": "Latihan",
+      "title": "3 Cara Melatih Tartil",
+      "points": [
+        "Baca satu ayat, ulangi sampai lancar.",
+        "Rekam suara lalu bandingkan dengan bacaan qari.",
+        "Minta koreksi guru sebelum lanjut ke ayat berikutnya."
+      ],
+      "caption": "Tartil dibangun dengan latihan yang benar dan berulang. Tiga langkah ini bisa dilakukan setiap hari di rumah."
+    },
+    {
+      "id": "12-tanda-waqaf",
+      "category": "Waqaf",
+      "title": "Mengenal Tanda Waqaf",
+      "points": [
+        "Tanda waqaf lazim: dibaca berhenti.",
+        "Tanda waqaf jaiz: boleh berhenti, boleh lanjut.",
+        "Berhenti di akhir ayat adalah sunnah."
+      ],
+      "caption": "Berhenti di tempat yang tepat membuat arti ayat tetap utuh. Kenali tanda waqaf yang sering muncul."
+    },
+    {
+      "id": "13-mad-wajib-muttasil",
+      "category": "Mad",
+      "title": "Mad Wajib Muttasil",
+      "points": [
+        "Terjadi saat mad thabi'i bertemu hamzah dalam satu kata.",
+        "Dibaca panjang 4 sampai 5 harakat.",
+        "Contoh: jaa'a, sawaa'un."
+      ],
+      "caption": "Mad muttasil ada dalam satu kata. Kalau bertemu ayat dengan mad ini, baca panjangnya dengan konsisten."
+    },
+    {
+      "id": "14-mad-jaiz-munfasil",
+      "category": "Mad",
+      "title": "Mad Jaiz Munfasil",
+      "points": [
+        "Terjadi saat mad thabi'i bertemu hamzah di kata berikutnya.",
+        "Dibaca panjang 4 sampai 5 harakat.",
+        "Contoh: yaa ayyuhal ladziina aamanuu."
+      ],
+      "caption": "Munfasil berarti terpisah. Mad ini ada di akhir kata, lalu bertemu hamzah di kata sesudahnya."
+    },
+    {
+      "id": "15-jaga-nafas",
+      "category": "Tips",
+      "title": "Jaga Nafas Saat Membaca",
+      "points": [
+        "Atur napas sebelum mulai ayat yang panjang.",
+        "Berhenti di tempat waqaf yang tepat.",
+        "Baca pelan agar suara tetap stabil."
+      ],
+      "caption": "Nafas yang tertata membuat bacaan tidak terputus di tempat yang salah. Latih mulai dari ayat pendek."
+    },
+    {
+      "id": "16-makhraj-tenggorokan",
+      "category": "Makhraj",
+      "title": "Makhraj Huruf Tenggorokan",
+      "points": [
+        "Pangkal tenggorokan: hamzah dan ha.",
+        "Tengah tenggorokan: 'ain dan ha.",
+        "Ujung tenggorokan: ghain dan kha."
+      ],
+      "caption": "Enam huruf halqi keluar dari tenggorokan. Dengar contohnya dengan teliti, lalu tirukan pelan-pelan."
+    },
+    {
+      "id": "17-ikhfa-haqiqi",
+      "category": "Tajwid Dasar",
+      "title": "Ikhfa Haqiqi",
+      "points": [
+        "Terjadi saat nun sukun atau tanwin bertemu 15 huruf ikhfa.",
+        "Dibaca samar, tidak jelas dan tidak melebur.",
+        "Dengungnya dibaca sekitar 2 harakat."
+      ],
+      "caption": "Ikhfa terasa di antara jelas dan lebur. Latih dengan mendengarkan bacaan qari, lalu perhatikan dengungnya."
+    },
+    {
+      "id": "18-satu-ayat-sehari",
+      "category": "Motivasi",
+      "title": "Satu Ayat Setiap Hari",
+      "points": [
+        "Luangkan 10 menit setiap hari untuk membaca.",
+        "Konsisten lebih baik daripada banyak tapi jarang.",
+        "Catat ayat yang sudah dibaca di buku kecil."
+      ],
+      "caption": "Kebiasaan kecil yang rutin lebih kuat daripada semangat sesaat. Mulai hari ini dengan satu ayat."
+    }
+  ]
+}
