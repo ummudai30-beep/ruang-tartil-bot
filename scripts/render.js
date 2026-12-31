@@ -20,7 +20,7 @@ async function renderSingle(item, config) {
 
   const photo = item.arab ? null : await fetchPhoto(item);
   await renderFeed(item, config, feedAbs, { photo });
-  console.log(`Feed  : ${toRel(feedAbs)}${item.arab ? ' (tata letak Arab)' : photo ? ' (foto latar Pexels)' : ''}`);
+  console.log(`Feed  : ${toRel(feedAbs)}${item.arab ? ' (tata letak Arab)' : photo ? ' (foto latar)' : ''}`);
 
   await renderStory(item, config, storyAbs, { photo });
   console.log(`Cerita: ${toRel(storyAbs)}`);
@@ -42,7 +42,7 @@ async function renderCarousel(item, config) {
 
   const storyAbs = path.join(ROOT, 'public', 'stories', `${item.id}.png`);
   await renderStory(item, config, storyAbs, { photo });
-  console.log(`Cerita: ${toRel(storyAbs)}${photo ? ' (foto latar Pexels)' : ''}`);
+  console.log(`Cerita: ${toRel(storyAbs)}${photo ? ' (foto latar)' : ''}`);
 
   return { mode: 'carousel', feed: slides[0], carousel: slides, story: toRel(storyAbs) };
 }

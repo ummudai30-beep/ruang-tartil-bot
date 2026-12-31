@@ -103,13 +103,14 @@ Untuk Gemini di Secrets repo:
 | `AI_API_KEY_3` | tidak | API key cadangan 2 |
 | `AI_MODEL` | tidak | Nama model / endpoint ID |
 | `AI_BASE_URL` | tidak | Alamat API AI, default BytePlus ModelArk |
-| `PEXELS_API_KEY` | tidak | API key Pexels (gratis) untuk foto latar yang jelas di gambar feed dan cerita |
+| `PIXABAY_API_KEY` | tidak | API key Pixabay (gratis) untuk foto latar yang jelas di gambar feed dan cerita |
+| `PEXELS_API_KEY` | tidak | API key Pexels (cadangan bila `PIXABAY_API_KEY` kosong) |
 
 ### Gaya tulisan bergiliran
 
-Postingan feed dengan foto memakai 6 tata letak yang bergiliran mengikuti gaya tulisan, sehingga tampilan feed tidak monoton: **Panel** (foto penuh di atas, kartu judul putih menumpuk di tepi foto, satu panel putih untuk semua poin), **Bingkai** (foto dalam bingkai membulat, judul rata kiri, daftar bernomor), **Kutipan** (foto penuh dengan gradasi gelap, judul besar putih, satu poin inti), **Papan Navy** (latar biru tua penuh, foto berbingkai putih, teks putih), **Lengkung** (panggung biru tua berbentuk lengkung dengan foto di dalamnya, daftar poin berbentuk pil putih, footer dalam kartu biru), dan **Polaroid** (latar krem hangat, foto dalam bingkai polaroid miring dengan selotip oranye, footer tanpa pita). Tata letak hanya berganti bila foto Pexels tersedia; tanpa foto, feed memakai tampilan lama.
+Postingan feed dengan foto memakai 6 tata letak yang bergiliran mengikuti gaya tulisan, sehingga tampilan feed tidak monoton: **Panel** (foto penuh di atas, kartu judul putih menumpuk di tepi foto, satu panel putih untuk semua poin), **Bingkai** (foto dalam bingkai membulat, judul rata kiri, daftar bernomor), **Kutipan** (foto penuh dengan gradasi gelap, judul besar putih, satu poin inti), **Papan Navy** (latar biru tua penuh, foto berbingkai putih, teks putih), **Lengkung** (panggung biru tua berbentuk lengkung dengan foto di dalamnya, daftar poin berbentuk pil putih, footer dalam kartu biru), dan **Polaroid** (latar krem hangat, foto dalam bingkai polaroid miring dengan selotip oranye, footer tanpa pita). Tata letak hanya berganti bila foto latar tersedia; tanpa foto, feed memakai tampilan lama.
 
-Slide carousel juga bergiliran tema mengikuti gaya tulisan: **Terang** (latar terang seperti semula), **Navy** (latar biru tua penuh, teks putih, kartu tembus pandang), **Oranye** (latar oranye penuh, teks biru tua, kartu putih), dan **Foto** (foto Pexels penuh dengan gradasi gelap, teks putih). Tema Foto memakai foto yang sama dengan cerita; bila foto tidak tersedia, slide memakai tema Navy. Semua slide dalam satu carousel memakai tema yang sama.
+Slide carousel juga bergiliran tema mengikuti gaya tulisan: **Terang** (latar terang seperti semula), **Navy** (latar biru tua penuh, teks putih, kartu tembus pandang), **Oranye** (latar oranye penuh, teks biru tua, kartu putih), dan **Foto** (foto penuh dengan gradasi gelap, teks putih). Tema Foto memakai foto yang sama dengan cerita; bila foto tidak tersedia, slide memakai tema Navy. Semua slide dalam satu carousel memakai tema yang sama.
 
 Setiap konten baru memakai gaya tulisan yang berbeda secara otomatis (bergiliran, 10 gaya): Santai, Tanya-Jawab, Checklist, Kisah Singkat, Mitos vs Fakta, Singkat Padat, Langkah demi Langkah, Kuis Mini, Nasihat Hangat, dan Sorot Inti. Gaya berikutnya selalu lanjut dari gaya konten terakhir, jadi tidak ada gaya yang muncul dua kali berurutan. Gaya tampil di pesan pratinjau Telegram (`🖋️ Gaya tulisan`). Bila AI aktif, AI diminta menulis caption sesuai gaya itu; bila mode pustaka, caption disusun ulang dari poin pustaka dengan gaya tersebut. Poin dan fakta tidak diubah.
 
@@ -118,18 +119,18 @@ Setiap konten baru memakai gaya tulisan yang berbeda secara otomatis (bergiliran
 Pustaka konten (`content/posts.json`) sudah memuat topik bertulisan Arab: **Huruf Hijaiyah** (28 huruf hijaiyah, 6 huruf yang tidak bisa bersambung, cara huruf bersambung, pasangan huruf yang sering tertukar, tiga harakat dasar, huruf mad, huruf dari bibir, sukun dan tasydid, serta cara membaca huruf yang sering sulit) dan **Ayat Pilihan** (QS. Al-Fatihah, QS. Al-'Asr, QS. Al-Ikhlas, QS. Al-Falaq). Topik ini muncul otomatis saat giliran konten pustaka di mode tanpa AI.
 
 - Teks Arab ditampilkan dengan font **Amiri** (gratis, lisensi SIL OFL) di kartu putih, lalu judul dan poin berbahasa Indonesia. Huruf Latin tetap memakai Poppins.
-- Topik bertulisan Arab selalu memakai tata letak khusus Arab dan mode `single` (gambar feed + cerita), walaupun mode aktif carousel atau video. Foto Pexels tidak dipakai supaya teks Arab tetap jelas.
+- Topik bertulisan Arab selalu memakai tata letak khusus Arab dan mode `single` (gambar feed + cerita), walaupun mode aktif carousel atau video. Foto latar tidak dipakai supaya teks Arab tetap jelas.
 - Teks ayat diambil dari mushaf digital edisi sederhana (quran-simple, riwayat Hafs) lewat api.alquran.cloud. Jangan mengubah tulisan Arab di `content/posts.json`; bila ingin menambah ayat, salin teksnya dari mushaf tepercaya lalu periksa ulang.
 - Mode AI tetap diminta menulis dengan huruf Latin dan tidak membuat ayat sendiri, supaya tidak ada teks Arab yang keliru.
 
-### Foto latar dari Pexels (opsional)
+### Foto latar dari Pixabay (opsional)
 
-Gambar feed dan cerita mode `single` (dan cerita pada mode `carousel`) memakai foto latar dari Pexels yang tampil jelas di bagian atas gambar. Cara mengisi:
+Gambar feed dan cerita mode `single` (dan cerita pada mode `carousel`) memakai foto latar dari Pixabay yang tampil jelas di bagian atas gambar. Cara mengisi:
 
-1. Daftar gratis di https://www.pexels.com/api/ lalu salin API key.
-2. Di repo, buka **Settings → Secrets and variables → Actions → New repository secret**, nama `PEXELS_API_KEY`, isi API key tadi.
+1. Daftar gratis di https://pixabay.com/ lalu buka https://pixabay.com/api/docs/ dan salin API key.
+2. Di repo, buka **Settings → Secrets and variables → Actions → New repository secret**, nama `PIXABAY_API_KEY`, isi API key tadi.
 
-Bila kunci kosong atau Pexels gagal dihubungi, gambar dibuat dengan latar bawaan (tidak error).
+Bila `PIXABAY_API_KEY` kosong, bot mencoba `PEXELS_API_KEY` (bila diisi). Bila keduanya kosong atau gagal dihubungi, gambar dibuat dengan latar bawaan (tidak error).
 
 - Buka **Settings → Actions → General → Workflow permissions**, pilih **Read and write permissions**, lalu simpan. Ini dibutuhkan bot untuk mengubah antrean dan memicu workflow lain.
 

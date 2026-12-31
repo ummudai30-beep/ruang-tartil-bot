@@ -59,6 +59,7 @@ jobs:
       - name: Buat bahan postingan (gambar / carousel / video)
         env:
           ITEM_ID: ${{ inputs.item_id }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           # Narasi mode cerita: Gemini TTS pakai kunci Gemini yang sama dengan Tim AI.
           # Kunci dari bot tersimpan terenkripsi dengan TELEGRAM_BOT_TOKEN.
