@@ -131,8 +131,8 @@ Buka chat dengan bot Anda di Telegram:
 
 Saat pratinjau masuk, tekan salah satu tombol:
 
-- **✅ Setujui & jadwalkan** — feed masuk slot kosong berikutnya sesuai jam di `/jam` (bawaan 07.00, 13.00, atau 19.00 WIB) dengan geseran acak, cerita terbit 30 menit setelah feed.
-- **🚀 Terbitkan sekarang** — feed dan cerita langsung diunggah ke Instagram saat itu juga, tanpa menunggu jam jadwal. Bila belum ada konten lain yang sedang diunggah, postingan biasanya terbit dalam 1–5 menit (video lebih lama karena diproses Instagram).
+- **✅ Setujui** — feed masuk slot kosong berikutnya sesuai jam di `/jam` (bawaan 07.00, 13.00, atau 19.00 WIB) dengan geseran acak, cerita terbit 30 menit setelah feed.
+- **🚀 Terbitkan** — feed dan cerita langsung diunggah ke Instagram dan Halaman Facebook saat itu juga, tanpa menunggu jam jadwal. Bila belum ada konten lain yang sedang diunggah, postingan biasanya terbit dalam 1–5 menit (video lebih lama karena diproses Instagram).
 - **✏️ Revisi** — tim editor memperbaiki konten, lalu pratinjau baru dikirim.
 - **❌ Tolak** — konten dibuang.
 
@@ -162,7 +162,7 @@ Jam posting tidak selalu tepat di menit yang sama: tiap slot digeser acak ±12 m
 
 Perintah `/buat` dan `/mulai` dari bot memakai mode aktif hasil `/mode` (tidak ikut pola otomatis). `/buat` bisa dipakai kapan saja tanpa menunggu jam perencana otomatis.
 
-Tombol **🚀 Terbitkan sekarang** di pratinjau mengabaikan jam jadwal: feed dan cerita langsung masuk antrean unggah saat tombol ditekan.
+Tombol **🚀 Terbitkan** di pratinjau mengabaikan jam jadwal: feed dan cerita langsung masuk antrean unggah saat tombol ditekan.
 
 Bila `FB_PAGE_ID` dan `FB_PAGE_TOKEN` sudah diisi, feed juga ikut terposting ke Halaman Facebook (gambar, album carousel, atau video). Tautan postingan Facebook ikut dikirim di pesan Telegram.
 

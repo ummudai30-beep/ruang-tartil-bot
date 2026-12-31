@@ -32,13 +32,17 @@ async function main() {
     'Caption:',
     composeCaption(item, posts),
     '',
+    '✅ Setujui = masuk jadwal otomatis  •  🚀 Terbitkan = langsung terbit sekarang',
+    '',
     `ID: ${item.id}`,
   ].join('\n');
 
   const replyMarkup = {
     inline_keyboard: [
-      [{ text: '✅ Setujui & jadwalkan', callback_data: `approve|${item.id}` }],
-      [{ text: '🚀 Terbitkan sekarang', callback_data: `now|${item.id}` }],
+      [
+        { text: '✅ Setujui', callback_data: `approve|${item.id}` },
+        { text: '🚀 Terbitkan', callback_data: `now|${item.id}` },
+      ],
       [
         { text: '✏️ Revisi', callback_data: `revise|${item.id}` },
         { text: '❌ Tolak', callback_data: `reject|${item.id}` },
