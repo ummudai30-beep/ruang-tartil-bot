@@ -33,7 +33,7 @@
     {
       "id": "c-20261231-1527-klv",
       "createdAt": "2026-12-31T08:27:28.176Z",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Tajwid Dasar",
@@ -59,9 +59,14 @@
         "feed": "public/posts/c-20261231-1527-klv.png",
         "story": "public/stories/c-20261231-1527-klv.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2026-12-31T08:28:59.096Z",
+        "story": "2026-12-31T08:28:59.096Z"
+      },
       "published": {},
-      "renderedAt": "2026-12-31T08:27:53.163Z"
+      "renderedAt": "2026-12-31T08:27:53.163Z",
+      "approvedAt": "2026-12-31T08:28:59.096Z",
+      "publishNow": true
     }
   ]
 }
