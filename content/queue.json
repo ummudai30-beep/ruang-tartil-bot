@@ -293,7 +293,7 @@
     {
       "id": "c-20261231-2242-erc",
       "createdAt": "2026-12-31T15:42:03.814Z",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Tips",
@@ -327,10 +327,15 @@
         ],
         "story": "public/stories/c-20261231-2242-erc.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2026-12-31T15:46:48.879Z",
+        "story": "2026-12-31T15:46:48.879Z"
+      },
       "published": {},
       "revisionOf": "c-20261231-2237-53k",
-      "renderedAt": "2026-12-31T15:42:41.228Z"
+      "renderedAt": "2026-12-31T15:42:41.228Z",
+      "approvedAt": "2026-12-31T15:46:48.879Z",
+      "publishNow": true
     }
   ]
 }
