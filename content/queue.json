@@ -210,6 +210,35 @@
       "schedule": null,
       "published": {},
       "renderedAt": "2026-12-31T09:05:39.085Z"
+    },
+    {
+      "id": "c-20261231-1859-ul1",
+      "createdAt": "2026-12-31T11:59:34.803Z",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Tips",
+      "style": "singkat",
+      "title": "Membaca Al-Qur'an Bersama Anak di Rumah",
+      "points": [
+        "Pilih waktu setelah magrib saat suasana rumah tenang.",
+        "Dampingi anak mengeja pelan-pelan tanpa perlu tergesa-gesa.",
+        "Berikan pujian hangat saat anak berhasil membaca."
+      ],
+      "caption": "Mendampingi buah hati mengaji adalah momen berharga untuk mendekatkan mereka pada Al-Qur'an. Lakukan dengan sabar dan suasana yang menyenangkan di rumah. Sudahkah Ayah Bunda menemani si kecil mengaji hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Temani anak belajar Al-Qur'an hari ini dengan penuh kesabaran.",
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
