@@ -7,6 +7,11 @@ on:
         description: "ID konten di content/queue.json"
         required: true
         type: string
+      voices:
+        description: "Contoh suara Gemini (pisahkan koma, mis. Charon,Puck,Iapetus,Kore). Kosongkan untuk render biasa."
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -57,9 +62,18 @@ jobs:
           AI_API_KEY_2: ${{ secrets.AI_API_KEY_2 }}
           AI_API_KEY_3: ${{ secrets.AI_API_KEY_3 }}
           CERITA_GEMINI_VOICE: ${{ vars.CERITA_GEMINI_VOICE }}
-        run: node scripts/render.js
+          VOICES: ${{ inputs.voices }}
+        run: |
+          if [ -n "$VOICES" ]; then
+            VOICES="$VOICES" ITEM_ID="$ITEM_ID" node scripts/contoh-suara.js
+          else
+            node scripts/render.js
+          fi
 
       - name: Simpan gambar ke repo
+        env:
+          VOICES: ${{ inputs.voices }}
+          ITEM_ID: ${{ inputs.item_id }}
         run: |
           git config user.name "ruang-tartil-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -67,12 +81,17 @@ jobs:
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan."
           else
-            git commit -m "render: ${{ inputs.item_id }}"
+            if [ -n "$VOICES" ]; then
+              git commit -m "contoh suara: $VOICES"
+            else
+              git commit -m "render: $ITEM_ID"
+            fi
             git pull --rebase --autostash
             git push
           fi
 
       - name: Kirim pratinjau ke Telegram
+        if: ${{ inputs.voices == '' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

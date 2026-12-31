@@ -6,6 +6,7 @@
   "scripts": {
     "plan": "node scripts/plan.js",
     "render": "node scripts/render.js",
+    "contoh-suara": "node scripts/contoh-suara.js",
     "notify": "node scripts/notify-review.js",
     "publish": "node scripts/publish-due.js",
     "bot": "node bot/index.js"

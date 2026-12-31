@@ -239,6 +239,8 @@ Narasi mode cerita memakai **Gemini TTS** (`gemini-3.8-flash-tts`) dengan kunci 
 
 Ganti pengaturan narasi lewat env di workflow render: `CERITA_GEMINI_VOICE` (suara Gemini, bawaan `Charon`; lihat daftar suara di dokumen Gemini TTS), `CERITA_GEMINI_MODEL` (bawaan `gemini-3.8-flash-tts`), `CERITA_TTS` (`auto`, `gemini`, atau `edge`), dan `CERITA_VOICE` (suara edge-tts: `id-ID-ArdiNeural` pria, `id-ID-GadisNeural` wanita).
 
+Ingin membandingkan beberapa suara Gemini dulu? Jalankan **Actions → "2. Tim Render (GitHub)" → Run workflow**, isi `item_id` dan `voices` (misalnya `Charon,Puck,Iapetus,Kore`). Setiap suara dibuatkan video cerita yang sama di `public/contoh-suara/`. Antrean tidak berubah dan pratinjau Telegram tidak dikirim.
+
 Gambar dan video dibuat di GitHub memakai ffmpeg. Gemini TTS memakai kunci API yang sudah ada; edge-tts tetap gratis dan dipasang otomatis di workflow render sebagai cadangan.
 
 Catatan untuk mode motion: Instagram butuh waktu lebih lama memproses video (biasanya 1–3 menit). Penjadwal menunggu sampai 5 menit. Repo tetap harus Public agar Instagram bisa mengambil file video.
