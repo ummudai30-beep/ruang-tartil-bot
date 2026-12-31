@@ -2,9 +2,12 @@ name: "1. Perencana & Editor"
 
 on:
   schedule:
-    # 3x sehari: jam 05.00, 11.00, 17.00 WIB (22.00, 04.00, 10.00 UTC).
-    # Jadwal otomatis memakai pola: 2 konten gambar + 1 konten video cerita.
-    - cron: "0 22,4,10 * * *"
+    # 6x sehari: jam 05.00, 08.00, 11.00, 14.00, 17.00, 19.00 WIB
+    # (22.00, 01.00, 04.00, 07.00, 10.00, 12.00 UTC).
+    # Tiap giliran membuat 1 konten. Pola otomatis harian:
+    # 5 konten gambar (single/carousel bergantian) + 1 video cerita.
+    # Dua konten per hari fokus branding.
+    - cron: "0 22,1,4,7,10,12 * * *"
   workflow_dispatch:
     inputs:
       revision_of:

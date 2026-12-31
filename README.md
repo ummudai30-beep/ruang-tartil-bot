@@ -10,10 +10,10 @@ Alurnya:
 
 Ingin memakai poster atau desain sendiri? **Kirim fotonya ke bot Telegram** (boleh sekaligus dengan caption). Sistem menyimpan foto, membuat versi feed dan cerita, lalu mengirim pratinjau.
 4. **📲 Bot Telegram** mengirim pratinjau dengan tombol **Setujui & jadwalkan**, **Revisi**, **Tolak**.
-5. **🚀 Penjadwal** mengunggah feed ke slot kosong berikutnya (jam bisa diatur lewat `/jam`, bawaan **07.00, 13.00, 19.00 WIB**, dengan geseran acak ±12 menit) dan cerita (story) **30 menit setelah feed**.
+5. **🚀 Penjadwal** mengunggah feed ke slot kosong berikutnya (jam bisa diatur lewat `/jam`, bawaan **07.00, 10.00, 13.00, 16.00, 19.00, 21.00 WIB**, dengan geseran acak ±12 menit) dan cerita (story) **30 menit setelah feed**.
 6. Bot mengabarkan hasilnya ke Telegram.
 
-Semua berjalan sendiri setiap hari: perencana otomatis membuat **3 konten per hari (2 konten gambar + 1 video cerita)**. Anda hanya perlu menekan tombol setujui di Telegram.
+Semua berjalan sendiri setiap hari: perencana otomatis membuat **6 konten per hari (5 konten gambar single/carousel + 1 video cerita)**, dengan 2 di antaranya fokus branding. Anda hanya perlu menekan tombol setujui di Telegram.
 
 ## Isi folder
 
@@ -42,7 +42,7 @@ Semua berjalan sendiri setiap hari: perencana otomatis membuat **3 konten per ha
 | Workflow | Kapan jalan | Tugas |
 | --- | --- | --- |
 | `0. Bot Telegram` | tiap 5 jam, aktif 24 jam | Giliran bot hidup ±5,5 jam; jadwal berikutnya menunggu lalu menyambung |
-| `1. Perencana & Editor` | 3x sehari: 05.00, 11.00, 17.00 WIB | Membuat ide baru (2 gambar + 1 video cerita), lalu meminta tim render |
+| `1. Perencana & Editor` | 6x sehari: 05.00, 08.00, 11.00, 14.00, 17.00, 19.00 WIB | Membuat 1 ide baru tiap giliran (total 5 gambar + 1 video cerita, 2 di antaranya fokus branding), lalu meminta tim render |
 | `2. Tim Render (GitHub)` | dipicu oleh workflow 1 | Membuat gambar / slide / video + cerita, mengirim pratinjau |
 | `3. Penjadwal Feed & Cerita` | tiap 15 menit | Mengunggah konten yang waktunya sudah tiba |
 
@@ -147,7 +147,7 @@ Buka chat dengan bot Anda di Telegram:
 | `/mode` | Lihat atau ganti mode postingan (`single`, `carousel`, `motion`, `cerita`) |
 | `/akun` | Lihat atau ganti nama akun Instagram dan nomor WhatsApp, misalnya `/akun @namaakun 6281234567890` |
 | `/wa` | Ganti nomor WhatsApp saja, misalnya `/wa 6281234567890` |
-| `/jam` | Lihat atau ganti jam posting feed, misalnya `/jam 7 13 19` atau `/jam 7:30 13:00 19:30` |
+| `/jam` | Lihat atau ganti jam posting feed, misalnya `/jam 7 10 13 16 19 21` atau `/jam 7:30 10:00 13:00` |
 | `/jeda` | Lihat atau ganti jeda cerita setelah feed, misalnya `/jeda 30` (menit) |
 | `/acak` | Lihat atau ganti geseran jam acak, misalnya `/acak 12` (menit, 0 = mati) |
 | `/api` | Lihat status API AI, tautkan kunci Gemini + 2 cadangan, ganti model, atau hapus kunci |
@@ -157,7 +157,7 @@ Buka chat dengan bot Anda di Telegram:
 
 Saat pratinjau masuk, tekan salah satu tombol:
 
-- **✅ Setujui** — feed masuk slot kosong berikutnya sesuai jam di `/jam` (bawaan 07.00, 13.00, atau 19.00 WIB) dengan geseran acak, cerita terbit 30 menit setelah feed.
+- **✅ Setujui** — feed masuk slot kosong berikutnya sesuai jam di `/jam` (bawaan 07.00, 10.00, 13.00, 16.00, 19.00, atau 21.00 WIB) dengan geseran acak, cerita terbit 30 menit setelah feed.
 - **🚀 Terbitkan** — feed dan cerita langsung diunggah ke Instagram dan Halaman Facebook saat itu juga, tanpa menunggu jam jadwal. Bila belum ada konten lain yang sedang diunggah, postingan biasanya terbit dalam 1–5 menit (video lebih lama karena diproses Instagram).
 - **✏️ Revisi** — tim editor memperbaiki konten, lalu pratinjau baru dikirim.
 - **❌ Tolak** — konten dibuang.
@@ -178,11 +178,13 @@ Catatan: kirim foto dalam satu pesan bersama caption. Format yang didukung: JPG,
 
 Mau uji tanpa menunggu jam 05.00? Jalankan **Actions → "1. Perencana & Editor" → Run workflow**.
 
-## Jadwal 3 konten sehari
+## Jadwal 6 konten sehari (fokus branding)
 
-Perencana otomatis berjalan 3x sehari (05.00, 11.00, 17.00 WIB) dan membuat 2 konten gambar + 1 konten video `cerita`. Urutan giliran video berganti tiap hari (awal, tengah, akhir) supaya pola tidak selalu sama.
+Perencana otomatis berjalan 6x sehari (05.00, 08.00, 11.00, 14.00, 17.00, 19.00 WIB) dan membuat 1 konten tiap giliran. Total harian: **5 konten gambar (single dan carousel bergantian) + 1 video `cerita`**. Posisi video berganti tiap hari (6 posisi) supaya pola tidak selalu sama.
 
-Setelah Anda setujui, tiap konten mengisi slot feed kosong berikutnya sesuai jam di `/jam` (bawaan **07.00, 13.00, atau 19.00 WIB**). Cerita (story) terbit **30 menit setelah feed** (bisa diubah lewat `/jeda`). Bila slot hari ini sudah lewat atau terisi, konten masuk slot hari berikutnya.
+Akun ini dipakai untuk **branding Ruang Tartil**. Dua dari enam konten harian (giliran ke-3 dan ke-6) diberi sudut pandang branding: mengenalkan kelas tartil online anak TK–SMP, membangun kepercayaan orang tua, dan mengajak bergabung. Konten lain tetap membawa pesan branding halus di caption. Tim AI dan editor diminta menyebut Ruang Tartil secara halus tanpa mengarang klaim (harga, diskon, jumlah murid, sertifikat, garansi). Bila stok konten pustaka habis dan AI tidak aktif, konten branding memakai item kategori **Branding** di `content/posts.json` (7 item cadangan).
+
+Setelah Anda setujui, tiap konten mengisi slot feed kosong berikutnya sesuai jam di `/jam` (bawaan **07.00, 10.00, 13.00, 16.00, 19.00, atau 21.00 WIB**). Cerita (story) terbit **30 menit setelah feed** (bisa diubah lewat `/jeda`). Bila slot hari ini sudah lewat atau terisi, konten masuk slot hari berikutnya.
 
 Jam posting tidak selalu tepat di menit yang sama: tiap slot digeser acak ±12 menit (bawaan, bisa diubah lewat `/acak`). Penjadwal GitHub memeriksa tiap 15 menit, jadi waktu terbit nyata jatuh di putaran 10–15 menit terdekat. Untuk variasi lebih, campur jam manual (`/jam`) dan kirim foto sendiri sesekali.
 
@@ -200,7 +202,7 @@ Tanpa ubah kode, kirim perintah ini di chat bot:
 - `/akun @namaakun` — ganti nama akun saja.
 - `/akun @namaakun 6281234567890` — ganti nama akun dan nomor WA.
 - `/wa 6281234567890` — ganti nomor WA saja (boleh ditulis `0812...`, otomatis jadi `62812...`).
-- `/jam 7 13 19` — ganti jam feed (1–4 jam, WIB, boleh pakai menit seperti `7:30`).
+- `/jam 7 10 13 16 19 21` — ganti jam feed (1–6 jam, WIB, boleh pakai menit seperti `7:30`).
 - `/jeda 30` — jeda cerita setelah feed (0–240 menit).
 - `/acak 12` — besar geseran jam acak (0–45 menit, 0 = mati).
 
@@ -248,10 +250,10 @@ Catatan untuk mode motion: Instagram butuh waktu lebih lama memproses video (bia
 
 Cara termudah lewat bot: `/jam`, `/jeda`, `/acak` (lihat bagian "Ganti profil dan jadwal lewat bot"). Nilai bawaan di kode:
 
-- Slot feed: `FEED_SLOTS_WIB` di `lib/common.js` (sekarang 07.00, 13.00, 19.00 WIB).
+- Slot feed: `FEED_SLOTS_WIB` di `lib/common.js` (sekarang 07.00, 10.00, 13.00, 16.00, 19.00, 21.00 WIB).
 - Jeda cerita setelah feed: `STORY_DELAY_MINUTES` di file yang sama (sekarang 30 menit).
 - Geseran jam acak: `JITTER_MINUTES` di file yang sama (sekarang 12 menit).
-- Jam perencana otomatis: baris `cron` di `.github/workflows/plan.yml` (sekarang 22.00, 04.00, 10.00 UTC = 05.00, 11.00, 17.00 WIB).
+- Jam perencana otomatis: baris `cron` di `.github/workflows/plan.yml` (sekarang 22.00, 01.00, 04.00, 07.00, 10.00, 12.00 UTC = 05.00, 08.00, 11.00, 14.00, 17.00, 19.00 WIB).
 - Giliran bot Telegram: baris `cron` di `.github/workflows/telegram-bot.yml` (sekarang tiap 5 jam, disambung terus).
 
 GitHub terkadang menjalankan jadwal terlambat beberapa menit saat sibuk. Ini normal.

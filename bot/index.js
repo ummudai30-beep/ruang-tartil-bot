@@ -48,8 +48,8 @@ const HELP = [
   '/wa 6281234567890 — ganti nomor WhatsApp saja',
   '',
   'Atur jadwal posting otomatis:',
-  '/jam 7 13 19 — atur jam feed (1–4 jam, WIB)',
-  '/jam 7:30 13:00 19:30 — boleh pakai menit',
+  '/jam 7 10 13 16 19 21 — atur jam feed (1–6 jam, WIB)',
+  '/jam 7:30 10:00 13:00 — boleh pakai menit',
   '/jeda 30 — cerita terbit 30 menit setelah feed',
   '/acak 12 — jam feed digeser acak +-12 menit (0 = mati)',
   '',
@@ -66,11 +66,11 @@ const HELP = [
   'Bila mode aktif carousel, 1 foto menjadi slide 1 dan slide penutup dibuat otomatis.',
   '',
   'Alur otomatis:',
-  '1. 🧠 Perencana memilih ide konten (otomatis 3x sehari: 2 gambar + 1 video cerita).',
+  '1. 🧠 Perencana memilih ide konten (otomatis 6x sehari: 5 gambar single/carousel + 1 video cerita, 2 di antaranya fokus branding).',
   '2. ✍️ Editor menulis poin dan caption.',
   '3. 🎨 Tim render di GitHub membuat gambar feed dan cerita (atau carousel / video cerita sesuai mode).',
   '4. Anda menekan "Setujui & jadwalkan" di pratinjau.',
-  '5. 📸 Feed terbit sesuai jam di /jam (bawaan 07.00, 13.00, 19.00 WIB) dengan geseran acak. 📱 Cerita terbit setelahnya (bawaan 30 menit).',
+  '5. 📸 Feed terbit sesuai jam di /jam (bawaan 07.00, 10.00, 13.00, 16.00, 19.00, 21.00 WIB) dengan geseran acak. 📱 Cerita terbit setelahnya (bawaan 30 menit).',
 ].join('\n');
 
 const MODE_ALIASES = {
@@ -335,8 +335,8 @@ async function handleScheduleCommand(chatId, cmd, text) {
           '🕒 Jadwal posting otomatis sekarang:',
           scheduleSummary(current),
           '',
-          'Ganti jam feed dengan: /jam 7 13 19',
-          'Boleh pakai menit: /jam 7:30 13:00 19:30 (1 sampai 4 jam).',
+          'Ganti jam feed dengan: /jam 7 10 13 16 19 21',
+          'Boleh pakai menit: /jam 7:30 10:00 13:00 (1 sampai 6 jam).',
           'Jadwal baru berlaku untuk konten yang disetujui sesudah ini.',
         ].join('\n')
       );
@@ -346,13 +346,13 @@ async function handleScheduleCommand(chatId, cmd, text) {
     for (const p of parts) {
       const m = parseSlot(p);
       if (m === null) {
-        await telegram.sendMessage(chatId, `⚠️ Jam tidak valid: ${p}. Contoh: /jam 7 13 19 atau /jam 7:30 13:00 19:30`);
+        await telegram.sendMessage(chatId, `⚠️ Jam tidak valid: ${p}. Contoh: /jam 7 10 13 16 19 21 atau /jam 7:30 10:00 13:00`);
         return;
       }
       slots.push(m);
     }
-    if (slots.length > 4) {
-      await telegram.sendMessage(chatId, '⚠️ Maksimal 4 jam feed per hari.');
+    if (slots.length > 6) {
+      await telegram.sendMessage(chatId, '⚠️ Maksimal 6 jam feed per hari.');
       return;
     }
     const next = normalizeSchedule({ ...current, feedSlots: slots });
@@ -455,7 +455,7 @@ async function handleCommand(chatId, text, messageId) {
     if (!arg) {
       await telegram.sendMessage(
         chatId,
-        `🎛️ Mode postingan sekarang: ${current}\n\n${list}\n\nGanti dengan: /mode single, /mode carousel, /mode motion, atau /mode cerita.\nMode berlaku untuk konten baru berikutnya (perintah /mulai dan foto kiriman).\nJadwal otomatis harian selalu memakai pola 2 gambar + 1 video cerita.`
+        `🎛️ Mode postingan sekarang: ${current}\n\n${list}\n\nGanti dengan: /mode single, /mode carousel, /mode motion, atau /mode cerita.\nMode berlaku untuk konten baru berikutnya (perintah /mulai dan foto kiriman).\nJadwal otomatis harian selalu memakai pola 5 gambar (single/carousel) + 1 video cerita, dengan 2 konten fokus branding.`
       );
       return;
     }
@@ -671,7 +671,7 @@ async function handleCallback(cb) {
       await telegram.answerCallback(cb.id, `Status sekarang: ${STATUS_LABEL[item.status] || item.status}`);
       return;
     }
-    // Cari slot feed kosong berikutnya (07.00 / 13.00 / 19.00 WIB).
+    // Cari slot feed kosong berikutnya sesuai jam di /jam (bawaan 6 jam: 07.00–21.00 WIB).
     const takenFeeds = queue.items
       .filter((i) => i.id !== item.id && i.status === 'scheduled' && i.schedule?.feed)
       .map((i) => i.schedule.feed);

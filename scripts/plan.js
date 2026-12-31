@@ -17,10 +17,13 @@ const { asPlanner, asEditor, aiEnabled } = require('../lib/ai');
 const { pickStyle, applyLibraryStyle } = require('../lib/style');
 const telegram = require('../lib/telegram');
 
-// Mode otomatis untuk jadwal harian: 2 konten gambar + 1 konten video cerita.
-// Urutan giliran video berganti tiap hari (hari ke-1: awal, ke-2: tengah, ke-3: akhir)
+// Mode otomatis untuk jadwal harian: 5 konten gambar (single/carousel bergantian)
+// + 1 konten video cerita. Urutan giliran video berganti tiap hari (6 posisi)
 // supaya pola postingan tidak selalu sama.
-const AUTO_PATTERN = ['single', 'carousel', 'cerita'];
+// Dua dari enam konten harian diberi sudut pandang branding (indeks 2 dan 5).
+const IMAGE_PER_DAY = 5;
+const VIDEO_PER_DAY = 1;
+const AUTO_PER_DAY = IMAGE_PER_DAY + VIDEO_PER_DAY;
 function wibDate(value) {
   return new Date(new Date(value).getTime() + 7 * 3600 * 1000).toISOString().slice(0, 10);
 }
@@ -30,10 +33,19 @@ function autoModeForToday(queue) {
     (i) => i.source !== 'foto' && !i.revisionOf && wibDate(i.createdAt) === today
   );
   const dayNum = Math.floor(Date.parse(`${today}T00:00:00Z`) / 86400000);
-  const videoPos = ((dayNum % 3) + 3) % 3;
-  const pattern = ['single', 'carousel'];
-  pattern.splice(videoPos, 0, 'cerita');
-  return pattern[todayItems.length % pattern.length];
+  const videoPos = ((dayNum % AUTO_PER_DAY) + AUTO_PER_DAY) % AUTO_PER_DAY;
+  const pattern = [];
+  let img = 0;
+  for (let i = 0; i < AUTO_PER_DAY; i++) {
+    if (i === videoPos) pattern.push('cerita');
+    else pattern.push(img++ % 2 === 0 ? 'single' : 'carousel');
+  }
+  const idx = todayItems.length % AUTO_PER_DAY;
+  let mode = pattern[idx];
+  // Bila video hari ini sudah dibuat (mis. jadwal terulang), ganti dengan gambar.
+  const videosToday = todayItems.filter((i) => normalizeMode(i.mode) === 'cerita').length;
+  if (mode === 'cerita' && videosToday >= VIDEO_PER_DAY) mode = 'single';
+  return { mode, index: idx };
 }
 
 async function main() {
@@ -42,9 +54,12 @@ async function main() {
   const revisionOf = (process.env.REVISION_OF || process.argv[2] || '').trim();
   const mode = aiEnabled() ? 'AI' : 'pustaka';
   // Mode dari input workflow (bila dijalankan manual / lewat /mulai).
-  // Bila kosong (jadwal otomatis harian), pakai pola 2 gambar + 1 video.
+  // Bila kosong (jadwal otomatis harian), pakai pola 5 gambar + 1 video.
   const requestedMode = String(process.env.MODE || '').trim();
-  const autoMode = requestedMode ? '' : autoModeForToday(queue);
+  const auto = requestedMode ? null : autoModeForToday(queue);
+  const autoMode = auto ? auto.mode : '';
+  // Fokus branding: dua konten otomatis per hari (indeks ke-3 dan ke-6).
+  const branding = Boolean(auto && (auto.index === 2 || auto.index === 5));
 
   let base = null;
   if (revisionOf) {
@@ -74,7 +89,7 @@ async function main() {
       arabNote: base.arabNote || '',
     };
   } else {
-    draft = await asPlanner({ recentTitles, usedLibraryIds, style });
+    draft = await asPlanner({ recentTitles, usedLibraryIds, style, branding });
   }
   // Mode pustaka: susun ulang caption sesuai gaya. Mode AI: gaya diminta ke AI.
   if (draft.source === 'pustaka' && !base) {
@@ -148,7 +163,7 @@ async function main() {
       .join('\n')
   );
 
-  console.log(`Konten dibuat: ${id} (${formatWib(new Date())}), mode: ${chosenMode}`);
+  console.log(`Konten dibuat: ${id} (${formatWib(new Date())}), mode: ${chosenMode}${branding ? ', fokus branding' : ''}`);
 }
 
 main().catch(async (err) => {
