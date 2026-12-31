@@ -123,7 +123,7 @@ Pustaka konten (`content/posts.json`) sudah memuat topik bertulisan Arab: **Huru
 
 ### Foto latar bawaan
 
-Gambar feed dan cerita mode `single` (dan cerita pada mode `carousel`) memakai foto latar dari koleksi foto bawaan di `assets/foto/`. Tidak perlu API key dan tidak ada batas permintaan, jadi foto selalu tersedia saat render di GitHub Actions. Foto dipilih bergiliran sesuai kategori dan topik konten (Al-Qur'an, sajadah, Kaaba, Masjid Nabawi).
+Gambar feed dan cerita mode `single` (dan cerita pada mode `carousel`) memakai foto latar dari koleksi foto bawaan di `assets/foto/`. Tidak perlu API key dan tidak ada batas permintaan, jadi foto selalu tersedia saat render di GitHub Actions. Koleksinya 23 foto: mushaf Al-Qur'an, suasana belajar mengaji (halaqah, santri, madrasah, membaca Al-Qur'an), masjid modern (Sultan Qaboos, Istiqlal, Sultan Omar Ali Saifuddin, Al-Akbar, Kocatepe, Diyanet, Masjid Amman), Kaaba, Masjid Nabawi, dan sajadah. Foto dipilih bergiliran sesuai kategori dan topik konten.
 
 - Semua foto berasal dari Wikimedia Commons dengan lisensi bebas (Public domain, CC0, atau CC BY).
 - Daftar pembuat, lisensi, dan tautan sumber ada di `assets/foto/kredit.json`.
