@@ -33,7 +33,7 @@
     {
       "id": "c-20261231-1527-klv",
       "createdAt": "2026-12-31T08:27:28.176Z",
-      "status": "scheduled",
+      "status": "published",
       "mode": "single",
       "source": "ai",
       "category": "Tajwid Dasar",
@@ -63,10 +63,26 @@
         "feed": "2026-12-31T08:28:59.096Z",
         "story": "2026-12-31T08:28:59.096Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18011989503042921",
+          "permalink": "https://www.instagram.com/p/DhmzOfBj1pM/",
+          "at": "2026-12-31T08:29:39.722Z"
+        },
+        "facebook": {
+          "id": "122099509551605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122099509587605882",
+          "at": "2026-12-31T08:29:47.147Z"
+        },
+        "story": {
+          "id": "17973195249208301",
+          "at": "2026-12-31T08:30:00.683Z"
+        }
+      },
       "renderedAt": "2026-12-31T08:27:53.163Z",
       "approvedAt": "2026-12-31T08:28:59.096Z",
-      "publishNow": true
+      "publishNow": true,
+      "publishedAt": "2026-12-31T08:30:00.683Z"
     }
   ]
 }
