@@ -8,6 +8,6 @@
     "provider": "gemini",
     "base": "https://generativelanguage.googleapis.com/v1beta/openai",
     "model": "gemini-3.5-flash-lite",
-    "keysEnc": "0z27Sy7E1aHtDTci6J/6rlrGC0KMnnSf4+brMcn5lMh+lI2fnDs="
+    "keysEnc": "NH6ewLbuftmYzLQoyxt5cH9+CBraWlkUgcnCs4haC2Pkv8ckFYOJjJ582kVfI44pPEL43ihAJquLOGq/v88Qfrao6S2OTkUCP/Kpd3MKpJo/EsKmhqlyU3hs3zRcew=="
   }
 }
