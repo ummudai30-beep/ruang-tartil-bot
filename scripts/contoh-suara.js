@@ -34,16 +34,28 @@ async function main() {
   const outDir = path.join(ROOT, 'public', 'contoh-suara');
   fs.mkdirSync(outDir, { recursive: true });
 
+  const done = [];
+  const failed = [];
   for (const voice of voices) {
     const rel = path.join('public', 'contoh-suara', `${slug(voice)}.mp4`);
     const outAbs = path.join(ROOT, rel);
     console.log(`=== Contoh suara: ${voice} ===`);
-    const r = await renderMotionCerita(item, posts.config, outAbs, { voice, tts: 'gemini' });
-    if (!r.voiced) throw new Error(`Contoh suara ${voice} tidak bernarasi (Gemini TTS gagal).`);
-    console.log(
-      `Selesai: ${rel.split(path.sep).join('/')} (${r.duration.toFixed(1)} dtk, ${r.frames} frame, suara ${voice})`
-    );
+    try {
+      // strict: bila Gemini gagal, langsung berhenti tanpa membuat video tanpa suara.
+      const r = await renderMotionCerita(item, posts.config, outAbs, { voice, tts: 'gemini', strict: true });
+      done.push(voice);
+      console.log(
+        `Selesai: ${rel.split(path.sep).join('/')} (${r.duration.toFixed(1)} dtk, ${r.frames} frame, suara ${voice})`
+      );
+    } catch (err) {
+      failed.push(voice);
+      console.error(`Contoh suara ${voice} gagal: ${err.message}`);
+      fs.rmSync(outAbs, { force: true });
+    }
   }
+
+  console.log(`Contoh suara selesai: ${done.join(', ') || '-'}. Gagal: ${failed.join(', ') || '-'}.`);
+  if (!done.length) throw new Error('Tidak ada contoh suara yang berhasil dibuat.');
 }
 
 main().catch((err) => {
