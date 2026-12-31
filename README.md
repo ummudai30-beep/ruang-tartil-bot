@@ -113,6 +113,15 @@ Slide carousel juga bergiliran tema mengikuti gaya tulisan: **Terang** (latar te
 
 Setiap konten baru memakai gaya tulisan yang berbeda secara otomatis (bergiliran, 10 gaya): Santai, Tanya-Jawab, Checklist, Kisah Singkat, Mitos vs Fakta, Singkat Padat, Langkah demi Langkah, Kuis Mini, Nasihat Hangat, dan Sorot Inti. Gaya berikutnya selalu lanjut dari gaya konten terakhir, jadi tidak ada gaya yang muncul dua kali berurutan. Gaya tampil di pesan pratinjau Telegram (`🖋️ Gaya tulisan`). Bila AI aktif, AI diminta menulis caption sesuai gaya itu; bila mode pustaka, caption disusun ulang dari poin pustaka dengan gaya tersebut. Poin dan fakta tidak diubah.
 
+### Topik huruf hijaiyah dan ayat Al-Qur'an
+
+Pustaka konten (`content/posts.json`) sudah memuat topik bertulisan Arab: **Huruf Hijaiyah** (28 huruf hijaiyah, 6 huruf yang tidak bisa bersambung, pasangan huruf yang sering tertukar) dan **Ayat Pilihan** (QS. Al-Fatihah, QS. Al-'Asr, QS. Al-Ikhlas, QS. Al-Falaq). Topik ini muncul otomatis saat giliran konten pustaka di mode tanpa AI.
+
+- Teks Arab ditampilkan dengan font **Amiri** (gratis, lisensi SIL OFL) di kartu putih, lalu judul dan poin berbahasa Indonesia. Huruf Latin tetap memakai Poppins.
+- Topik bertulisan Arab selalu memakai tata letak khusus Arab dan mode `single` (gambar feed + cerita), walaupun mode aktif carousel atau video. Foto Pexels tidak dipakai supaya teks Arab tetap jelas.
+- Teks ayat diambil dari mushaf digital edisi sederhana (quran-simple, riwayat Hafs) lewat api.alquran.cloud. Jangan mengubah tulisan Arab di `content/posts.json`; bila ingin menambah ayat, salin teksnya dari mushaf tepercaya lalu periksa ulang.
+- Mode AI tetap diminta menulis dengan huruf Latin dan tidak membuat ayat sendiri, supaya tidak ada teks Arab yang keliru.
+
 ### Foto latar dari Pexels (opsional)
 
 Gambar feed dan cerita mode `single` (dan cerita pada mode `carousel`) memakai foto latar dari Pexels yang tampil jelas di bagian atas gambar. Cara mengisi:

@@ -18,9 +18,9 @@ async function renderSingle(item, config) {
   const feedAbs = path.join(ROOT, 'public', 'posts', `${item.id}.png`);
   const storyAbs = path.join(ROOT, 'public', 'stories', `${item.id}.png`);
 
-  const photo = await fetchPhoto(item);
+  const photo = item.arab ? null : await fetchPhoto(item);
   await renderFeed(item, config, feedAbs, { photo });
-  console.log(`Feed  : ${toRel(feedAbs)}${photo ? ' (foto latar Pexels)' : ''}`);
+  console.log(`Feed  : ${toRel(feedAbs)}${item.arab ? ' (tata letak Arab)' : photo ? ' (foto latar Pexels)' : ''}`);
 
   await renderStory(item, config, storyAbs, { photo });
   console.log(`Cerita: ${toRel(storyAbs)}`);
@@ -143,17 +143,23 @@ async function main() {
 
   const isPhoto = Boolean(item.photo);
   const isPhotoCarousel = Array.isArray(item.photos) && item.photos.length > 0;
+  // Topik dengan teks Arab (huruf hijaiyah / ayat) selalu memakai tata letak Arab (mode single).
+  const isArab = Boolean(item.arab);
   const mode = isPhotoCarousel
     ? 'carousel'
     : isPhoto
       ? 'single'
-      : normalizeMode(item.mode || process.env.RENDER_MODE || 'single');
+      : isArab
+        ? 'single'
+        : normalizeMode(item.mode || process.env.RENDER_MODE || 'single');
   console.log(
     isPhotoCarousel
       ? `Mode render: carousel foto kiriman (${item.photos.length} foto)`
       : isPhoto
         ? `Mode render: foto kiriman (${item.photo})`
-        : `Mode render: ${mode}`
+        : isArab
+          ? 'Mode render: single (tata letak Arab)'
+          : `Mode render: ${mode}`
   );
 
   let images;

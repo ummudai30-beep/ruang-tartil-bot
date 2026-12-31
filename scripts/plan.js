@@ -70,6 +70,8 @@ async function main() {
       caption: base.caption,
       storyText: base.storyText,
       hashtags: base.hashtags || [],
+      arab: base.arab || '',
+      arabNote: base.arabNote || '',
     };
   } else {
     draft = await asPlanner({ recentTitles, usedLibraryIds, style });
@@ -113,6 +115,8 @@ async function main() {
     style: style.id,
     title: edited.title,
     points: edited.points,
+    arab: edited.arab || draft.arab || undefined,
+    arabNote: edited.arabNote || draft.arabNote || undefined,
     caption: edited.caption,
     hashtags: edited.hashtags.length ? edited.hashtags : [],
     storyText: edited.storyText,
