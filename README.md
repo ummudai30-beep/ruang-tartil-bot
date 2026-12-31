@@ -107,6 +107,8 @@ Untuk Gemini di Secrets repo:
 
 ### Gaya tulisan bergiliran
 
+Postingan feed dengan foto memakai 4 tata letak yang bergiliran mengikuti gaya tulisan, sehingga tampilan feed tidak monoton: **Panel** (foto di atas, kartu putih di bawah), **Bingkai** (foto dalam bingkai membulat, judul rata kiri, daftar bernomor), **Kutipan** (foto penuh dengan gradasi gelap, judul besar putih, satu poin inti), dan **Papan Navy** (latar biru tua penuh, foto berbingkai putih, teks putih). Tata letak hanya berganti bila foto Pexels tersedia; tanpa foto, feed memakai tampilan lama.
+
 Setiap konten baru memakai gaya tulisan yang berbeda secara otomatis (bergiliran, 10 gaya): Santai, Tanya-Jawab, Checklist, Kisah Singkat, Mitos vs Fakta, Singkat Padat, Langkah demi Langkah, Kuis Mini, Nasihat Hangat, dan Sorot Inti. Gaya berikutnya selalu lanjut dari gaya konten terakhir, jadi tidak ada gaya yang muncul dua kali berurutan. Gaya tampil di pesan pratinjau Telegram (`🖋️ Gaya tulisan`). Bila AI aktif, AI diminta menulis caption sesuai gaya itu; bila mode pustaka, caption disusun ulang dari poin pustaka dengan gaya tersebut. Poin dan fakta tidak diubah.
 
 ### Foto latar dari Pexels (opsional)
