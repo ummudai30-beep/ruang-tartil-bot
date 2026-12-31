@@ -251,7 +251,7 @@
     {
       "id": "c-20261231-2237-53k",
       "createdAt": "2026-12-31T15:37:25.751Z",
-      "status": "review",
+      "status": "revisi",
       "mode": "carousel",
       "source": "ai",
       "category": "Tips",
@@ -287,7 +287,8 @@
       },
       "schedule": null,
       "published": {},
-      "renderedAt": "2026-12-31T15:38:34.388Z"
+      "renderedAt": "2026-12-31T15:38:34.388Z",
+      "note": "Sedang direvisi editor"
     }
   ]
 }
