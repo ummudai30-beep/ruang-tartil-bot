@@ -29,17 +29,18 @@ async function renderSingle(item, config) {
 }
 
 async function renderCarousel(item, config) {
+  const photo = await fetchPhoto(item);
   const slidesAbs = await renderCarouselSlides(
     item,
     config,
     path.join(ROOT, 'public', 'posts'),
-    item.id
+    item.id,
+    { photo }
   );
   const slides = slidesAbs.map(toRel);
   slides.forEach((s) => console.log(`Slide : ${s}`));
 
   const storyAbs = path.join(ROOT, 'public', 'stories', `${item.id}.png`);
-  const photo = await fetchPhoto(item);
   await renderStory(item, config, storyAbs, { photo });
   console.log(`Cerita: ${toRel(storyAbs)}${photo ? ' (foto latar Pexels)' : ''}`);
 
