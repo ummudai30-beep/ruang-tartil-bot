@@ -233,11 +233,13 @@ Ganti mode lewat Telegram: `/mode carousel`, `/mode motion`, `/mode cerita`, ata
 | `single` | 1 gambar feed (1080×1350) + 1 gambar cerita (1080×1920). Ini mode bawaan. |
 | `carousel` | 1 postingan feed berisi 5 slide: sampul, 1 slide per poin (3–4 slide), dan penutup. Cerita tetap 1 gambar. Slide dibuat otomatis dari poin konten. |
 | `motion` | Video pendek 5 detik (1080×1920, 30 fps, tanpa suara) untuk reel feed dan video untuk cerita. Judul dan poin masuk satu per satu. |
-| `cerita` | Video motion ±15–30 detik (1080×1920, 30 fps) dengan **narasi suara Bahasa Indonesia** (edge-tts, gratis), **suara pria** `id-ID-ArdiNeural`. 5 adegan: judul, 3 poin, dan ajakan. Transisi sapuan oranye. Video yang sama dipakai untuk reel feed dan cerita. |
+| `cerita` | Video motion ±15–30 detik (1080×1920, 30 fps) dengan **narasi suara Bahasa Indonesia** (Gemini TTS, suara `Charon`), cadangan edge-tts (`id-ID-ArdiNeural`). 5 adegan: judul, 3 poin, dan ajakan. Transisi sapuan oranye. Video yang sama dipakai untuk reel feed dan cerita. |
 
-Ganti suara narasi mode cerita? Ubah `VOICE` di `lib/motion-story.js` (atau isi env `CERITA_VOICE` di workflow render). Pilihan suara edge-tts: `id-ID-ArdiNeural` (pria) dan `id-ID-GadisNeural` (wanita).
+Narasi mode cerita memakai **Gemini TTS** (`gemini-3.8-flash-tts`) dengan kunci Gemini yang sama seperti Tim AI (dari bot Telegram atau Secrets `AI_API_KEY`). Bila Gemini gagal (misalnya kunci tidak mendukung TTS atau kuota habis), narasi otomatis memakai edge-tts (gratis). Bila keduanya gagal, video tetap dibuat tanpa suara.
 
-Semua mode tetap gratis: gambar dan video dibuat di GitHub memakai ffmpeg (sudah tersedia di GitHub Actions), tanpa layanan berbayar dan tanpa kunci AI. Narasi mode cerita memakai edge-tts (gratis, dipasang otomatis di workflow render). Bila layanan narasi sedang gagal, video tetap dibuat tanpa suara.
+Ganti pengaturan narasi lewat env di workflow render: `CERITA_GEMINI_VOICE` (suara Gemini, bawaan `Charon`; lihat daftar suara di dokumen Gemini TTS), `CERITA_GEMINI_MODEL` (bawaan `gemini-3.8-flash-tts`), `CERITA_TTS` (`auto`, `gemini`, atau `edge`), dan `CERITA_VOICE` (suara edge-tts: `id-ID-ArdiNeural` pria, `id-ID-GadisNeural` wanita).
+
+Gambar dan video dibuat di GitHub memakai ffmpeg. Gemini TTS memakai kunci API yang sudah ada; edge-tts tetap gratis dan dipasang otomatis di workflow render sebagai cadangan.
 
 Catatan untuk mode motion: Instagram butuh waktu lebih lama memproses video (biasanya 1–3 menit). Penjadwal menunggu sampai 5 menit. Repo tetap harus Public agar Instagram bisa mengambil file video.
 
@@ -271,5 +273,5 @@ Cek pesan ⚠️ di Telegram, lalu lihat log di tab **Actions** pada workflow ya
 - **`Instagram gagal memproses media`** atau **`Waktu tunggu proses media habis`** (mode motion) → video masih diproses Instagram atau file terlalu besar. Coba jalankan ulang workflow penjadwal.
 - **`ffmpeg tidak ditemukan`** → hanya terjadi di komputer lokal. Di GitHub Actions ffmpeg sudah tersedia.
 - **`Semua kunci AI gagal dipakai`** → periksa kunci/model lewat `/api` di bot, atau isi ulang dengan `/api gemini KUNCI1 KUNCI2 KUNCI3`. Cek juga kuota harian tiap kunci.
-- **Narasi suara tidak ada (mode cerita)** → lihat log workflow "2. Tim Render (GitHub)". Pastikan langkah `pip install edge-tts` berhasil. Video tetap dibuat tanpa suara.
+- **Narasi suara tidak ada (mode cerita)** → lihat log workflow "2. Tim Render (GitHub)". Bila Gemini TTS gagal, log menyebut alasannya lalu memakai edge-tts. Pastikan langkah `pip install edge-tts` berhasil dan kunci Gemini aktif. Video tetap dibuat tanpa suara.
 - **Bot berhenti sebentar** → GitHub kadang menjalankan jadwal terlambat beberapa menit; bot menyambung sendiri.

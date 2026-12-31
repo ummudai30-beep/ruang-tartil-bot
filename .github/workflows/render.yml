@@ -50,6 +50,13 @@ jobs:
         env:
           ITEM_ID: ${{ inputs.item_id }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          # Narasi mode cerita: Gemini TTS pakai kunci Gemini yang sama dengan Tim AI.
+          # Kunci dari bot tersimpan terenkripsi dengan TELEGRAM_BOT_TOKEN.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_API_KEY_2: ${{ secrets.AI_API_KEY_2 }}
+          AI_API_KEY_3: ${{ secrets.AI_API_KEY_3 }}
+          CERITA_GEMINI_VOICE: ${{ vars.CERITA_GEMINI_VOICE }}
         run: node scripts/render.js
 
       - name: Simpan gambar ke repo
