@@ -1,4 +1,5 @@
-// Membuat contoh video cerita dengan beberapa suara Gemini TTS untuk dibandingkan.
+// Membuat contoh video singkat dengan beberapa suara Gemini TTS untuk dibandingkan.
+// Satu video = satu adegan + satu kalimat narasi (hemat kuota TTS gratis: 1 permintaan per suara).
 // Hasil disimpan di public/contoh-suara/<nama-suara>.mp4. Antrean tidak diubah.
 // Pakai: ITEM_ID=c-... VOICES=Charon,Puck,Iapetus,Kore node scripts/contoh-suara.js
 const fs = require('fs');
@@ -34,6 +35,9 @@ async function main() {
   const outDir = path.join(ROOT, 'public', 'contoh-suara');
   fs.mkdirSync(outDir, { recursive: true });
 
+  // Kalimat contoh dari konten: judul + poin pertama (muat di 3 baris subjudul).
+  const narration = `${item.title}. ${item.points[0]}`;
+
   const done = [];
   const failed = [];
   for (const voice of voices) {
@@ -41,8 +45,24 @@ async function main() {
     const outAbs = path.join(ROOT, rel);
     console.log(`=== Contoh suara: ${voice} ===`);
     try {
+      // Satu adegan saja: video pendek berisi kalimat contoh dengan suara ini.
+      const scene = {
+        theme: 'dark',
+        art: 'book',
+        title: [
+          { t: 'Contoh', c: 'white' },
+          { t: 'Suara', c: 'white' },
+          { t: voice, c: 'orange' },
+        ],
+        narration,
+      };
       // strict: bila Gemini gagal, langsung berhenti tanpa membuat video tanpa suara.
-      const r = await renderMotionCerita(item, posts.config, outAbs, { voice, tts: 'gemini', strict: true });
+      const r = await renderMotionCerita(item, posts.config, outAbs, {
+        voice,
+        tts: 'gemini',
+        strict: true,
+        scenes: [scene],
+      });
       done.push(voice);
       console.log(
         `Selesai: ${rel.split(path.sep).join('/')} (${r.duration.toFixed(1)} dtk, ${r.frames} frame, suara ${voice})`
