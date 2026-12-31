@@ -38,6 +38,7 @@ const HELP = [
   '/jam — lihat atau ganti jam posting otomatis harian (WIB)',
   '/jeda — lihat atau ganti jeda cerita setelah feed (menit)',
   '/acak — lihat atau ganti jam acak agar tidak selalu tepat di menit yang sama',
+  '/auto — nyalakan atau matikan persetujuan otomatis (/auto on, /auto off); tanpa klik Setujui',
   '/api — lihat atau tautkan API key AI (Gemini + 2 kunci cadangan)',
   '/antri — lihat antrean dan jadwal konten (WIB)',
   '/terbit — lihat konten yang sudah terbit',
@@ -69,7 +70,7 @@ const HELP = [
   '1. 🧠 Perencana memilih ide konten (otomatis 6x sehari: 5 gambar single/carousel + 1 video cerita, 2 di antaranya fokus branding).',
   '2. ✍️ Editor menulis poin dan caption.',
   '3. 🎨 Tim render di GitHub membuat gambar feed dan cerita (atau carousel / video cerita sesuai mode).',
-  '4. Anda menekan "Setujui & jadwalkan" di pratinjau.',
+  '4. Anda menekan "Setujui & jadwalkan" di pratinjau (atau langsung terjadwal bila /auto on).',
   '5. 📸 Feed terbit sesuai jam di /jam (bawaan 07.00, 10.00, 13.00, 16.00, 19.00, 21.00 WIB) dengan geseran acak. 📱 Cerita terbit setelahnya (bawaan 30 menit).',
 ].join('\n');
 
@@ -397,6 +398,59 @@ async function handleScheduleCommand(chatId, cmd, text) {
   }
 }
 
+async function handleAutoCommand(chatId, text) {
+  const settings = await loadSettingsFile();
+  const parts = text.trim().split(/\s+/);
+  const arg = String(parts[1] || '').toLowerCase();
+  const now = settings.autoApprove === true;
+  const statusText = now
+    ? 'aktif — konten yang selesai dirender langsung terjadwal ke slot kosong berikutnya, tanpa menekan Setujui.'
+    : 'mati — setiap konten menunggu tombol Setujui di Telegram.';
+
+  if (!arg) {
+    await telegram.sendMessage(
+      chatId,
+      [
+        `🤖 Persetujuan otomatis sekarang: ${now ? 'AKTIF' : 'MATI'}`,
+        `Status: ${statusText}`,
+        '',
+        'Nyalakan: /auto on',
+        'Matikan: /auto off',
+        '',
+        'Saat aktif, pratinjau tetap dikirim ke Telegram. Anda masih bisa menekan Revisi atau Tolak sebelum konten terbit.',
+      ].join('\n')
+    );
+    return;
+  }
+
+  if (['on', 'nyala', 'aktif', '1', 'ya'].includes(arg)) {
+    settings.autoApprove = true;
+    await gh.putJsonFile('content/settings.json', settings, 'auto: persetujuan otomatis aktif');
+    await telegram.sendMessage(
+      chatId,
+      [
+        '✅ Persetujuan otomatis AKTIF.',
+        'Konten yang selesai dirender langsung dijadwalkan ke slot feed kosong berikutnya (sesuai /jam).',
+        'Pratinjau tetap dikirim ke Telegram dengan tombol Revisi dan Tolak.',
+        'Matikan dengan: /auto off',
+      ].join('\n')
+    );
+    return;
+  }
+
+  if (['off', 'mati', 'nonaktif', '0', 'tidak'].includes(arg)) {
+    settings.autoApprove = false;
+    await gh.putJsonFile('content/settings.json', settings, 'auto: persetujuan otomatis mati');
+    await telegram.sendMessage(
+      chatId,
+      '❌ Persetujuan otomatis MATI.\nSetiap konten baru menunggu tombol Setujui di Telegram.'
+    );
+    return;
+  }
+
+  await telegram.sendMessage(chatId, 'Format: /auto on atau /auto off. Ketik /auto untuk melihat status.');
+}
+
 async function startPlan(chatId, text) {
   const arg = String(text.trim().split(/\s+/)[1] || '').toLowerCase();
   let mode = await loadMode();
@@ -438,6 +492,11 @@ async function handleCommand(chatId, text, messageId) {
 
   if (cmd === '/jam' || cmd === '/jadwal' || cmd === '/jeda' || cmd === '/acak') {
     await handleScheduleCommand(chatId, cmd, text);
+    return;
+  }
+
+  if (cmd === '/auto' || cmd === '/otomatis') {
+    await handleAutoCommand(chatId, text);
     return;
   }
 
@@ -718,10 +777,18 @@ async function handleCallback(cb) {
     return;
   }
 
+  // Konten yang sudah dijadwalkan lewat persetujuan otomatis masih boleh direvisi/ditolak
+  // selama belum terbit.
+  const canUndoAuto = item.status === 'scheduled' && item.autoApproved && !item.published?.feed;
+
   if (action === 'revise') {
-    if (item.status !== 'review') {
+    if (item.status !== 'review' && !canUndoAuto) {
       await telegram.answerCallback(cb.id, `Status sekarang: ${STATUS_LABEL[item.status] || item.status}`);
       return;
+    }
+    if (canUndoAuto) {
+      item.schedule = null;
+      delete item.autoApproved;
     }
     item.status = 'revisi';
     item.note = 'Sedang direvisi editor';
@@ -735,9 +802,13 @@ async function handleCallback(cb) {
   }
 
   if (action === 'reject') {
-    if (item.status !== 'review') {
+    if (item.status !== 'review' && !canUndoAuto) {
       await telegram.answerCallback(cb.id, `Status sekarang: ${STATUS_LABEL[item.status] || item.status}`);
       return;
+    }
+    if (canUndoAuto) {
+      item.schedule = null;
+      delete item.autoApproved;
     }
     item.status = 'rejected';
     item.rejectedAt = new Date().toISOString();

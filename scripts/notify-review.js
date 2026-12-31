@@ -1,6 +1,6 @@
 // Kirim pratinjau konten (single / carousel / motion) ke Telegram dengan tombol persetujuan.
 const path = require('path');
-const { ROOT, loadQueue, loadPosts, composeCaption, normalizeMode, MODES, loadSchedule } = require('../lib/common');
+const { ROOT, loadQueue, loadPosts, composeCaption, normalizeMode, MODES, loadSchedule, formatWib } = require('../lib/common');
 const { styleLabel } = require('../lib/style');
 const telegram = require('../lib/telegram');
 
@@ -21,6 +21,17 @@ async function main() {
   const slides = item.images.carousel || [];
 
   const modeLabel = item.photo || item.photos ? 'foto kiriman Anda' : (MODES[mode] || mode);
+  // Bila persetujuan otomatis aktif, konten sudah dijadwalkan oleh tim render.
+  const auto = item.autoApproved && item.status === 'scheduled' && item.schedule;
+
+  const autoNote = auto
+    ? [
+        '✅ Disetujui otomatis & sudah terjadwal (persetujuan otomatis aktif).',
+        `📸 Feed: ${formatWib(item.schedule.feed)}`,
+        `📱 Cerita: ${formatWib(item.schedule.story)}`,
+        'Masih bisa diubah: tekan ✏️ Revisi atau ❌ Tolak. Matikan lewat /auto off.',
+      ]
+    : [];
 
   const caption = [
     `🎨 Tim render selesai! Pratinjau postingan (${modeLabel}):`,
@@ -34,23 +45,34 @@ async function main() {
     'Caption:',
     composeCaption(item, posts),
     '',
-    '✅ Setujui = masuk jadwal otomatis  •  🚀 Terbitkan = langsung terbit sekarang',
+    ...(auto
+      ? autoNote
+      : ['✅ Setujui = masuk jadwal otomatis  •  🚀 Terbitkan = langsung terbit sekarang']),
     '',
     `ID: ${item.id}`,
   ].join('\n');
 
-  const replyMarkup = {
-    inline_keyboard: [
-      [
-        { text: '✅ Setujui', callback_data: `approve|${item.id}` },
-        { text: '🚀 Terbitkan', callback_data: `now|${item.id}` },
-      ],
-      [
-        { text: '✏️ Revisi', callback_data: `revise|${item.id}` },
-        { text: '❌ Tolak', callback_data: `reject|${item.id}` },
-      ],
-    ],
-  };
+  const replyMarkup = auto
+    ? {
+        inline_keyboard: [
+          [
+            { text: '✏️ Revisi', callback_data: `revise|${item.id}` },
+            { text: '❌ Tolak', callback_data: `reject|${item.id}` },
+          ],
+        ],
+      }
+    : {
+        inline_keyboard: [
+          [
+            { text: '✅ Setujui', callback_data: `approve|${item.id}` },
+            { text: '🚀 Terbitkan', callback_data: `now|${item.id}` },
+          ],
+          [
+            { text: '✏️ Revisi', callback_data: `revise|${item.id}` },
+            { text: '❌ Tolak', callback_data: `reject|${item.id}` },
+          ],
+        ],
+      };
 
   const storyDelay = loadSchedule().storyDelta;
   const storyCaption = [

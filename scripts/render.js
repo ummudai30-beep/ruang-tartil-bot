@@ -2,7 +2,16 @@
 // Mode: single (gambar feed + cerita), carousel (beberapa slide feed + cerita), motion (video reel + video cerita).
 const fs = require('fs');
 const path = require('path');
-const { ROOT, loadPosts, loadQueue, saveQueue, normalizeMode } = require('../lib/common');
+const {
+  ROOT,
+  loadPosts,
+  loadQueue,
+  saveQueue,
+  normalizeMode,
+  autoApproveEnabled,
+  computeSchedule,
+  formatWib,
+} = require('../lib/common');
 const { renderFeed, renderStory } = require('../lib/render');
 const { renderCarouselSlides, renderClosingSlide } = require('../lib/carousel');
 const { renderMotionFeed, renderMotionStory } = require('../lib/motion');
@@ -181,6 +190,22 @@ async function main() {
   item.mode = mode;
   item.images = images;
   item.renderedAt = new Date().toISOString();
+
+  // Persetujuan otomatis (bila dinyalakan lewat /auto on di bot Telegram):
+  // konten baru yang masih menunggu persetujuan langsung dijadwalkan.
+  if (item.status === 'review' && autoApproveEnabled()) {
+    const takenFeeds = queue.items
+      .filter((i) => i.id !== item.id && i.status === 'scheduled' && i.schedule?.feed)
+      .map((i) => i.schedule.feed);
+    item.schedule = computeSchedule(new Date(), takenFeeds);
+    item.status = 'scheduled';
+    item.approvedAt = new Date().toISOString();
+    item.autoApproved = true;
+    console.log(
+      `Disetujui otomatis: ${itemId} -> feed ${formatWib(item.schedule.feed)}, cerita ${formatWib(item.schedule.story)}`
+    );
+  }
+
   saveQueue(queue);
   console.log(`Selesai render ${itemId}`);
 }

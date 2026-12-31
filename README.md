@@ -9,7 +9,7 @@ Alurnya:
 3. **🎨 Tim render di GitHub** membuat bahan postingan sesuai mode: gambar biasa (single), carousel (beberapa slide), motion (video pendek 5 detik), atau **cerita** (video ±15 detik dengan narasi suara). Cerita juga dibuat otomatis.
 
 Ingin memakai poster atau desain sendiri? **Kirim fotonya ke bot Telegram** (boleh sekaligus dengan caption). Sistem menyimpan foto, membuat versi feed dan cerita, lalu mengirim pratinjau.
-4. **📲 Bot Telegram** mengirim pratinjau dengan tombol **Setujui & jadwalkan**, **Revisi**, **Tolak**.
+4. **📲 Bot Telegram** mengirim pratinjau dengan tombol **Setujui & jadwalkan**, **Revisi**, **Tolak**. Bila persetujuan otomatis aktif (`/auto on`), konten langsung dijadwalkan tanpa perlu klik **Setujui**.
 5. **🚀 Penjadwal** mengunggah feed ke slot kosong berikutnya (jam bisa diatur lewat `/jam`, bawaan **07.00, 10.00, 13.00, 16.00, 19.00, 21.00 WIB**, dengan geseran acak ±12 menit) dan cerita (story) **30 menit setelah feed**.
 6. Bot mengabarkan hasilnya ke Telegram.
 
@@ -150,6 +150,7 @@ Buka chat dengan bot Anda di Telegram:
 | `/jam` | Lihat atau ganti jam posting feed, misalnya `/jam 7 10 13 16 19 21` atau `/jam 7:30 10:00 13:00` |
 | `/jeda` | Lihat atau ganti jeda cerita setelah feed, misalnya `/jeda 30` (menit) |
 | `/acak` | Lihat atau ganti geseran jam acak, misalnya `/acak 12` (menit, 0 = mati) |
+| `/auto` | Lihat, nyalakan, atau matikan persetujuan otomatis: `/auto on` atau `/auto off` |
 | `/api` | Lihat status API AI, tautkan kunci Gemini + 2 cadangan, ganti model, atau hapus kunci |
 | `/antri` | Lihat antrean dan jadwal konten |
 | `/terbit` | Lihat konten yang sudah terbit |
@@ -161,6 +162,15 @@ Saat pratinjau masuk, tekan salah satu tombol:
 - **🚀 Terbitkan** — feed dan cerita langsung diunggah ke Instagram dan Halaman Facebook saat itu juga, tanpa menunggu jam jadwal. Bila belum ada konten lain yang sedang diunggah, postingan biasanya terbit dalam 1–5 menit (video lebih lama karena diproses Instagram).
 - **✏️ Revisi** — tim editor memperbaiki konten, lalu pratinjau baru dikirim.
 - **❌ Tolak** — konten dibuang.
+
+### Persetujuan otomatis (`/auto`)
+
+Kirim `/auto on` di bot Telegram supaya konten yang selesai dirender **langsung dijadwalkan** ke slot feed kosong berikutnya, tanpa perlu menekan **Setujui**. Bawaan: mati (`/auto off`).
+
+- Pratinjau tetap dikirim ke Telegram, dengan keterangan jadwal feed dan cerita. Tombol yang tersedia hanya **✏️ Revisi** dan **❌ Tolak**.
+- Selama konten belum terbit, tombol **✏️ Revisi** dan **❌ Tolak** masih bisa dipakai. Revisi membatalkan jadwal otomatis dan mengirim konten ke editor. Tolak membuang konten dan mengosongkan slotnya.
+- Pengaturan disimpan di `content/settings.json` (field `autoApprove`) dan berlaku untuk konten baru berikutnya (otomatis maupun `/buat` maupun foto kiriman).
+- Status bisa dicek kapan saja dengan `/auto`.
 
 Mau pakai poster atau desain sendiri? **Kirim foto ke bot Telegram.** Tulis caption di kolom pesan foto, lalu kirim. Sistem akan:
 
