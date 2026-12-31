@@ -236,9 +236,16 @@
         "#KelasOnline"
       ],
       "storyText": "Temani anak belajar Al-Qur'an hari ini dengan penuh kesabaran.",
-      "images": null,
+      "images": {
+        "mode": "cerita",
+        "feed": "public/posts/c-20261231-1859-ul1.mp4",
+        "feedVideo": "public/posts/c-20261231-1859-ul1.mp4",
+        "story": "public/stories/c-20261231-1859-ul1.mp4",
+        "storyVideo": "public/stories/c-20261231-1859-ul1.mp4"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "renderedAt": "2026-12-31T13:33:10.247Z"
     }
   ]
 }
