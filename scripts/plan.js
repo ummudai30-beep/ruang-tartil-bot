@@ -14,6 +14,7 @@ const {
   normalizeMode,
 } = require('../lib/common');
 const { asPlanner, asEditor, aiEnabled } = require('../lib/ai');
+const { pickStyle, applyLibraryStyle } = require('../lib/style');
 const telegram = require('../lib/telegram');
 
 // Mode otomatis untuk jadwal harian: 2 konten gambar + 1 konten video cerita.
@@ -54,6 +55,9 @@ async function main() {
   const recentTitles = queue.items.slice(-10).map((i) => i.title);
   const usedLibraryIds = queue.items.map((i) => i.libraryId).filter(Boolean);
 
+  // Gaya penulisan bergiliran tiap konten agar caption tidak monoton.
+  const style = pickStyle(queue);
+
   // 1. Perencana
   let draft;
   if (base) {
@@ -68,15 +72,20 @@ async function main() {
       hashtags: base.hashtags || [],
     };
   } else {
-    draft = await asPlanner({ recentTitles, usedLibraryIds });
+    draft = await asPlanner({ recentTitles, usedLibraryIds, style });
   }
-  console.log(`[Perencana/${mode}] ${draft.category} — ${draft.title}`);
+  // Mode pustaka: susun ulang caption sesuai gaya. Mode AI: gaya diminta ke AI.
+  if (draft.source === 'pustaka' && !base) {
+    draft.caption = applyLibraryStyle(draft, style.id);
+  }
+  console.log(`[Perencana/${mode}] ${draft.category} — ${draft.title} (gaya: ${style.label})`);
 
   await telegram.notify(
     [
       `🧠 Perencana konten (${mode}): ide dipilih`,
       `Kategori: ${draft.category}`,
       `Judul: ${draft.title}`,
+      `Gaya tulisan: ${style.label}`,
       '',
       ...draft.points.map((p, i) => `${i + 1}. ${p}`),
     ].join('\n')
@@ -85,6 +94,7 @@ async function main() {
   // 2. Editor
   const edited = await asEditor(draft, {
     revisionNote: base ? 'Ini revisi. Buat lebih menarik dan lebih jelas, tetap akurat.' : '',
+    style,
   });
   console.log(`[Editor/${mode}] selesai: ${edited.title}`);
 
@@ -100,6 +110,7 @@ async function main() {
     source: draft.source,
     libraryId: draft.libraryId || undefined,
     category: draft.category,
+    style: style.id,
     title: edited.title,
     points: edited.points,
     caption: edited.caption,
@@ -123,6 +134,7 @@ async function main() {
     [
       `✍️ Editor konten (${mode}): caption & poin siap`,
       `Judul: ${edited.title}`,
+      `Gaya tulisan: ${style.label}`,
       '',
       'Dikirim ke tim render di GitHub. Pratinjau akan dikirim sebentar lagi.',
       `ID konten: ${id}`,

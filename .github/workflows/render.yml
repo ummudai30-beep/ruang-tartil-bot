@@ -45,6 +45,7 @@ jobs:
       - name: Buat bahan postingan (gambar / carousel / video)
         env:
           ITEM_ID: ${{ inputs.item_id }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: node scripts/render.js
 
       - name: Simpan gambar ke repo

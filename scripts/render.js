@@ -8,6 +8,7 @@ const { renderCarouselSlides, renderClosingSlide } = require('../lib/carousel');
 const { renderMotionFeed, renderMotionStory } = require('../lib/motion');
 const { renderMotionCerita } = require('../lib/motion-story');
 const { renderPhotoPost, renderPhotoSlide, renderPhotoStory } = require('../lib/photo');
+const { fetchPhoto } = require('../lib/stock');
 
 function toRel(absPath) {
   return path.relative(ROOT, absPath).split(path.sep).join('/');
@@ -17,10 +18,11 @@ async function renderSingle(item, config) {
   const feedAbs = path.join(ROOT, 'public', 'posts', `${item.id}.png`);
   const storyAbs = path.join(ROOT, 'public', 'stories', `${item.id}.png`);
 
-  await renderFeed(item, config, feedAbs);
-  console.log(`Feed  : ${toRel(feedAbs)}`);
+  const photo = await fetchPhoto(item);
+  await renderFeed(item, config, feedAbs, { photo });
+  console.log(`Feed  : ${toRel(feedAbs)}${photo ? ' (foto latar Pexels)' : ''}`);
 
-  await renderStory(item, config, storyAbs);
+  await renderStory(item, config, storyAbs, { photo });
   console.log(`Cerita: ${toRel(storyAbs)}`);
 
   return { mode: 'single', feed: toRel(feedAbs), story: toRel(storyAbs) };
@@ -37,8 +39,9 @@ async function renderCarousel(item, config) {
   slides.forEach((s) => console.log(`Slide : ${s}`));
 
   const storyAbs = path.join(ROOT, 'public', 'stories', `${item.id}.png`);
-  await renderStory(item, config, storyAbs);
-  console.log(`Cerita: ${toRel(storyAbs)}`);
+  const photo = await fetchPhoto(item);
+  await renderStory(item, config, storyAbs, { photo });
+  console.log(`Cerita: ${toRel(storyAbs)}${photo ? ' (foto latar Pexels)' : ''}`);
 
   return { mode: 'carousel', feed: slides[0], carousel: slides, story: toRel(storyAbs) };
 }

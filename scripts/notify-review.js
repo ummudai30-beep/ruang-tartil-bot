@@ -1,6 +1,7 @@
 // Kirim pratinjau konten (single / carousel / motion) ke Telegram dengan tombol persetujuan.
 const path = require('path');
 const { ROOT, loadQueue, loadPosts, composeCaption, normalizeMode, MODES, loadSchedule } = require('../lib/common');
+const { styleLabel } = require('../lib/style');
 const telegram = require('../lib/telegram');
 
 async function main() {
@@ -26,6 +27,7 @@ async function main() {
     '',
     `📂 Kategori: ${item.category}`,
     `📝 Judul: ${item.title}`,
+    ...(item.style ? [`🖋️ Gaya tulisan: ${styleLabel(item.style)}`] : []),
     '',
     ...item.points.map((p, i) => `${i + 1}. ${p}`),
     '',

@@ -103,6 +103,20 @@ Untuk Gemini di Secrets repo:
 | `AI_API_KEY_3` | tidak | API key cadangan 2 |
 | `AI_MODEL` | tidak | Nama model / endpoint ID |
 | `AI_BASE_URL` | tidak | Alamat API AI, default BytePlus ModelArk |
+| `PEXELS_API_KEY` | tidak | API key Pexels (gratis) untuk foto latar yang jelas di gambar feed dan cerita |
+
+### Gaya tulisan bergiliran
+
+Setiap konten baru memakai gaya tulisan yang berbeda secara otomatis (bergiliran): Santai, Tanya-Jawab, Checklist, Kisah Singkat, Mitos vs Fakta, dan Singkat Padat. Gaya tampil di pesan pratinjau Telegram (`🖋️ Gaya tulisan`). Bila AI aktif, AI diminta menulis caption sesuai gaya itu; bila mode pustaka, caption disusun ulang dari poin pustaka dengan gaya tersebut. Poin dan fakta tidak diubah.
+
+### Foto latar dari Pexels (opsional)
+
+Gambar feed dan cerita mode `single` (dan cerita pada mode `carousel`) memakai foto latar dari Pexels yang tampil jelas di bagian atas gambar. Cara mengisi:
+
+1. Daftar gratis di https://www.pexels.com/api/ lalu salin API key.
+2. Di repo, buka **Settings → Secrets and variables → Actions → New repository secret**, nama `PEXELS_API_KEY`, isi API key tadi.
+
+Bila kunci kosong atau Pexels gagal dihubungi, gambar dibuat dengan latar bawaan (tidak error).
 
 - Buka **Settings → Actions → General → Workflow permissions**, pilih **Read and write permissions**, lalu simpan. Ini dibutuhkan bot untuk mengubah antrean dan memicu workflow lain.
 
