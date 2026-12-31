@@ -33,6 +33,17 @@ async function main() {
       ]
     : [];
 
+  // Persetujuan otomatis aktif tetapi dilewati (jam tenang / batas harian).
+  const skipNote =
+    !auto && item.autoApproveSkipped
+      ? [
+          item.autoApproveSkipped === 'quiet'
+            ? '🌙 Persetujuan otomatis dilewati: jam tenang.'
+            : '📊 Persetujuan otomatis dilewati: batas harian tercapai.',
+          'Tekan ✅ Setujui untuk menjadwalkan, atau tunggu lewat jam tenang / hari berikutnya.',
+        ]
+      : [];
+
   const caption = [
     `🎨 Tim render selesai! Pratinjau postingan (${modeLabel}):`,
     '',
@@ -47,7 +58,7 @@ async function main() {
     '',
     ...(auto
       ? autoNote
-      : ['✅ Setujui = masuk jadwal otomatis  •  🚀 Terbitkan = langsung terbit sekarang']),
+      : [...skipNote, '✅ Setujui = masuk jadwal otomatis  •  🚀 Terbitkan = langsung terbit sekarang']),
     '',
     `ID: ${item.id}`,
   ].join('\n');

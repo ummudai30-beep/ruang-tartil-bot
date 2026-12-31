@@ -12,6 +12,7 @@ const {
   formatWib,
   loadSettings,
   normalizeMode,
+  findDuplicateTitle,
 } = require('../lib/common');
 const { asPlanner, asEditor, aiEnabled } = require('../lib/ai');
 const { pickStyle, applyLibraryStyle } = require('../lib/style');
@@ -109,10 +110,48 @@ async function main() {
   );
 
   // 2. Editor
-  const edited = await asEditor(draft, {
+  let edited = await asEditor(draft, {
     revisionNote: base ? 'Ini revisi. Buat lebih menarik dan lebih jelas, tetap akurat.' : '',
     style,
   });
+
+  // Pemeriksa judul ganda: judul yang sudah dipakai konten lain (selain yang
+  // ditolak) diminta diganti sekali ke editor. Bila tetap sama, diberi pembeda.
+  if (!base) {
+    let dup = findDuplicateTitle(queue, edited.title);
+    if (dup && aiEnabled()) {
+      console.log(`Judul ganda: "${edited.title}" sudah dipakai ${dup.id}. Minta judul baru ke editor.`);
+      edited = await asEditor(
+        {
+          ...draft,
+          title: edited.title,
+          points: edited.points,
+          caption: edited.caption,
+          storyText: edited.storyText,
+        },
+        {
+          revisionNote: `Judul "${edited.title}" sudah dipakai konten lain. Tulis ulang dengan judul baru yang berbeda, maksimal 6 kata.`,
+          style,
+        }
+      );
+      dup = findDuplicateTitle(queue, edited.title);
+    }
+    if (dup) {
+      const baseTitle = String(edited.title || 'Konten Ruang Tartil');
+      let n = 2;
+      let candidate = `${baseTitle} (Bagian ${n})`;
+      while (findDuplicateTitle(queue, candidate)) {
+        n += 1;
+        candidate = `${baseTitle} (Bagian ${n})`;
+      }
+      edited = { ...edited, title: candidate.slice(0, 80) };
+      console.log(`Judul tetap ganda, diberi pembeda: ${edited.title}`);
+      await telegram.notify(
+        `⚠️ Pemeriksa judul ganda: judul "${baseTitle}" sudah dipakai konten lain. ` +
+          `Judul baru diberi pembeda menjadi "${edited.title}".`
+      );
+    }
+  }
   console.log(`[Editor/${mode}] selesai: ${edited.title}`);
 
   // 3. Simpan ke antrean

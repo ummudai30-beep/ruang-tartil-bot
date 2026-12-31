@@ -14,6 +14,7 @@ const {
   normalizeSchedule,
   parseSlot,
   formatMinutes,
+  normalizeAutoLimit,
   nextFeedSlot,
 } = require('../lib/common');
 const { tokenStatus, recordTokenStart, TOKEN_LIFETIME_DAYS, TOKEN_WARN_DAYS } = require('../lib/meta-token');
@@ -45,7 +46,7 @@ const HELP = [
   '/jam — lihat atau ganti jam posting otomatis harian (WIB)',
   '/jeda — lihat atau ganti jeda cerita setelah feed (menit)',
   '/acak — lihat atau ganti jam acak agar tidak selalu tepat di menit yang sama',
-  '/auto — nyalakan atau matikan persetujuan otomatis (/auto on, /auto off); tanpa klik Setujui',
+  '/auto — nyalakan/matikan persetujuan otomatis (/auto on, /auto off), atur batas harian (/auto batas 4) dan jam tenang (/auto tenang 22 6)',
   '/token — lihat umur token Instagram (Meta); catat token baru dengan /token baru',
   '/ulang ID — coba terbitkan lagi konten yang gagal terbit',
   '/api — lihat atau tautkan API key AI (Gemini + 2 kunci cadangan)',
@@ -407,14 +408,24 @@ async function handleScheduleCommand(chatId, cmd, text) {
   }
 }
 
+function autoQuietText(limit) {
+  if (limit.quietStart === limit.quietEnd) return 'mati';
+  return `${formatMinutes(limit.quietStart)}–${formatMinutes(limit.quietEnd)} WIB`;
+}
+
 async function handleAutoCommand(chatId, text) {
   const settings = await loadSettingsFile();
   const parts = text.trim().split(/\s+/);
   const arg = String(parts[1] || '').toLowerCase();
   const now = settings.autoApprove === true;
+  const limit = normalizeAutoLimit(settings);
   const statusText = now
     ? 'aktif — konten yang selesai dirender langsung terjadwal ke slot kosong berikutnya, tanpa menekan Setujui.'
     : 'mati — setiap konten menunggu tombol Setujui di Telegram.';
+  const limitLines = [
+    `• Batas harian: ${limit.dailyMax} konten disetujui otomatis per hari`,
+    `• Jam tenang: ${autoQuietText(limit)} (konten tidak disetujui otomatis, menunggu tombol Setujui)`,
+  ];
 
   if (!arg) {
     await telegram.sendMessage(
@@ -422,9 +433,12 @@ async function handleAutoCommand(chatId, text) {
       [
         `🤖 Persetujuan otomatis sekarang: ${now ? 'AKTIF' : 'MATI'}`,
         `Status: ${statusText}`,
+        ...limitLines,
         '',
         'Nyalakan: /auto on',
         'Matikan: /auto off',
+        'Atur batas harian: /auto batas 4 (angka 1–6)',
+        'Atur jam tenang: /auto tenang 22 6 (jam WIB), /auto tenang off untuk mematikan',
         '',
         'Saat aktif, pratinjau tetap dikirim ke Telegram. Anda masih bisa menekan Revisi atau Tolak sebelum konten terbit.',
       ].join('\n')
@@ -440,6 +454,7 @@ async function handleAutoCommand(chatId, text) {
       [
         '✅ Persetujuan otomatis AKTIF.',
         'Konten yang selesai dirender langsung dijadwalkan ke slot feed kosong berikutnya (sesuai /jam).',
+        ...limitLines,
         'Pratinjau tetap dikirim ke Telegram dengan tombol Revisi dan Tolak.',
         'Matikan dengan: /auto off',
       ].join('\n')
@@ -457,7 +472,67 @@ async function handleAutoCommand(chatId, text) {
     return;
   }
 
-  await telegram.sendMessage(chatId, 'Format: /auto on atau /auto off. Ketik /auto untuk melihat status.');
+  if (['batas', 'maks', 'max'].includes(arg)) {
+    const n = Number(parts[2]);
+    if (!Number.isInteger(n) || n < 1 || n > 6) {
+      await telegram.sendMessage(
+        chatId,
+        `📊 Batas harian sekarang: ${limit.dailyMax} konten per hari.\nGanti dengan: /auto batas 4 (angka 1–6).`
+      );
+      return;
+    }
+    settings.autoLimit = { ...limit, dailyMax: n };
+    await gh.putJsonFile('content/settings.json', settings, `auto: batas harian ${n} konten`);
+    await telegram.sendMessage(
+      chatId,
+      `✅ Batas harian persetujuan otomatis disimpan: ${n} konten per hari.\n` +
+        'Bila batas tercapai, konten berikutnya menunggu tombol Setujui di Telegram.'
+    );
+    return;
+  }
+
+  if (['tenang', 'jam', 'diam'].includes(arg)) {
+    const a = String(parts[2] || '').toLowerCase();
+    if (['off', 'mati', 'nonaktif'].includes(a) || (a === '0' && !parts[3])) {
+      settings.autoLimit = { ...limit, quietStart: 0, quietEnd: 0 };
+      await gh.putJsonFile('content/settings.json', settings, 'auto: jam tenang mati');
+      await telegram.sendMessage(chatId, '✅ Jam tenang dimatikan. Persetujuan otomatis bisa berjalan kapan saja.');
+      return;
+    }
+    const start = parseSlot(a);
+    const end = parseSlot(parts[3]);
+    if (start === null || end === null || start === end) {
+      await telegram.sendMessage(
+        chatId,
+        [
+          `🌙 Jam tenang sekarang: ${autoQuietText(limit)}`,
+          'Ganti dengan: /auto tenang 22 6 (jam mulai dan selesai, WIB).',
+          'Rentang boleh melewati tengah malam, misalnya 22 6 untuk 22.00–06.00.',
+          'Matikan dengan: /auto tenang off',
+        ].join('\n')
+      );
+      return;
+    }
+    settings.autoLimit = { ...limit, quietStart: start, quietEnd: end };
+    await gh.putJsonFile('content/settings.json', settings, `auto: jam tenang ${formatMinutes(start)}-${formatMinutes(end)}`);
+    await telegram.sendMessage(
+      chatId,
+      `✅ Jam tenang disimpan: ${formatMinutes(start)}–${formatMinutes(end)} WIB.\n` +
+        'Pada jam itu konten tidak disetujui otomatis; konten menunggu tombol Setujui di Telegram.'
+    );
+    return;
+  }
+
+  await telegram.sendMessage(
+    chatId,
+    [
+      'Format /auto:',
+      '/auto on — nyalakan persetujuan otomatis',
+      '/auto off — matikan persetujuan otomatis',
+      '/auto batas 4 — batas harian (angka 1–6)',
+      '/auto tenang 22 6 — jam tenang (jam WIB), /auto tenang off untuk mematikan',
+    ].join('\n')
+  );
 }
 
 async function handleTokenCommand(chatId, text) {

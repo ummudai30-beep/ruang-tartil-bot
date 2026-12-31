@@ -150,7 +150,7 @@ Buka chat dengan bot Anda di Telegram:
 | `/jam` | Lihat atau ganti jam posting feed, misalnya `/jam 7 10 13 16 19 21` atau `/jam 7:30 10:00 13:00` |
 | `/jeda` | Lihat atau ganti jeda cerita setelah feed, misalnya `/jeda 30` (menit) |
 | `/acak` | Lihat atau ganti geseran jam acak, misalnya `/acak 12` (menit, 0 = mati) |
-| `/auto` | Lihat, nyalakan, atau matikan persetujuan otomatis: `/auto on` atau `/auto off` |
+| `/auto` | Lihat, nyalakan, atau matikan persetujuan otomatis (`/auto on`, `/auto off`), atur batas harian (`/auto batas 4`), dan jam tenang (`/auto tenang 22 6`) |
 | `/token` | Lihat umur token Instagram (Meta) dan perkiraan sisa harinya; catat token baru dengan `/token baru` |
 | `/ulang` | Coba terbitkan lagi konten yang gagal terbit, misalnya `/ulang c-20270101-0237-5y8` |
 | `/api` | Lihat status API AI, tautkan kunci Gemini + 2 cadangan, ganti model, atau hapus kunci |
@@ -173,6 +173,13 @@ Kirim `/auto on` di bot Telegram supaya konten yang selesai dirender **langsung 
 - Selama konten belum terbit, tombol **✏️ Revisi** dan **❌ Tolak** masih bisa dipakai. Revisi membatalkan jadwal otomatis dan mengirim konten ke editor. Tolak membuang konten dan mengosongkan slotnya.
 - Pengaturan disimpan di `content/settings.json` (field `autoApprove`) dan berlaku untuk konten baru berikutnya (otomatis maupun `/buat` maupun foto kiriman).
 - Status bisa dicek kapan saja dengan `/auto`.
+
+**Batas harian dan jam tenang.** Supaya persetujuan otomatis tidak mengambil alih antrean, ada dua pengaman (bawaan: maksimal **4** konten per hari dan jam tenang **22.00–06.00 WIB**):
+
+- `/auto batas 4` — batas jumlah konten yang disetujui otomatis per hari (angka 1–6).
+- `/auto tenang 22 6` — rentang jam tenang dalam WIB (boleh melewati tengah malam). `/auto tenang off` mematikan jam tenang.
+- Bila batas harian tercapai atau sedang jam tenang, konten **tidak** disetujui otomatis. Konten tetap menunggu tombol **Setujui** seperti biasa, dan pratinjau Telegram memberi tahu alasannya.
+- Pengaturan disimpan di `content/settings.json` (field `autoLimit`). Tanggal persetujuan otomatis dicatat di `autoApprovedAt` pada tiap konten.
 
 Mau pakai poster atau desain sendiri? **Kirim foto ke bot Telegram.** Tulis caption di kolom pesan foto, lalu kirim. Sistem akan:
 
@@ -205,6 +212,14 @@ Perintah `/buat` dan `/mulai` dari bot memakai mode aktif hasil `/mode` (tidak i
 Tombol **🚀 Terbitkan** di pratinjau mengabaikan jam jadwal: feed dan cerita langsung masuk antrean unggah saat tombol ditekan.
 
 Bila `FB_PAGE_ID` dan `FB_PAGE_TOKEN` sudah diisi, feed juga ikut terposting ke Halaman Facebook (gambar, album carousel, atau video). Tautan postingan Facebook ikut dikirim di pesan Telegram.
+
+## Pemeriksa judul ganda
+
+Sebelum konten baru disimpan, tim perencana membandingkan judul hasil editor dengan semua judul yang pernah ada di `content/queue.json` (huruf besar/kecil, tanda baca, dan spasi berlebih diabaikan; konten yang ditolak tidak dihitung).
+
+- Bila judul sudah dipakai, editor diminta sekali lagi membuat judul baru (maksimal 6 kata).
+- Bila judul tetap sama (misalnya mode pustaka tanpa AI, atau editor mengulang), judul diberi pembeda `(Bagian 2)`, `(Bagian 3)`, dan seterusnya, lalu bot mengirim pemberitahuan.
+- Revisi tidak diperiksa, supaya judul konten yang direvisi boleh tetap sama.
 
 ## Pengingat otomatis dari bot
 

@@ -8,7 +8,9 @@ const {
   loadQueue,
   saveQueue,
   normalizeMode,
+  loadSettings,
   autoApproveEnabled,
+  autoApproveCheck,
   computeSchedule,
   formatWib,
 } = require('../lib/common');
@@ -192,18 +194,31 @@ async function main() {
   item.renderedAt = new Date().toISOString();
 
   // Persetujuan otomatis (bila dinyalakan lewat /auto on di bot Telegram):
-  // konten baru yang masih menunggu persetujuan langsung dijadwalkan.
+  // konten baru yang masih menunggu persetujuan langsung dijadwalkan, selama
+  // bukan jam tenang dan batas harian belum tercapai. Bila dilewati, konten
+  // tetap menunggu tombol Setujui di Telegram.
   if (item.status === 'review' && autoApproveEnabled()) {
-    const takenFeeds = queue.items
-      .filter((i) => i.id !== item.id && i.status === 'scheduled' && i.schedule?.feed)
-      .map((i) => i.schedule.feed);
-    item.schedule = computeSchedule(new Date(), takenFeeds);
-    item.status = 'scheduled';
-    item.approvedAt = new Date().toISOString();
-    item.autoApproved = true;
-    console.log(
-      `Disetujui otomatis: ${itemId} -> feed ${formatWib(item.schedule.feed)}, cerita ${formatWib(item.schedule.story)}`
-    );
+    const check = autoApproveCheck(loadSettings(), queue, new Date());
+    if (check.allow) {
+      const takenFeeds = queue.items
+        .filter((i) => i.id !== item.id && i.status === 'scheduled' && i.schedule?.feed)
+        .map((i) => i.schedule.feed);
+      const stamp = new Date().toISOString();
+      item.schedule = computeSchedule(new Date(), takenFeeds);
+      item.status = 'scheduled';
+      item.approvedAt = stamp;
+      item.autoApproved = true;
+      item.autoApprovedAt = stamp;
+      delete item.autoApproveSkipped;
+      console.log(
+        `Disetujui otomatis: ${itemId} -> feed ${formatWib(item.schedule.feed)}, cerita ${formatWib(item.schedule.story)}`
+      );
+    } else {
+      item.autoApproveSkipped = check.reason;
+      console.log(
+        `Persetujuan otomatis dilewati (${check.reason === 'quiet' ? 'jam tenang' : 'batas harian tercapai'}): ${itemId} menunggu persetujuan manual`
+      );
+    }
   }
 
   saveQueue(queue);
