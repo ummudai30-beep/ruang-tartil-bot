@@ -374,7 +374,7 @@
     {
       "id": "c-20270101-0237-5y8",
       "createdAt": "2026-12-31T19:37:24.506Z",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Adab",
@@ -401,11 +401,15 @@
         "feed": "public/posts/c-20270101-0237-5y8.png",
         "story": "public/stories/c-20270101-0237-5y8.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-01T03:00:00.000Z",
+        "story": "2027-01-01T03:30:00.000Z"
+      },
       "published": {},
       "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
       "renderedAt": "2026-12-31T19:38:03.214Z",
-      "reviewRemindedAt": "2026-12-31T23:02:32.003Z"
+      "reviewRemindedAt": "2026-12-31T23:02:32.003Z",
+      "approvedAt": "2026-12-31T23:44:28.620Z"
     }
   ]
 }
