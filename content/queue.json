@@ -1,3 +1,25 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "c-20261231-1511-8h6",
+      "createdAt": "2026-12-31T08:11:48.802Z",
+      "status": "review",
+      "mode": "single",
+      "source": "pustaka",
+      "libraryId": "01-apa-itu-tartil",
+      "category": "Fakta Singkat",
+      "title": "Apa Itu Tartil?",
+      "points": [
+        "Tartil adalah membaca Al-Qur'an dengan perlahan dan jelas.",
+        "Setiap huruf dibaca sesuai makhraj dan sifatnya.",
+        "Rasulullah SAW memerintahkan kita membaca Al-Qur'an dengan tartil."
+      ],
+      "caption": "Tartil bukan soal cepat. Tartil adalah membaca dengan tenang, jelas, dan sesuai kaidah tajwid. Mulailah dari satu huruf yang benar.",
+      "hashtags": [],
+      "storyText": "Tartil adalah membaca Al-Qur'an dengan perlahan dan jelas.",
+      "images": null,
+      "schedule": null,
+      "published": {}
+    }
+  ]
 }
