@@ -64,6 +64,15 @@ Bot Telegram aktif **24 jam** setiap hari, termasuk akhir pekan. GitHub Actions 
 - Ambil **IG User ID** dengan perintah `me/accounts` lalu `/{page-id}?fields=instagram_business_account`.
 - Token ini berlaku sekitar 60 hari. Perbarui sebelum kedaluwarsa.
 
+### 2b. (Opsional) Posting juga ke Halaman Facebook
+
+Bila `FB_PAGE_ID` dan `FB_PAGE_TOKEN` diisi, setiap feed yang terbit ke Instagram juga otomatis diposting ke Halaman Facebook yang terhubung. Cerita (story) tidak ikut karena API Facebook tidak mendukung story.
+
+- **FB_PAGE_ID**: ID Halaman Facebook. Ambil dengan `me/accounts` di Graph API Explorer, salin nilai `id`.
+- **FB_PAGE_TOKEN**: Page access token Halaman itu. Di Graph API Explorer, pilih Halaman Anda di menu token (atau ambil dari `me/accounts` field `access_token`), lalu perpanjang lewat Access Token Debugger agar tahan lama.
+- Izin yang dibutuhkan: `pages_manage_posts`, `pages_read_engagement`.
+- Kosongkan (tidak diisi) bila tidak ingin posting ke Facebook.
+
 ### 3. (Disarankan) Siapkan kunci AI
 
 Tanpa kunci AI, tim perencana dan editor memakai 18 konten cadangan di `content/posts.json` (lalu berulang). Dengan kunci AI, konten selalu baru dan bervariasi.
@@ -87,6 +96,8 @@ Untuk Gemini di Secrets repo:
 | `TELEGRAM_CHAT_ID` | ya | ID chat Anda dari @userinfobot |
 | `IG_USER_ID` | ya | ID akun Instagram Business |
 | `IG_ACCESS_TOKEN` | ya | Token akses dari Meta |
+| `FB_PAGE_ID` | tidak | ID Halaman Facebook (bila mau ikut posting ke Halaman FB) |
+| `FB_PAGE_TOKEN` | tidak | Page access token Halaman Facebook |
 | `AI_API_KEY` | tidak | API key layanan AI (utama) |
 | `AI_API_KEY_2` | tidak | API key cadangan 1 |
 | `AI_API_KEY_3` | tidak | API key cadangan 2 |
@@ -152,6 +163,8 @@ Jam posting tidak selalu tepat di menit yang sama: tiap slot digeser acak ±12 m
 Perintah `/buat` dan `/mulai` dari bot memakai mode aktif hasil `/mode` (tidak ikut pola otomatis). `/buat` bisa dipakai kapan saja tanpa menunggu jam perencana otomatis.
 
 Tombol **🚀 Terbitkan sekarang** di pratinjau mengabaikan jam jadwal: feed dan cerita langsung masuk antrean unggah saat tombol ditekan.
+
+Bila `FB_PAGE_ID` dan `FB_PAGE_TOKEN` sudah diisi, feed juga ikut terposting ke Halaman Facebook (gambar, album carousel, atau video). Tautan postingan Facebook ikut dikirim di pesan Telegram.
 
 ## Ganti profil dan jadwal lewat bot
 

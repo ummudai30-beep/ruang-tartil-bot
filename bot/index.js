@@ -505,8 +505,10 @@ async function handleCommand(chatId, text, messageId) {
     const lines = ['✅ Konten yang sudah terbit:', ''];
     list.slice(0, 8).forEach((item) => {
       const feed = item.published?.feed;
+      const fb = item.published?.facebook;
       lines.push(`• ${item.title} — ${formatWib(item.publishedAt || item.createdAt)}`);
-      if (feed?.permalink) lines.push(`  ${feed.permalink}`);
+      if (feed?.permalink) lines.push(`  IG: ${feed.permalink}`);
+      if (fb?.permalink) lines.push(`  FB: ${fb.permalink}`);
     });
     await telegram.sendMessage(chatId, lines.join('\n'));
     return;

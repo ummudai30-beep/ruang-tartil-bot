@@ -6,8 +6,13 @@ const telegram = require('../lib/telegram');
 
 const token = process.env.IG_ACCESS_TOKEN || '';
 const igUserId = process.env.IG_USER_ID || '';
+const fbPageId = process.env.FB_PAGE_ID || '';
+const fbToken = process.env.FB_PAGE_TOKEN || '';
 const apiBase = `https://graph.facebook.com/${process.env.IG_API_VERSION || 'v21.0'}`;
 const imageBase = (process.env.IMAGE_BASE_URL || '').replace(/\/+$/, '');
+
+// Halaman Facebook opsional: aktif bila FB_PAGE_ID dan FB_PAGE_TOKEN diisi.
+const fbEnabled = () => Boolean(fbPageId && fbToken);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -92,6 +97,88 @@ async function publishCarousel({ imageUrls, caption }) {
   return publishContainer(container.id);
 }
 
+// ---- Halaman Facebook ----
+// Posting ke Halaman FB memakai Page access token. Cerita (story) tidak didukung API FB.
+async function fbGraph(pathname, params) {
+  const res = await fetch(`${apiBase}${pathname}`, {
+    method: 'POST',
+    body: new URLSearchParams({ ...params, access_token: fbToken }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.error) {
+    const msg = data.error ? `${data.error.message} (code ${data.error.code})` : JSON.stringify(data);
+    throw new Error(`Facebook API error: ${msg}`);
+  }
+  return data;
+}
+
+async function fbPermalink(objectId) {
+  try {
+    const res = await fetch(
+      `${apiBase}/${objectId}?fields=permalink_url&access_token=${encodeURIComponent(fbToken)}`
+    );
+    const data = await res.json();
+    if (data.permalink_url) return data.permalink_url;
+  } catch {
+    // tautan tidak wajib
+  }
+  return objectId ? `https://www.facebook.com/${objectId}` : '';
+}
+
+// Gambar tunggal ke Halaman FB.
+async function fbPublishPhoto({ imageUrl, caption }) {
+  const data = await fbGraph(`/${fbPageId}/photos`, {
+    url: imageUrl,
+    caption,
+    published: 'true',
+  });
+  const postId = data.post_id || data.id;
+  return { id: data.id, permalink: await fbPermalink(postId) };
+}
+
+// Beberapa foto dalam satu postingan (carousel jadi album foto di Halaman FB).
+async function fbPublishMultiPhoto({ imageUrls, caption }) {
+  const mediaIds = [];
+  for (const url of imageUrls) {
+    const up = await fbGraph(`/${fbPageId}/photos`, { url, published: 'false' });
+    mediaIds.push(up.id);
+  }
+  const params = { message: caption };
+  mediaIds.forEach((id, i) => {
+    params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id });
+  });
+  const data = await fbGraph(`/${fbPageId}/feed`, params);
+  return { id: data.id, permalink: await fbPermalink(data.id) };
+}
+
+// Video ke Halaman FB.
+async function fbPublishVideo({ videoUrl, caption }) {
+  const data = await fbGraph(`/${fbPageId}/videos`, {
+    file_url: videoUrl,
+    description: caption,
+  });
+  return { id: data.id, permalink: await fbPermalink(data.id) };
+}
+
+// Posting satu konten (bagian feed) ke Halaman Facebook. Mengembalikan hasil atau { error }.
+async function publishToFacebook({ mode, item, caption }) {
+  if (!fbEnabled()) return null;
+  try {
+    let result;
+    if (mode === 'carousel' && (item.images.carousel || []).length > 1) {
+      const urls = item.images.carousel.map((p) => `${imageBase}/${p}`);
+      result = await fbPublishMultiPhoto({ imageUrls: urls, caption });
+    } else if ((mode === 'motion' || mode === 'cerita') && item.images.feedVideo) {
+      result = await fbPublishVideo({ videoUrl: `${imageBase}/${item.images.feedVideo}`, caption });
+    } else {
+      result = await fbPublishPhoto({ imageUrl: `${imageBase}/${item.images.feed}`, caption });
+    }
+    return { id: result.id, permalink: result.permalink, at: new Date().toISOString() };
+  } catch (err) {
+    return { error: err.message, at: new Date().toISOString() };
+  }
+}
+
 // Video: reel feed (REELS) atau cerita video (STORIES).
 async function publishVideo({ videoUrl, caption, isStory }) {
   const params = { media_type: isStory ? 'STORIES' : 'REELS', video_url: videoUrl };
@@ -149,6 +236,17 @@ async function main() {
       item.published.feed = { id: result.id, permalink: result.permalink, at: new Date().toISOString() };
       changed = true;
       notes.push(`${label}: ${item.title}${result.permalink ? `\n${result.permalink}` : ''}`);
+
+      // Halaman Facebook (opsional, hanya bagian feed; cerita tidak didukung API FB).
+      if (fbEnabled() && !item.published.facebook) {
+        const fb = await publishToFacebook({ mode, item, caption });
+        if (fb && fb.error) {
+          notes.push(`⚠️ Gagal posting ke Halaman Facebook: ${fb.error}`);
+        } else if (fb) {
+          item.published.facebook = fb;
+          notes.push(`📘 Halaman Facebook terbit: ${item.title}${fb.permalink ? `\n${fb.permalink}` : ''}`);
+        }
+      }
     }
 
     // 2. Cerita (story)
@@ -178,7 +276,7 @@ async function main() {
       item.status = 'published';
       item.publishedAt = new Date().toISOString();
       changed = true;
-      notes.push(`✅ Selesai: ${item.title} (feed + cerita)`);
+      notes.push(`✅ Selesai: ${item.title} (feed + cerita${item.published.facebook ? ' + Halaman FB' : ''})`);
     }
   }
 
