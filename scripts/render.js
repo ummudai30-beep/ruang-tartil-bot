@@ -9,6 +9,7 @@ const { renderMotionFeed, renderMotionStory } = require('../lib/motion');
 const { renderMotionCerita } = require('../lib/motion-story');
 const { renderPhotoPost, renderPhotoSlide, renderPhotoStory } = require('../lib/photo');
 const { fetchPhoto } = require('../lib/stock');
+const { carouselThemeFor } = require('../lib/style');
 
 function toRel(absPath) {
   return path.relative(ROOT, absPath).split(path.sep).join('/');
@@ -30,7 +31,10 @@ async function renderSingle(item, config) {
 }
 
 async function renderCarousel(item, config) {
-  const { image: photo, credit } = await fetchPhoto(item);
+  // Tema terang tidak memakai foto sama sekali, jadi tidak perlu mengambil foto
+  // atau menulis baris kredit di caption.
+  const pakaiFoto = carouselThemeFor(item.style) !== 'terang';
+  const { image: photo, credit } = pakaiFoto ? await fetchPhoto(item) : { image: null, credit: '' };
   item.photoCredit = credit || '';
   const slidesAbs = await renderCarouselSlides(
     item,
