@@ -225,7 +225,8 @@
       },
       "schedule": null,
       "published": {},
-      "renderedAt": "2026-12-31T09:05:39.085Z"
+      "renderedAt": "2026-12-31T09:05:39.085Z",
+      "reviewRemindedAt": "2026-12-31T23:02:32.003Z"
     },
     {
       "id": "c-20261231-1859-ul1",
@@ -403,7 +404,8 @@
       "schedule": null,
       "published": {},
       "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
-      "renderedAt": "2026-12-31T19:38:03.214Z"
+      "renderedAt": "2026-12-31T19:38:03.214Z",
+      "reviewRemindedAt": "2026-12-31T23:02:32.003Z"
     }
   ]
 }
