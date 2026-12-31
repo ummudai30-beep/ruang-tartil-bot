@@ -288,7 +288,37 @@
       "schedule": null,
       "published": {},
       "renderedAt": "2026-12-31T15:38:34.388Z",
-      "note": "Sedang direvisi editor"
+      "note": "Direvisi menjadi c-20261231-2242-erc"
+    },
+    {
+      "id": "c-20261231-2242-erc",
+      "createdAt": "2026-12-31T15:42:03.814Z",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Tips",
+      "style": "kuis",
+      "title": "Mulai Belajar Mengaji Setiap Hari",
+      "points": [
+        "Pilih waktu yang sama agar anak terbiasa mengaji secara rutin.",
+        "Mulai dengan durasi singkat sepuluh menit saja agar anak nyaman.",
+        "Beri pujian hangat setiap selesai belajar supaya anak semakin semangat."
+      ],
+      "caption": "Tahukah Bunda, apa kunci utama anak rajin mengaji setiap hari? Kuncinya ada pada konsistensi waktu dan suasana belajar yang menyenangkan di rumah. Yuk, coba praktikkan tiga langkah mudah tadi hari ini!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Luangkan waktu sepuluh menit hari ini untuk mengaji bersama buah hati.",
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20261231-2237-53k"
     }
   ]
 }
