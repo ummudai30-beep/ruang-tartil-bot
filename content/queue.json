@@ -17,9 +17,14 @@
       "caption": "Tartil bukan soal cepat. Tartil adalah membaca dengan tenang, jelas, dan sesuai kaidah tajwid. Mulailah dari satu huruf yang benar.",
       "hashtags": [],
       "storyText": "Tartil adalah membaca Al-Qur'an dengan perlahan dan jelas.",
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20261231-1511-8h6.png",
+        "story": "public/stories/c-20261231-1511-8h6.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "renderedAt": "2026-12-31T08:12:32.575Z"
     }
   ]
 }
