@@ -214,7 +214,7 @@
     {
       "id": "c-20261231-1859-ul1",
       "createdAt": "2026-12-31T11:59:34.803Z",
-      "status": "review",
+      "status": "rejected",
       "mode": "cerita",
       "source": "ai",
       "category": "Tips",
@@ -245,7 +245,8 @@
       },
       "schedule": null,
       "published": {},
-      "renderedAt": "2026-12-31T13:33:10.247Z"
+      "renderedAt": "2026-12-31T13:33:10.247Z",
+      "rejectedAt": "2026-12-31T13:35:26.758Z"
     }
   ]
 }
