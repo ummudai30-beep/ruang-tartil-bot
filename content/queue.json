@@ -3,7 +3,7 @@
     {
       "id": "c-20261231-1511-8h6",
       "createdAt": "2026-12-31T08:11:48.802Z",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "pustaka",
       "libraryId": "01-apa-itu-tartil",
@@ -22,9 +22,13 @@
         "feed": "public/posts/c-20261231-1511-8h6.png",
         "story": "public/stories/c-20261231-1511-8h6.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2026-12-31T11:51:00.000Z",
+        "story": "2026-12-31T12:21:00.000Z"
+      },
       "published": {},
-      "renderedAt": "2026-12-31T08:12:32.575Z"
+      "renderedAt": "2026-12-31T08:12:32.575Z",
+      "approvedAt": "2026-12-31T08:13:43.133Z"
     }
   ]
 }
