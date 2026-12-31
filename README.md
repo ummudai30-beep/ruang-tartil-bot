@@ -107,7 +107,7 @@ Untuk Gemini di Secrets repo:
 
 ### Gaya tulisan bergiliran
 
-Setiap konten baru memakai gaya tulisan yang berbeda secara otomatis (bergiliran): Santai, Tanya-Jawab, Checklist, Kisah Singkat, Mitos vs Fakta, dan Singkat Padat. Gaya tampil di pesan pratinjau Telegram (`🖋️ Gaya tulisan`). Bila AI aktif, AI diminta menulis caption sesuai gaya itu; bila mode pustaka, caption disusun ulang dari poin pustaka dengan gaya tersebut. Poin dan fakta tidak diubah.
+Setiap konten baru memakai gaya tulisan yang berbeda secara otomatis (bergiliran, 10 gaya): Santai, Tanya-Jawab, Checklist, Kisah Singkat, Mitos vs Fakta, Singkat Padat, Langkah demi Langkah, Kuis Mini, Nasihat Hangat, dan Sorot Inti. Gaya berikutnya selalu lanjut dari gaya konten terakhir, jadi tidak ada gaya yang muncul dua kali berurutan. Gaya tampil di pesan pratinjau Telegram (`🖋️ Gaya tulisan`). Bila AI aktif, AI diminta menulis caption sesuai gaya itu; bila mode pustaka, caption disusun ulang dari poin pustaka dengan gaya tersebut. Poin dan fakta tidak diubah.
 
 ### Foto latar dari Pexels (opsional)
 
