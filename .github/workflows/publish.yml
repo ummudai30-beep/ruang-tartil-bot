@@ -40,11 +40,11 @@ jobs:
         run: |
           git config user.name "ruang-tartil-bot"
           git config user.email "actions@users.noreply.github.com"
-          git pull --rebase
           git add content/queue.json
           if git diff --cached --quiet; then
             echo "Status tidak berubah."
           else
             git commit -m "publish: perbarui status konten"
+            git pull --rebase --autostash
             git push
           fi

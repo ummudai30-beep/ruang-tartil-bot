@@ -58,12 +58,12 @@ jobs:
           git config user.name "ruang-tartil-bot"
           git config user.email "actions@users.noreply.github.com"
           ITEM_ID="$(node -p "require('./meta.json').itemId")"
-          git pull --rebase
           git add content/queue.json
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan."
           else
             git commit -m "plan: ${ITEM_ID}"
+            git pull --rebase --autostash
             git push
           fi
 
