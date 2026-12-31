@@ -369,6 +369,35 @@
       "approvedAt": "2026-12-31T15:46:48.879Z",
       "publishNow": true,
       "publishedAt": "2026-12-31T15:48:46.599Z"
+    },
+    {
+      "id": "c-20270101-0237-5y8",
+      "createdAt": "2026-12-31T19:37:24.506Z",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Adab",
+      "style": "nasihat",
+      "title": "Tempat Nyaman Belajar Al-Qur'an",
+      "points": [
+        "Pilih ruang yang bersih dan tenang agar anak lebih fokus.",
+        "Jauhkan mainan dan layar gadget dari area belajar anak.",
+        "Dampingi buah hati dengan penuh senyuman dan kesabaran."
+      ],
+      "caption": "Menciptakan sudut belajar yang nyaman di rumah adalah langkah awal menumbuhkan cinta anak pada Al-Qur'an. Melalui bimbingan sabar di kelas tartil online untuk anak TK-SMP bersama Ruang Tartil, buah hati dapat menyerap ilmu dengan lebih tenang dan menyenangkan. Yuk, siapkan tempat terbaik untuk mengaji hari ini, Ayah dan Bunda?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Suasana nyaman buat anak makin betah mengaji di rumah.",
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
