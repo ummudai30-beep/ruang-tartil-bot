@@ -12,6 +12,11 @@ on:
         required: false
         default: ""
         type: string
+      model:
+        description: "Model Gemini TTS untuk contoh suara (kosongkan untuk bawaan: gemini-3.8-flash-tts)."
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -62,6 +67,7 @@ jobs:
           AI_API_KEY_2: ${{ secrets.AI_API_KEY_2 }}
           AI_API_KEY_3: ${{ secrets.AI_API_KEY_3 }}
           CERITA_GEMINI_VOICE: ${{ vars.CERITA_GEMINI_VOICE }}
+          CERITA_GEMINI_MODEL: ${{ inputs.model }}
           VOICES: ${{ inputs.voices }}
         run: |
           if [ -n "$VOICES" ]; then
