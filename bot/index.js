@@ -14,7 +14,9 @@ const {
   normalizeSchedule,
   parseSlot,
   formatMinutes,
+  nextFeedSlot,
 } = require('../lib/common');
+const { tokenStatus, recordTokenStart, TOKEN_LIFETIME_DAYS, TOKEN_WARN_DAYS } = require('../lib/meta-token');
 const {
   aiConfig,
   encryptKeys,
@@ -24,6 +26,11 @@ const {
 } = require('../lib/ai');
 
 const MAX_MINUTES = Number(process.env.BOT_MAX_MINUTES || 330);
+// Pengingat konten menunggu persetujuan: cek tiap 5 menit, ingatkan bila sudah
+// menunggu lebih dari 2 jam dan slot feed berikutnya kurang dari 1 jam lagi.
+const REVIEW_REMINDER_AFTER_MS = 2 * 3600 * 1000;
+const REVIEW_REMINDER_WINDOW_MS = 60 * 60 * 1000;
+const REVIEW_CHECK_INTERVAL_MS = 5 * 60 * 1000;
 const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
 const OWNER = String(process.env.TELEGRAM_CHAT_ID || '');
 
@@ -39,6 +46,8 @@ const HELP = [
   '/jeda — lihat atau ganti jeda cerita setelah feed (menit)',
   '/acak — lihat atau ganti jam acak agar tidak selalu tepat di menit yang sama',
   '/auto — nyalakan atau matikan persetujuan otomatis (/auto on, /auto off); tanpa klik Setujui',
+  '/token — lihat umur token Instagram (Meta); catat token baru dengan /token baru',
+  '/ulang ID — coba terbitkan lagi konten yang gagal terbit',
   '/api — lihat atau tautkan API key AI (Gemini + 2 kunci cadangan)',
   '/antri — lihat antrean dan jadwal konten (WIB)',
   '/terbit — lihat konten yang sudah terbit',
@@ -451,6 +460,126 @@ async function handleAutoCommand(chatId, text) {
   await telegram.sendMessage(chatId, 'Format: /auto on atau /auto off. Ketik /auto untuk melihat status.');
 }
 
+async function handleTokenCommand(chatId, text) {
+  const settings = await loadSettingsFile();
+  const arg = String(text.trim().split(/\s+/)[1] || '').toLowerCase();
+  if (['baru', 'ganti', 'perbarui', 'reset'].includes(arg)) {
+    recordTokenStart(settings, new Date());
+    await gh.putJsonFile('content/settings.json', settings, 'token: catat token Meta baru');
+    await telegram.sendMessage(
+      chatId,
+      [
+        '✅ Tanggal token baru dicatat: ' + formatWib(new Date()),
+        'Bot akan mengingatkan lagi 15 hari sebelum perkiraan kedaluwarsa (sekitar 60 hari).',
+        '',
+        'Pastikan token baru sudah dipasang di Secrets repo: IG_ACCESS_TOKEN (dan FB_PAGE_TOKEN bila dipakai).',
+      ].join('\n')
+    );
+    return;
+  }
+  const st = tokenStatus(settings, new Date());
+  if (!st.tracked) {
+    await telegram.sendMessage(
+      chatId,
+      [
+        '🔑 Umur token Instagram (Meta) belum tercatat.',
+        `Token Meta berlaku sekitar ${TOKEN_LIFETIME_DAYS} hari.`,
+        'Tanggal mulai dicatat otomatis saat konten pertama berhasil terbit, atau kirim /token baru setelah memasang token baru di Secrets repo.',
+      ].join('\n')
+    );
+    return;
+  }
+  const state = st.leftDays <= TOKEN_WARN_DAYS ? '⚠️ segera diperbarui' : '✅ masih aman';
+  await telegram.sendMessage(
+    chatId,
+    [
+      '🔑 Umur token Instagram (Meta):',
+      `• Tercatat dipakai sejak: ${formatWib(st.since)}`,
+      `• Umur: ${st.usedDays} hari`,
+      `• Perkiraan kedaluwarsa: ${formatWib(st.expiresAt)} (${TOKEN_LIFETIME_DAYS} hari setelah mulai) — sisa sekitar ${st.leftDays} hari`,
+      `• Status: ${state}`,
+      '',
+      'Setelah memasang token baru di Secrets repo (IG_ACCESS_TOKEN), kirim /token baru.',
+    ].join('\n')
+  );
+}
+
+async function handleRetryCommand(chatId, text) {
+  const id = String(text.trim().split(/\s+/)[1] || '').trim();
+  if (!id) {
+    await telegram.sendMessage(chatId, 'Format: /ulang ID_KONTEN\nID ada di pesan peringatan gagal terbit atau di /antri.');
+    return;
+  }
+  const queue = await loadQueue();
+  const item = queue.items.find((i) => i.id === id);
+  if (!item) {
+    await telegram.sendMessage(chatId, `Konten tidak ditemukan: ${id}`);
+    return;
+  }
+  if (item.status !== 'failed') {
+    await telegram.sendMessage(
+      chatId,
+      `Status konten sekarang: ${STATUS_LABEL[item.status] || item.status}. Hanya konten berstatus Gagal terbit yang bisa diulang.`
+    );
+    return;
+  }
+  if (!item.schedule?.feed) {
+    const takenFeeds = queue.items
+      .filter((i) => i.id !== item.id && i.status === 'scheduled' && i.schedule?.feed)
+      .map((i) => i.schedule.feed);
+    item.schedule = computeSchedule(new Date(), takenFeeds);
+  }
+  item.status = 'scheduled';
+  delete item.publishAttempts;
+  delete item.lastError;
+  delete item.failedAt;
+  await saveQueue(queue, `ulang: ${item.id}`);
+  await gh.dispatchWorkflow('publish.yml');
+  await telegram.sendMessage(
+    chatId,
+    [
+      `🔄 Konten dijadwalkan ulang: ${item.title}`,
+      `📸 Feed: ${formatWib(item.schedule.feed)}`,
+      `📱 Cerita: ${formatWib(item.schedule.story)}`,
+      '',
+      'Penjadwal dijalankan sekarang. Bila masih gagal, bot akan memberi kabar lagi.',
+    ].join('\n')
+  );
+}
+
+// Ingatkan konten berstatus review yang lama menunggu dan slot feed berikutnya sudah dekat.
+async function remindPendingReview(chatId) {
+  if (!chatId) return;
+  const queue = await loadQueue();
+  const now = new Date();
+  const waiting = queue.items.filter((i) => i.status === 'review' && i.images && !i.reviewRemindedAt);
+  if (!waiting.length) return;
+  const settings = await loadSettingsFile();
+  const slot = nextFeedSlot(now, settings);
+  if (!slot) return;
+  const untilSlot = slot.getTime() - now.getTime();
+  if (untilSlot > REVIEW_REMINDER_WINDOW_MS) return;
+  const old = waiting.filter(
+    (i) => now.getTime() - new Date(i.renderedAt || i.createdAt).getTime() >= REVIEW_REMINDER_AFTER_MS
+  );
+  if (!old.length) return;
+  const stamp = now.toISOString();
+  for (const i of old) i.reviewRemindedAt = stamp;
+  await saveQueue(queue, `ingatkan: ${old.map((i) => i.id).join(',')}`);
+  await telegram.sendMessage(
+    chatId,
+    [
+      '⏰ Pengingat: konten di bawah sudah menunggu persetujuan lebih dari 2 jam.',
+      `Slot feed berikutnya: ${formatWib(slot)} (sekitar ${Math.max(1, Math.round(untilSlot / 60000))} menit lagi).`,
+      'Bila belum disetujui sampai waktu itu, slot terlewat dan konten masuk slot kosong berikutnya.',
+      '',
+      ...old.map((i) => `• ${i.title} (ID: ${i.id})`),
+      '',
+      'Buka pratinjau di atas lalu tekan ✅ Setujui. Ketik /antri untuk melihat antrean.',
+    ].join('\n')
+  );
+}
+
 async function startPlan(chatId, text) {
   const arg = String(text.trim().split(/\s+/)[1] || '').toLowerCase();
   let mode = await loadMode();
@@ -500,6 +629,16 @@ async function handleCommand(chatId, text, messageId) {
     return;
   }
 
+  if (cmd === '/token') {
+    await handleTokenCommand(chatId, text);
+    return;
+  }
+
+  if (cmd === '/ulang' || cmd === '/retry') {
+    await handleRetryCommand(chatId, text);
+    return;
+  }
+
   if (cmd === '/mulai' || cmd === '/buat' || cmd === '/baru') {
     await startPlan(chatId, text);
     return;
@@ -531,7 +670,7 @@ async function handleCommand(chatId, text, messageId) {
   if (cmd === '/antri') {
     const queue = await loadQueue();
     const list = queue.items
-      .filter((i) => i.status === 'review' || i.status === 'scheduled')
+      .filter((i) => i.status === 'review' || i.status === 'scheduled' || i.status === 'failed')
       .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
     if (!list.length) {
       await telegram.sendMessage(chatId, '📭 Antrean kosong. Ketik /mulai untuk membuat konten baru.');
@@ -540,7 +679,10 @@ async function handleCommand(chatId, text, messageId) {
     const lines = ['📅 Antrean konten Ruang Tartil (WIB):', ''];
     list.slice(0, 12).forEach((item, idx) => {
       lines.push(`${idx + 1}. [${STATUS_LABEL[item.status] || item.status}] ${item.title}`);
-      if (item.status === 'scheduled' && item.schedule) {
+      if (item.status === 'failed') {
+        lines.push(`   ⚠️ Penyebab: ${item.lastError || 'tidak diketahui'} (gagal ${item.publishAttempts || 0} kali)`);
+        lines.push(`   Perbaiki lalu kirim /ulang ${item.id}`);
+      } else if (item.status === 'scheduled' && item.schedule) {
         lines.push(`   📸 Feed: ${formatWib(item.schedule.feed)}`);
         lines.push(`   📱 Cerita: ${formatWib(item.schedule.story)}`);
       } else {
@@ -829,7 +971,16 @@ async function main() {
   console.log(`Bot mulai. Aktif sampai ${new Date(endAt).toISOString()} (sekitar ${MAX_MINUTES} menit).`);
 
   let offset = 0;
+  let lastReviewCheck = 0;
   while (Date.now() < endAt) {
+    if (Date.now() - lastReviewCheck >= REVIEW_CHECK_INTERVAL_MS) {
+      lastReviewCheck = Date.now();
+      try {
+        await remindPendingReview(OWNER || telegram.CHAT_ID());
+      } catch (err) {
+        console.error('pengingat:', err.message);
+      }
+    }
     let updates;
     try {
       updates = await telegram.getUpdates(offset, 50);

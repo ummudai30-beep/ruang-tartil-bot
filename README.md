@@ -151,6 +151,8 @@ Buka chat dengan bot Anda di Telegram:
 | `/jeda` | Lihat atau ganti jeda cerita setelah feed, misalnya `/jeda 30` (menit) |
 | `/acak` | Lihat atau ganti geseran jam acak, misalnya `/acak 12` (menit, 0 = mati) |
 | `/auto` | Lihat, nyalakan, atau matikan persetujuan otomatis: `/auto on` atau `/auto off` |
+| `/token` | Lihat umur token Instagram (Meta) dan perkiraan sisa harinya; catat token baru dengan `/token baru` |
+| `/ulang` | Coba terbitkan lagi konten yang gagal terbit, misalnya `/ulang c-20270101-0237-5y8` |
 | `/api` | Lihat status API AI, tautkan kunci Gemini + 2 cadangan, ganti model, atau hapus kunci |
 | `/antri` | Lihat antrean dan jadwal konten |
 | `/terbit` | Lihat konten yang sudah terbit |
@@ -203,6 +205,21 @@ Perintah `/buat` dan `/mulai` dari bot memakai mode aktif hasil `/mode` (tidak i
 Tombol **🚀 Terbitkan** di pratinjau mengabaikan jam jadwal: feed dan cerita langsung masuk antrean unggah saat tombol ditekan.
 
 Bila `FB_PAGE_ID` dan `FB_PAGE_TOKEN` sudah diisi, feed juga ikut terposting ke Halaman Facebook (gambar, album carousel, atau video). Tautan postingan Facebook ikut dikirim di pesan Telegram.
+
+## Pengingat otomatis dari bot
+
+- **Token Instagram (Meta) hampir kedaluwarsa.** Token Meta berlaku sekitar 60 hari. Tanggal mulai pakai dicatat otomatis saat konten pertama berhasil terbit (tersimpan di `content/settings.json`, field `meta.tokenSince`). Bila sisa perkiraan 15 hari atau kurang, penjadwal mengirim pengingat ke Telegram sekali sehari. Setelah memasang token baru di Secrets repo (`IG_ACCESS_TOKEN`, dan `FB_PAGE_TOKEN` bila dipakai), kirim `/token baru` di bot. Status bisa dicek dengan `/token`.
+- **Konten menunggu persetujuan.** Bila ada konten berstatus menunggu persetujuan (`review`) lebih dari 2 jam dan slot feed berikutnya kurang dari 1 jam lagi, bot mengirim pengingat berisi judul dan ID konten. Pengingat dikirim sekali untuk tiap konten.
+- **Workflow gagal.** Bila workflow "1. Perencana & Editor" atau "2. Tim Render (GitHub)" gagal, bot mengirim pesan ⚠️ berisi tautan log di GitHub Actions.
+
+## Batas percobaan konten gagal terbit
+
+Penjadwal mencoba ulang konten yang gagal diunggah pada putaran berikutnya (tiap 15 menit), maksimal **3 kali**. Kegagalan satu konten tidak menghentikan konten lain yang sudah jatuh tempo.
+
+- Percobaan 1 dan 2: bot mengirim pesan ⚠️ berisi penyebab, lalu mencoba lagi otomatis.
+- Percobaan ke-3: status konten menjadi `failed` (Gagal terbit), slotnya dilepas, dan bot mengirim pesan ❌ berisi ID konten. Konten tidak dicoba lagi supaya tidak mengulang kesalahan yang sama.
+- Setelah masalah diperbaiki (misalnya token diperbarui), kirim `/ulang ID` untuk menjadwalkan ulang. Daftar konten gagal dan penyebabnya terlihat di `/antri`.
+- Kesalahan pengaturan (`IG_USER_ID`/`IG_ACCESS_TOKEN` kosong) dan token kedaluwarsa (`code 190`) tidak dihitung sebagai percobaan; penjadwal langsung berhenti dan mengirim peringatan.
 
 ## Ganti profil dan jadwal lewat bot
 

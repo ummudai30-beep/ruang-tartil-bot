@@ -1,8 +1,21 @@
 // Penjadwal: mengunggah konten yang sudah jatuh tempo ke Instagram.
 // Mendukung mode single (1 gambar), carousel (beberapa slide), dan motion (video reel + cerita).
 // Dijalankan berkala oleh GitHub Actions.
-const { loadPosts, loadQueue, saveQueue, composeCaption, formatWib, normalizeMode } = require('../lib/common');
+const {
+  loadPosts,
+  loadQueue,
+  saveQueue,
+  loadSettings,
+  saveSettings,
+  composeCaption,
+  formatWib,
+  normalizeMode,
+} = require('../lib/common');
+const { tokenStatus, recordTokenStart, takeTokenReminder } = require('../lib/meta-token');
 const telegram = require('../lib/telegram');
+
+// Konten yang gagal terbit dicoba ulang tiap putaran, maksimal 3 kali.
+const MAX_PUBLISH_ATTEMPTS = 3;
 
 const token = process.env.IG_ACCESS_TOKEN || '';
 const igUserId = process.env.IG_USER_ID || '';
@@ -192,24 +205,40 @@ async function publishVideo({ videoUrl, caption, isStory }) {
   return publishContainer(created.id);
 }
 
+// Kesalahan yang berlaku untuk semua konten (pengaturan kosong, token kedaluwarsa).
+// Tidak dihitung sebagai percobaan gagal konten.
+function isGlobalError(err) {
+  const m = String((err && err.message) || '');
+  return (
+    /code 190/.test(m) ||
+    /OAuthException/.test(m) ||
+    /harus diisi/.test(m) ||
+    /IMAGE_BASE_URL kosong/.test(m)
+  );
+}
+
 async function main() {
   const posts = loadPosts();
   const queue = loadQueue();
+  const settings = loadSettings();
   const now = Date.now();
   const notes = [];
   let changed = false;
+  let settingsChanged = false;
+  let publishedSomething = false;
 
   const dueItems = queue.items.filter(
     (i) => i.status === 'scheduled' && i.schedule && i.images
   );
 
   for (const item of dueItems) {
-    requireIgConfig();
     item.published = item.published || {};
     const mode = normalizeMode(item.mode || item.images.mode || 'single');
 
+    try {
     // 1. Feed
     if (!item.published.feed && item.schedule.feed && new Date(item.schedule.feed).getTime() <= now) {
+      requireIgConfig();
       const caption = composeCaption(item, posts);
       let result;
       let label = '📸 Feed terbit';
@@ -235,6 +264,7 @@ async function main() {
       }
       item.published.feed = { id: result.id, permalink: result.permalink, at: new Date().toISOString() };
       changed = true;
+      publishedSomething = true;
       notes.push(`${label}: ${item.title}${result.permalink ? `\n${result.permalink}` : ''}`);
 
       // Halaman Facebook (opsional, hanya bagian feed; cerita tidak didukung API FB).
@@ -251,6 +281,7 @@ async function main() {
 
     // 2. Cerita (story)
     if (!item.published.story && item.schedule.story && new Date(item.schedule.story).getTime() <= now) {
+      requireIgConfig();
       let result;
       let label = '📱 Cerita terbit';
       if ((mode === 'motion' || mode === 'cerita') && item.images.storyVideo) {
@@ -269,16 +300,58 @@ async function main() {
       }
       item.published.story = { id: result.id, at: new Date().toISOString() };
       changed = true;
+      publishedSomething = true;
       notes.push(`${label}: ${item.title}`);
+    }
+    } catch (err) {
+      // Kesalahan pengaturan atau token kedaluwarsa menghentikan semua konten sekaligus.
+      if (isGlobalError(err)) throw err;
+      const tries = (Number(item.publishAttempts) || 0) + 1;
+      item.publishAttempts = tries;
+      item.lastError = err.message;
+      item.lastAttemptAt = new Date().toISOString();
+      changed = true;
+      if (tries >= MAX_PUBLISH_ATTEMPTS) {
+        item.status = 'failed';
+        item.failedAt = new Date().toISOString();
+        notes.push(
+          `❌ Gagal terbit ${tries} kali, konten dilewati: ${item.title}\n` +
+            `Penyebab terakhir: ${err.message}\n` +
+            `Perbaiki masalahnya lalu kirim /ulang ${item.id} di bot.`
+        );
+      } else {
+        notes.push(
+          `⚠️ Gagal terbit (percobaan ${tries}/${MAX_PUBLISH_ATTEMPTS}): ${item.title}\n` +
+            `Penyebab: ${err.message}\nAkan dicoba lagi otomatis.`
+        );
+      }
+      continue;
     }
 
     if (item.published.feed && item.published.story && item.status === 'scheduled') {
       item.status = 'published';
       item.publishedAt = new Date().toISOString();
+      delete item.publishAttempts;
+      delete item.lastError;
       changed = true;
       notes.push(`✅ Selesai: ${item.title} (feed + cerita${item.published.facebook ? ' + Halaman FB' : ''})`);
     }
   }
+
+  // Catat tanggal mulai pakai token Meta pada terbitan pertama, lalu ingatkan sekali
+  // sehari saat token mendekati kedaluwarsa (±60 hari).
+  if (publishedSomething && !tokenStatus(settings).tracked) {
+    recordTokenStart(settings, new Date());
+    settingsChanged = true;
+  }
+  const tokenNote = takeTokenReminder(settings, new Date());
+  if (tokenNote) {
+    settingsChanged = true;
+    notes.push(tokenNote);
+    changed = true;
+  }
+
+  if (settingsChanged) saveSettings(settings);
 
   if (!changed) {
     console.log(`Belum ada konten yang jatuh tempo (${formatWib(new Date())}).`);

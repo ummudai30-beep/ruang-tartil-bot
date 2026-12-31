@@ -102,3 +102,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ITEM_ID: ${{ inputs.item_id }}
         run: node scripts/notify-review.js
+
+      - name: Kabari Telegram bila gagal
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOB_NOTE: "Tim render gagal membuat bahan untuk konten ${{ inputs.item_id }}."
+        run: node scripts/notify-failure.js

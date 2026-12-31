@@ -76,3 +76,13 @@ jobs:
         run: |
           ITEM_ID="$(node -p "require('./meta.json').itemId")"
           gh workflow run render.yml --ref "${{ github.ref_name }}" -f item_id="$ITEM_ID"
+
+      - name: Kabari Telegram bila gagal
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOB_NOTE: "Tim perencana/editor gagal membuat konten${{ inputs.revision_of && format(' (revisi {0})', inputs.revision_of) || '' }}."
+        run: node scripts/notify-failure.js
