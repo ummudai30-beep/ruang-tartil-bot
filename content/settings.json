@@ -3,5 +3,11 @@
   "profile": {
     "handle": "@ruangtartil_official",
     "whatsapp": "6285169799773"
+  },
+  "ai": {
+    "provider": "gemini",
+    "base": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "model": "gemini-2.5-flash",
+    "keysEnc": "y4ruNd/E0UA8jhlFFW4y5ahqaH57UqXEKZ3bKrUqVmkXJLIXg9JWLliWv1XOEaiFDFB03Olj1VE0Wpaj5B6cetkzwuYLtjUgjsYcyfHoYOE4T7C3Ag=="
   }
 }
