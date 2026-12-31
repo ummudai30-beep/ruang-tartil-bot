@@ -39,8 +39,12 @@ jobs:
       - name: Pasang edge-tts (narasi suara gratis)
         run: pip install edge-tts
 
-      - name: Pastikan ffmpeg tersedia (untuk mode motion dan cerita)
-        run: ffmpeg -version | head -1
+      - name: Pasang ffmpeg (untuk mode motion dan cerita)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -1
+          ffprobe -version | head -1
 
       - name: Buat bahan postingan (gambar / carousel / video)
         env:
