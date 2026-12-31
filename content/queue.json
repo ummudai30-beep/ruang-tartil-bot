@@ -195,9 +195,21 @@
         "#KelasOnline"
       ],
       "storyText": "Membaca pelan dan tartil jauh lebih utama daripada terburu-buru.",
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20261231-1605-h0z-1-cover.png",
+        "carousel": [
+          "public/posts/c-20261231-1605-h0z-1-cover.png",
+          "public/posts/c-20261231-1605-h0z-2-poin-1.png",
+          "public/posts/c-20261231-1605-h0z-3-poin-2.png",
+          "public/posts/c-20261231-1605-h0z-4-poin-3.png",
+          "public/posts/c-20261231-1605-h0z-5-penutup.png"
+        ],
+        "story": "public/stories/c-20261231-1605-h0z.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "renderedAt": "2026-12-31T09:05:39.085Z"
     }
   ]
 }
