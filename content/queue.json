@@ -108,9 +108,21 @@
         "#KelasOnline"
       ],
       "storyText": "Yuk, baca Al-Qur'an hari ini dengan pelan dan tartil!",
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20261231-1536-zy1-1-cover.png",
+        "carousel": [
+          "public/posts/c-20261231-1536-zy1-1-cover.png",
+          "public/posts/c-20261231-1536-zy1-2-poin-1.png",
+          "public/posts/c-20261231-1536-zy1-3-poin-2.png",
+          "public/posts/c-20261231-1536-zy1-4-poin-3.png",
+          "public/posts/c-20261231-1536-zy1-5-penutup.png"
+        ],
+        "story": "public/stories/c-20261231-1536-zy1.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "renderedAt": "2026-12-31T08:36:30.544Z"
     }
   ]
 }
