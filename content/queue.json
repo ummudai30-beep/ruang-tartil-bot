@@ -315,10 +315,22 @@
         "#KelasOnline"
       ],
       "storyText": "Luangkan waktu sepuluh menit hari ini untuk mengaji bersama buah hati.",
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20261231-2242-erc-1-cover.png",
+        "carousel": [
+          "public/posts/c-20261231-2242-erc-1-cover.png",
+          "public/posts/c-20261231-2242-erc-2-poin-1.png",
+          "public/posts/c-20261231-2242-erc-3-poin-2.png",
+          "public/posts/c-20261231-2242-erc-4-poin-3.png",
+          "public/posts/c-20261231-2242-erc-5-penutup.png"
+        ],
+        "story": "public/stories/c-20261231-2242-erc.png"
+      },
       "schedule": null,
       "published": {},
-      "revisionOf": "c-20261231-2237-53k"
+      "revisionOf": "c-20261231-2237-53k",
+      "renderedAt": "2026-12-31T15:42:41.228Z"
     }
   ]
 }
