@@ -54,9 +54,14 @@
         "#KelasOnline"
       ],
       "storyText": "Yuk, pelajari hukum bacaan idgham agar bacaan Al-Qur'an makin tartil.",
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20261231-1527-klv.png",
+        "story": "public/stories/c-20261231-1527-klv.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "renderedAt": "2026-12-31T08:27:53.163Z"
     }
   ]
 }
