@@ -103,8 +103,6 @@ Untuk Gemini di Secrets repo:
 | `AI_API_KEY_3` | tidak | API key cadangan 2 |
 | `AI_MODEL` | tidak | Nama model / endpoint ID |
 | `AI_BASE_URL` | tidak | Alamat API AI, default BytePlus ModelArk |
-| `PIXABAY_API_KEY` | tidak | API key Pixabay (gratis) untuk foto latar yang jelas di gambar feed dan cerita |
-| `PEXELS_API_KEY` | tidak | API key Pexels (cadangan bila `PIXABAY_API_KEY` kosong) |
 
 ### Gaya tulisan bergiliran
 
@@ -123,14 +121,14 @@ Pustaka konten (`content/posts.json`) sudah memuat topik bertulisan Arab: **Huru
 - Teks ayat diambil dari mushaf digital edisi sederhana (quran-simple, riwayat Hafs) lewat api.alquran.cloud. Jangan mengubah tulisan Arab di `content/posts.json`; bila ingin menambah ayat, salin teksnya dari mushaf tepercaya lalu periksa ulang.
 - Mode AI tetap diminta menulis dengan huruf Latin dan tidak membuat ayat sendiri, supaya tidak ada teks Arab yang keliru.
 
-### Foto latar dari Pixabay (opsional)
+### Foto latar bawaan
 
-Gambar feed dan cerita mode `single` (dan cerita pada mode `carousel`) memakai foto latar dari Pixabay yang tampil jelas di bagian atas gambar. Cara mengisi:
+Gambar feed dan cerita mode `single` (dan cerita pada mode `carousel`) memakai foto latar dari koleksi foto bawaan di `assets/foto/`. Tidak perlu API key dan tidak ada batas permintaan, jadi foto selalu tersedia saat render di GitHub Actions. Foto dipilih bergiliran sesuai kategori dan topik konten (Al-Qur'an, sajadah, Kaaba, Masjid Nabawi).
 
-1. Daftar gratis di https://pixabay.com/ lalu buka https://pixabay.com/api/docs/ dan salin API key.
-2. Di repo, buka **Settings → Secrets and variables → Actions → New repository secret**, nama `PIXABAY_API_KEY`, isi API key tadi.
-
-Bila `PIXABAY_API_KEY` kosong, bot mencoba `PEXELS_API_KEY` (bila diisi). Bila keduanya kosong atau gagal dihubungi, gambar dibuat dengan latar bawaan (tidak error).
+- Semua foto berasal dari Wikimedia Commons dengan lisensi bebas (Public domain, CC0, atau CC BY).
+- Daftar pembuat, lisensi, dan tautan sumber ada di `assets/foto/kredit.json`.
+- Foto berlisensi CC BY (wajib sebut nama) otomatis menambah baris kredit di caption, misalnya `Foto: Meshari Alawfi / Wikimedia Commons (CC BY 4.0)`.
+- Ingin menambah atau mengganti foto? Taruh berkas JPG/PNG di `assets/foto/`, lalu catat pembuat dan lisensinya di `assets/foto/kredit.json`. Nama berkas yang sama dipakai di `lib/stock.js` untuk mengelompokkan foto.
 
 - Buka **Settings → Actions → General → Workflow permissions**, pilih **Read and write permissions**, lalu simpan. Ini dibutuhkan bot untuk mengubah antrean dan memicu workflow lain.
 

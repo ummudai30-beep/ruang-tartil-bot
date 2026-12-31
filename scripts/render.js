@@ -18,7 +18,8 @@ async function renderSingle(item, config) {
   const feedAbs = path.join(ROOT, 'public', 'posts', `${item.id}.png`);
   const storyAbs = path.join(ROOT, 'public', 'stories', `${item.id}.png`);
 
-  const photo = item.arab ? null : await fetchPhoto(item);
+  const { image: photo, credit } = item.arab ? { image: null, credit: '' } : await fetchPhoto(item);
+  item.photoCredit = credit || '';
   await renderFeed(item, config, feedAbs, { photo });
   console.log(`Feed  : ${toRel(feedAbs)}${item.arab ? ' (tata letak Arab)' : photo ? ' (foto latar)' : ''}`);
 
@@ -29,7 +30,8 @@ async function renderSingle(item, config) {
 }
 
 async function renderCarousel(item, config) {
-  const photo = await fetchPhoto(item);
+  const { image: photo, credit } = await fetchPhoto(item);
+  item.photoCredit = credit || '';
   const slidesAbs = await renderCarouselSlides(
     item,
     config,
@@ -94,6 +96,7 @@ async function renderPhoto(item) {
   if (!fs.existsSync(srcAbs)) throw new Error(`Foto kiriman tidak ditemukan: ${item.photo}`);
   const feedAbs = path.join(ROOT, 'public', 'posts', `${item.id}.png`);
   const storyAbs = path.join(ROOT, 'public', 'stories', `${item.id}.png`);
+  item.photoCredit = '';
 
   await renderPhotoPost(srcAbs, { feedPath: feedAbs, storyPath: storyAbs });
   console.log(`Feed  : ${toRel(feedAbs)} (foto kiriman)`);
@@ -105,6 +108,7 @@ async function renderPhoto(item) {
 // Carousel foto kiriman: tiap foto jadi satu slide (1080x1350). Bila hanya 1 foto,
 // slide penutup ajakan dibuat otomatis sesudahnya.
 async function renderPhotoCarousel(item, config) {
+  item.photoCredit = '';
   const dir = path.join(ROOT, 'public', 'posts');
   fs.mkdirSync(dir, { recursive: true });
   const slides = [];

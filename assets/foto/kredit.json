@@ -1,0 +1,42 @@
+{
+  "quran-reading.jpg": {
+    "artist": "Elph",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File%3AQuran_Reading.JPG"
+  },
+  "quran-terengganu.jpg": {
+    "artist": "Islamic Arts Museum Malaysia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File%3ACentral_illumination_of_the_Royal_Terengganu_Quran_(Islamic_Arts_Museum_Malaysia).jpg"
+  },
+  "quran-mik.jpg": {
+    "artist": "Unknown artist",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File%3AQuran_with_Exceptional_Illumination_(MIK_I._42.68.f1).jpg"
+  },
+  "quran-calligraphy.jpg": {
+    "artist": "Calligrapher: Abu Muhammad Khan al-Ma'rashi",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File%3AQuran_14.jpg"
+  },
+  "sajadah.jpg": {
+    "artist": "",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File%3AJanamaz_Iran.jpg"
+  },
+  "sajadah-putih.jpg": {
+    "artist": "Sakina Ben",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File%3A%D8%B3%D8%AC%D8%A7%D8%AF%D8%A9_%D9%84%D9%84%D8%B5%D9%84%D8%A7%D8%A9.jpg"
+  },
+  "kaaba.jpg": {
+    "artist": "Najamuddin Shahwani",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AKaba_-_panoramio_(2).jpg"
+  },
+  "masjid-nabawi.jpg": {
+    "artist": "Meshari Alawfi",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAl-Masjid_an_Nabawi.jpg"
+  }
+}
