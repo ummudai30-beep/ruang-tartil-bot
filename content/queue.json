@@ -3,7 +3,7 @@
     {
       "id": "c-20261231-1511-8h6",
       "createdAt": "2026-12-31T08:11:48.802Z",
-      "status": "scheduled",
+      "status": "published",
       "mode": "single",
       "source": "pustaka",
       "libraryId": "01-apa-itu-tartil",
@@ -26,9 +26,25 @@
         "feed": "2026-12-31T11:51:00.000Z",
         "story": "2026-12-31T12:21:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18236285386332937",
+          "permalink": "https://www.instagram.com/p/DhnlUBfJSpp/",
+          "at": "2026-12-31T15:47:19.021Z"
+        },
+        "facebook": {
+          "id": "122099738127605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122099738145605882",
+          "at": "2026-12-31T15:47:23.932Z"
+        },
+        "story": {
+          "id": "18435824299155911",
+          "at": "2026-12-31T15:47:35.655Z"
+        }
+      },
       "renderedAt": "2026-12-31T08:12:32.575Z",
-      "approvedAt": "2026-12-31T08:13:43.133Z"
+      "approvedAt": "2026-12-31T08:13:43.133Z",
+      "publishedAt": "2026-12-31T15:47:35.655Z"
     },
     {
       "id": "c-20261231-1527-klv",
@@ -293,7 +309,7 @@
     {
       "id": "c-20261231-2242-erc",
       "createdAt": "2026-12-31T15:42:03.814Z",
-      "status": "scheduled",
+      "status": "published",
       "mode": "carousel",
       "source": "ai",
       "category": "Tips",
@@ -331,11 +347,27 @@
         "feed": "2026-12-31T15:46:48.879Z",
         "story": "2026-12-31T15:46:48.879Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18083215859439163",
+          "permalink": "https://www.instagram.com/p/Dhnlb72jkNv/",
+          "at": "2026-12-31T15:48:24.898Z"
+        },
+        "facebook": {
+          "id": "1545557305316101_122099739015605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122099739015605882",
+          "at": "2026-12-31T15:48:36.995Z"
+        },
+        "story": {
+          "id": "17894041578624943",
+          "at": "2026-12-31T15:48:46.599Z"
+        }
+      },
       "revisionOf": "c-20261231-2237-53k",
       "renderedAt": "2026-12-31T15:42:41.228Z",
       "approvedAt": "2026-12-31T15:46:48.879Z",
-      "publishNow": true
+      "publishNow": true,
+      "publishedAt": "2026-12-31T15:48:46.599Z"
     }
   ]
 }
