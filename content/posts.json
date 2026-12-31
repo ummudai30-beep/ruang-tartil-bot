@@ -304,6 +304,84 @@
         "Al-Falaq terdiri dari 5 ayat dan diturunkan di Mekkah."
       ],
       "caption": "Al-Falaq mengajarkan kita berlindung kepada Allah dari segala kejahatan. Bacalah dengan tartil dan pahami artinya."
+    },
+    {
+      "id": "26-huruf-bersambung",
+      "category": "Huruf Hijaiyah",
+      "title": "Cara Huruf Hijaiyah Bersambung",
+      "arab": "بَابٌ\nكَتَبَ\nمَكْتَبٌ",
+      "arabNote": "Ba di awal, tengah, dan akhir kata",
+      "points": [
+        "Huruf hijaiyah ditulis menyambung dari kanan ke kiri.",
+        "Satu huruf bisa berubah bentuk di awal, tengah, dan akhir kata.",
+        "Enam huruf tidak menyambung ke huruf sesudahnya, yaitu alif, dal, dzal, ra, zai, dan wau."
+      ],
+      "caption": "Huruf hijaiyah punya bentuk berbeda saat berada di awal, tengah, atau akhir kata. Perhatikan contoh tulisan dari guru, lalu latih menulis satu kata setiap hari."
+    },
+    {
+      "id": "27-harakat",
+      "category": "Huruf Hijaiyah",
+      "title": "Tiga Harakat Dasar",
+      "arab": "بَ   بِ   بُ",
+      "arabNote": "Fathah, kasrah, dan dhammah",
+      "points": [
+        "Fathah (baris di atas) dibaca a, contohnya ba.",
+        "Kasrah (baris di bawah) dibaca i, contohnya bi.",
+        "Dhammah (baris di depan) dibaca u, contohnya bu."
+      ],
+      "caption": "Harakat menentukan bunyi huruf hijaiyah. Latih tiga harakat dasar ini dengan huruf yang sama agar bunyinya jelas dan tidak tertukar."
+    },
+    {
+      "id": "28-huruf-mad",
+      "category": "Huruf Hijaiyah",
+      "title": "Huruf Mad: Alif, Ya, dan Wau",
+      "arab": "بَا   بِي   بُو",
+      "arabNote": "Dibaca panjang 2 harakat",
+      "points": [
+        "Mad artinya panjang. Huruf mad ada tiga: alif, ya, dan wau.",
+        "Alif setelah fathah dibaca panjang 2 harakat, contohnya baa.",
+        "Ya setelah kasrah dibaca bii, dan wau setelah dhammah dibaca buu."
+      ],
+      "caption": "Huruf mad membuat bacaan menjadi panjang. Kenali tiga hurufnya dulu, lalu jaga panjangnya tetap 2 harakat saat membaca."
+    },
+    {
+      "id": "29-makhraj-bibir",
+      "category": "Huruf Hijaiyah",
+      "title": "Huruf dari Bibir",
+      "arab": "بَ   مَ   وَ   فَ",
+      "arabNote": "Empat huruf yang keluar dari bibir",
+      "points": [
+        "Ba, mim, dan wau keluar dari dua bibir.",
+        "Wau dibaca dengan bibir dibulatkan.",
+        "Fa keluar dari bibir bawah yang bertemu ujung gigi atas."
+      ],
+      "caption": "Huruf bibir mudah dilihat gerakannya. Perhatikan gerak bibir guru saat mengucapkan ba, mim, wau, dan fa, lalu tirukan pelan-pelan."
+    },
+    {
+      "id": "30-sukun-tasydid",
+      "category": "Huruf Hijaiyah",
+      "title": "Sukun dan Tasydid",
+      "arab": "أَبْ   رَبَّ   إِنَّ",
+      "arabNote": "Sukun mematikan huruf, tasydid menguatkan bunyi",
+      "points": [
+        "Sukun membuat huruf dibaca mati, contohnya ab.",
+        "Tasydid membuat huruf dibaca dua kali, yang pertama mati.",
+        "Contoh: rabba dan inna."
+      ],
+      "caption": "Sukun dan tasydid sering muncul dalam ayat pendek. Bedakan keduanya, lalu baca contohnya dengan pelan agar bunyinya tepat."
+    },
+    {
+      "id": "31-cara-baca-huruf",
+      "category": "Huruf Hijaiyah",
+      "title": "Cara Membaca Huruf yang Sering Sulit",
+      "arab": "ثَ   ذَ   ظَ   ضَ\nعَ   غَ   خَ   حَ",
+      "arabNote": "Latih bunyinya pelan-pelan di depan guru",
+      "points": [
+        "Tsa dan dzal keluar dari ujung lidah yang menyentuh ujung gigi atas.",
+        "Zha dan dhad dibaca tebal, lidah menempel ke gigi atas.",
+        "'Ain, ghain, ha, dan kha keluar dari tenggorokan."
+      ],
+      "caption": "Beberapa huruf sulit dibedakan hanya dengan mendengar. Dengar contoh dari guru atau qari, lalu tirukan pelan-pelan sampai bunyinya pas."
     }
   ]
 }

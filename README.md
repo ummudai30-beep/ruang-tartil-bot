@@ -115,7 +115,7 @@ Setiap konten baru memakai gaya tulisan yang berbeda secara otomatis (bergiliran
 
 ### Topik huruf hijaiyah dan ayat Al-Qur'an
 
-Pustaka konten (`content/posts.json`) sudah memuat topik bertulisan Arab: **Huruf Hijaiyah** (28 huruf hijaiyah, 6 huruf yang tidak bisa bersambung, pasangan huruf yang sering tertukar) dan **Ayat Pilihan** (QS. Al-Fatihah, QS. Al-'Asr, QS. Al-Ikhlas, QS. Al-Falaq). Topik ini muncul otomatis saat giliran konten pustaka di mode tanpa AI.
+Pustaka konten (`content/posts.json`) sudah memuat topik bertulisan Arab: **Huruf Hijaiyah** (28 huruf hijaiyah, 6 huruf yang tidak bisa bersambung, cara huruf bersambung, pasangan huruf yang sering tertukar, tiga harakat dasar, huruf mad, huruf dari bibir, sukun dan tasydid, serta cara membaca huruf yang sering sulit) dan **Ayat Pilihan** (QS. Al-Fatihah, QS. Al-'Asr, QS. Al-Ikhlas, QS. Al-Falaq). Topik ini muncul otomatis saat giliran konten pustaka di mode tanpa AI.
 
 - Teks Arab ditampilkan dengan font **Amiri** (gratis, lisensi SIL OFL) di kartu putih, lalu judul dan poin berbahasa Indonesia. Huruf Latin tetap memakai Poppins.
 - Topik bertulisan Arab selalu memakai tata letak khusus Arab dan mode `single` (gambar feed + cerita), walaupun mode aktif carousel atau video. Foto Pexels tidak dipakai supaya teks Arab tetap jelas.
