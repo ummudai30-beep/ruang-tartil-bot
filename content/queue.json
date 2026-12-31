@@ -395,9 +395,15 @@
         "#KelasOnline"
       ],
       "storyText": "Suasana nyaman buat anak makin betah mengaji di rumah.",
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-0237-5y8.png",
+        "story": "public/stories/c-20270101-0237-5y8.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
+      "renderedAt": "2026-12-31T19:38:03.214Z"
     }
   ]
 }
