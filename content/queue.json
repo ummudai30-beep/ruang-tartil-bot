@@ -123,7 +123,36 @@
       "schedule": null,
       "published": {},
       "renderedAt": "2026-12-31T08:36:30.544Z",
-      "note": "Sedang direvisi editor"
+      "note": "Direvisi menjadi c-20261231-1537-r4i"
+    },
+    {
+      "id": "c-20261231-1537-r4i",
+      "createdAt": "2026-12-31T08:37:34.802Z",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Tips",
+      "title": "Membaca Al-Qur'an Pelan dan Jelas",
+      "points": [
+        "Ucapkan setiap huruf sesuai makhrajnya dengan tenang.",
+        "Jangan terburu-buru agar semua tanda baca benar.",
+        "Dengarkan guru lalu tirukan nada panjangnya."
+      ],
+      "caption": "Membaca Al-Qur'an dengan pelan dan jelas membuat hati lebih tenang serta bacaan jadi benar. Yuk, latih tartilmu bersama Ruang Tartil hari ini! Sudahkah kamu membaca Al-Qur'an hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, baca Al-Qur'an hari ini dengan pelan dan tartil!",
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20261231-1536-zy1"
     }
   ]
 }
