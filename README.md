@@ -114,7 +114,7 @@ Untuk Gemini di Secrets repo:
 
 ### Panel web (kontrol konten)
 
-Buka **https://ummudai30-beep.github.io/ruang-tartil-bot/** untuk melihat dan mengontrol konten tanpa membuka GitHub.
+Aktifkan sekali di GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/docs` → Save**. Setelah 1–2 menit, buka **https://ummudai30-beep.github.io/ruang-tartil-bot/** untuk melihat dan mengontrol konten tanpa membuka GitHub.
 
 - **Lihat rencana & proses**: daftar konten yang sedang dibuat/dirender, menunggu persetujuan, terjadwal, sudah terbit, dan gagal/dibatalkan. Tiap kartu menampilkan tema/kategori, gaya tulisan, tema slide carousel, mode, jadwal, caption, dan tautan media Supabase.
 - **Arahkan konten**: isi **Topik fokus** dan **Arahan / catatan diskusi** (mis. "untuk orang tua anak TK, nada hangat, tekankan contoh sehari-hari"). Perencana & editor AI memakai arahan itu; mode pustaka memilih item yang cocok dengan kata kunci fokus. Tersimpan di `content/settings.json` field `focus`.
