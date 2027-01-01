@@ -205,7 +205,7 @@
     {
       "id": "c-20261231-1605-h0z",
       "createdAt": "2026-12-31T09:05:17.609Z",
-      "status": "review",
+      "status": "rejected",
       "mode": "carousel",
       "source": "ai",
       "category": "Mitos vs Fakta",
@@ -263,7 +263,8 @@
         "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-4-poin-3.png",
         "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-5-penutup.png",
         "items/c-20261231-1605-h0z/stories/c-20261231-1605-h0z.png"
-      ]
+      ],
+      "rejectedAt": "2027-01-01T08:15:03.179Z"
     },
     {
       "id": "c-20261231-1859-ul1",
