@@ -65,7 +65,7 @@ jobs:
             echo "Tidak ada perubahan data."
           else
             git commit -m "web: ${{ inputs.action }} ${{ inputs.item_id }}"
-            git pull --rebase --autostash
+            git pull --rebase --autostash -X theirs
             git push
           fi
 

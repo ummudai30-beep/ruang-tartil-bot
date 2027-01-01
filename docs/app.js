@@ -91,11 +91,14 @@
     var res = await fetch('https://api.github.com' + path, {
       method: opts.method || 'GET', headers: headers, body: opts.body,
     });
+    var text = await res.text();
     if (!res.ok) {
-      var data = await res.json().catch(function () { return {}; });
+      var data = {};
+      try { data = text ? JSON.parse(text) : {}; } catch (e) { data = {}; }
       throw new Error(data.message || ('GitHub API ' + res.status));
     }
-    return res.json();
+    if (!text) return null;
+    try { return JSON.parse(text); } catch (e) { return null; }
   }
 
   function decodeBase64(b64) {
