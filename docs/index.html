@@ -89,19 +89,23 @@
               <label class="check-line">
                 <input id="f-auto" type="checkbox"> Persetujuan otomatis (langsung jadwalkan setelah render)
               </label>
-              <label class="full">Topik fokus <span class="muted">(mis. "hukum nun sukun", "adab membaca Al-Qur'an")</span>
+              <label class="full">
+                <span class="label-row"><span>Topik fokus <span class="muted">(mis. "hukum nun sukun", "adab membaca Al-Qur'an")</span></span><span class="counter" id="c-topik">0/120</span></span>
                 <input id="f-topik" type="text" maxlength="120" placeholder="Tulis topik yang ingin dibahas">
               </label>
-              <label class="full">Arahan / catatan diskusi
+              <label class="full">
+                <span class="label-row"><span>Arahan / catatan diskusi</span><span class="counter" id="c-arahan">0/800</span></span>
                 <textarea id="f-arahan" rows="3" maxlength="800" placeholder="Mis. untuk orang tua anak TK, nada hangat, tekankan contoh sehari-hari, hindari istilah rumit..."></textarea>
               </label>
               <label class="check-line full">
                 <input id="f-aktif" type="checkbox"> Pakai fokus ini untuk konten berikutnya
               </label>
             </div>
+            <p class="warn-line" id="focus-warn" hidden>Kotak "Pakai fokus ini" dicentang, tetapi topik fokus masih kosong. Isi topik, atau hapus centang bila fokus tidak ingin dipakai.</p>
             <div class="row">
               <button id="save-settings" class="btn" type="button">Simpan pengaturan &amp; fokus</button>
               <button id="create-now" class="btn accent" type="button">Buat 1 konten sekarang</button>
+              <span class="badge warn" id="f-dirty" hidden>Perubahan belum disimpan</span>
             </div>
             <p class="muted">Tombol "Buat 1 konten sekarang" memakai mode di atas. Untuk membuat banyak sekaligus, buka <b>Render Massal</b>.</p>
           </div>

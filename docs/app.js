@@ -39,7 +39,7 @@
     token: ['Token GitHub', 'Atur izin kontrol panel di browser ini.'],
   };
 
-  var state = { queue: { items: [] }, settings: {}, busy: false, batchTouched: false };
+  var state = { queue: { items: [] }, settings: {}, busy: false, batchTouched: false, focusBaseline: null, focusPending: null, focusPendingAt: 0 };
 
   function $(id) { return document.getElementById(id); }
   function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
@@ -358,6 +358,60 @@
     });
   }
 
+  function focusSnapshot(settings) {
+    var s = settings || {};
+    var f = s.focus || {};
+    return {
+      mode: s.mode || 'single',
+      autoApprove: s.autoApprove === true,
+      focus: { aktif: f.aktif !== false, topik: f.topik || '', arahan: f.arahan || '' },
+    };
+  }
+
+  function focusFormValues() {
+    return {
+      mode: $('f-mode').value,
+      autoApprove: $('f-auto').checked,
+      focus: {
+        aktif: $('f-aktif').checked,
+        topik: $('f-topik').value.trim(),
+        arahan: $('f-arahan').value.trim(),
+      },
+    };
+  }
+
+  function sameFocus(a, b) {
+    if (!a || !b) return false;
+    return a.mode === b.mode && a.autoApprove === b.autoApprove &&
+      a.focus.aktif === b.focus.aktif && a.focus.topik === b.focus.topik &&
+      a.focus.arahan === b.focus.arahan;
+  }
+
+  // Form berisi perubahan yang belum dikirim ke server.
+  function focusDirty() {
+    return state.focusBaseline !== null && !sameFocus(focusFormValues(), state.focusBaseline);
+  }
+
+  function updateFocusHints() {
+    var topik = $('f-topik').value || '';
+    var arahan = $('f-arahan').value || '';
+    $('c-topik').textContent = topik.length + '/120';
+    $('c-arahan').textContent = arahan.length + '/800';
+    $('focus-warn').hidden = !($('f-aktif').checked && !topik.trim());
+    var badge = $('f-dirty');
+    if (focusDirty()) {
+      badge.hidden = false;
+      badge.textContent = 'Perubahan belum disimpan';
+      badge.className = 'badge warn';
+    } else if (state.focusPending) {
+      badge.hidden = false;
+      badge.textContent = 'Menyimpan...';
+      badge.className = 'badge';
+    } else {
+      badge.hidden = true;
+    }
+  }
+
   function fillFocusForm() {
     var settings = state.settings || {};
     var f = settings.focus || {};
@@ -366,6 +420,8 @@
     $('f-topik').value = f.topik || '';
     $('f-arahan').value = f.arahan || '';
     $('f-aktif').checked = f.aktif !== false;
+    state.focusBaseline = focusSnapshot(settings);
+    updateFocusHints();
   }
 
   function renderLists() {
@@ -403,7 +459,18 @@
       var results = await Promise.all([readJson('content/queue.json'), readJson('content/settings.json')]);
       state.queue = results[0] || { items: [] };
       state.settings = results[1] || {};
-      if (!document.activeElement || !['f-topik', 'f-arahan'].includes(document.activeElement.id)) fillFocusForm();
+      if (state.focusPending &&
+          (sameFocus(state.focusPending, focusSnapshot(state.settings)) || Date.now() - state.focusPendingAt > 90000)) {
+        state.focusPending = null;
+      }
+      if (state.focusBaseline === null) {
+        fillFocusForm();
+      } else if (state.focusPending || focusDirty()) {
+        // Jangan timpa isian yang belum dikirim ke server.
+        updateFocusHints();
+      } else {
+        fillFocusForm();
+      }
       renderAll();
       $('sync').textContent = 'Diperbarui ' + new Date().toLocaleTimeString('id-ID');
     } catch (err) {
@@ -535,6 +602,11 @@
       toast('Token dihapus dari browser ini.');
     });
 
+    ['f-mode', 'f-auto', 'f-topik', 'f-arahan', 'f-aktif'].forEach(function (id) {
+      $(id).addEventListener('input', updateFocusHints);
+      $(id).addEventListener('change', updateFocusHints);
+    });
+
     $('save-settings').addEventListener('click', async function () {
       if (state.busy) return;
       var payload = {
@@ -548,6 +620,10 @@
       };
       try {
         await webAction('set_settings', '', payload);
+        state.focusBaseline = payload;
+        state.focusPending = payload;
+        state.focusPendingAt = Date.now();
+        updateFocusHints();
         toast('Pengaturan & fokus dikirim. Data segar menyusul beberapa detik lagi.');
         state.busy = true;
         setTimeout(function () { state.busy = false; refresh(); }, 10000);
@@ -558,7 +634,8 @@
     $('create-now').addEventListener('click', async function () {
       if (state.busy) return;
       var mode = $('f-mode').value;
-      if (!confirm('Buat 1 konten baru sekarang? Perencana & editor akan memakai fokus yang sudah disimpan.')) return;
+      var dirtyNote = focusDirty() ? ' Perubahan yang belum disimpan tidak ikut dipakai.' : '';
+      if (!confirm('Buat 1 konten baru sekarang? Perencana & editor akan memakai fokus yang sudah disimpan.' + dirtyNote)) return;
       try {
         await dispatch('plan.yml', { mode: mode, revision_of: '', note: '' });
         toast('Tim perencana mulai bekerja. Konten baru muncul di daftar dalam 1–2 menit.');
