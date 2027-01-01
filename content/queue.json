@@ -241,8 +241,29 @@
       },
       "schedule": null,
       "published": {},
-      "renderedAt": "2026-12-31T09:05:39.085Z",
-      "reviewRemindedAt": "2026-12-31T23:02:32.003Z"
+      "renderedAt": "2027-01-01T08:12:52.308Z",
+      "reviewRemindedAt": "2026-12-31T23:02:32.003Z",
+      "photoCredit": "",
+      "media": {
+        "mode": "carousel",
+        "carousel": [
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-1-cover.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-2-poin-1.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-3-poin-2.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-4-poin-3.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-5-penutup.png"
+        ],
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-1-cover.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/stories/c-20261231-1605-h0z.png"
+      },
+      "storagePaths": [
+        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-1-cover.png",
+        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-2-poin-1.png",
+        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-3-poin-2.png",
+        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-4-poin-3.png",
+        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-5-penutup.png",
+        "items/c-20261231-1605-h0z/stories/c-20261231-1605-h0z.png"
+      ]
     },
     {
       "id": "c-20261231-1859-ul1",
