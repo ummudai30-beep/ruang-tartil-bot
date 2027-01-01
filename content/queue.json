@@ -2136,7 +2136,7 @@
       "id": "c-20270101-1922-w59",
       "createdAt": "2027-01-01T12:22:06.363Z",
       "planFor": "2027-01-05",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Motivasi",
@@ -2177,7 +2177,10 @@
         ],
         "story": "public/stories/c-20270101-1922-w59.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-02T08:51:00.000Z",
+        "story": "2027-01-02T09:21:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Semangat Menghafal Al-Qur'an Setiap Hari",
@@ -2204,7 +2207,8 @@
         "items/c-20270101-1922-w59/posts/c-20270101-1922-w59-4-poin-3.png",
         "items/c-20270101-1922-w59/posts/c-20270101-1922-w59-5-penutup.png",
         "items/c-20270101-1922-w59/stories/c-20270101-1922-w59.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T13:41:35.526Z"
     },
     {
       "id": "c-20270101-1922-zdu",
