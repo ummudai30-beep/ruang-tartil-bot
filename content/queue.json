@@ -741,13 +741,22 @@
         "Mulai dari durasi singkat saja.",
         "Yuk, dampingi buah hati hari ini."
       ],
-      "images": null,
+      "images": {
+        "mode": "cerita",
+        "feed": "public/posts/c-20270101-1333-stz.mp4",
+        "feedVideo": "public/posts/c-20270101-1333-stz.mp4",
+        "story": "public/stories/c-20270101-1333-stz.mp4",
+        "storyVideo": "public/stories/c-20270101-1333-stz.mp4"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "",
         "arahan": "uji render massal"
-      }
+      },
+      "renderedAt": "2027-01-01T06:35:44.366Z",
+      "media": null,
+      "storagePaths": []
     },
     {
       "id": "c-20270101-1333-ytk",
@@ -782,13 +791,21 @@
         "Ketiga, selalu periksa hasil akhirnya supaya tetap nyaman dibaca.",
         "Yuk, dukung semangat ngaji anak bersama Ruang Tartil!"
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-1333-ytk.png",
+        "story": "public/stories/c-20270101-1333-ytk.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "",
         "arahan": "uji render massal"
-      }
+      },
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T06:35:44.780Z",
+      "media": null,
+      "storagePaths": []
     }
   ]
 }
