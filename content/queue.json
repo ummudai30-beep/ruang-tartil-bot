@@ -654,6 +654,42 @@
       "revisionOf": "c-20270101-0958-kt2",
       "renderedAt": "2027-01-01T03:06:36.115Z",
       "rejectedAt": "2027-01-01T03:09:01.498Z"
+    },
+    {
+      "id": "c-20270101-1009-8t2",
+      "createdAt": "2027-01-01T03:09:57.914Z",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Mitos vs Fakta",
+      "style": "mitos",
+      "title": "Ngaji Cepat Pasti Bagus?",
+      "points": [
+        "Membaca cepat sering membuat anak melewatkan aturan tajwid dan panjang pendek.",
+        "Tartil berarti membaca dengan pelan, jelas makhrajnya, dan tepat harakatnya.",
+        "Di Ruang Tartil, anak dibimbing membaca benar dan perlahan tanpa tergesa-gesa."
+      ],
+      "caption": "Banyak yang mengira ngaji cepat itu tanda sudah mahir, padahal membaca Al-Qur'an butuh ketenangan agar makhraj dan panjang pendeknya tetap terjaga. Bersama kelas tartil online untuk anak TK–SMP di Ruang Tartil, buah hati Anda akan dibimbing membaca perlahan dan benar sesuai kaidah. Bagaimana cara Ananda membaca Al-Qur'an di rumah hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Membaca cepat belum tentu tartil, yuk belajar bersama di Ruang Tartil.",
+      "storyLines": [
+        "Banyak yang mengira ngaji cepat itu pasti bagus.",
+        "Padahal tartil itu membaca dengan tenang dan jelas.",
+        "Makhraj dan panjang pendek harus diperhatikan dengan baik.",
+        "Anak perlu dibimbing sabar agar bacaannya benar.",
+        "Yuk daftarkan anak belajar tartil bersama kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
