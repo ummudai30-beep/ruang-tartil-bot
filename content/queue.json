@@ -181,7 +181,18 @@
         "feed": "2026-12-31T23:59:00.000Z",
         "story": "2027-01-01T00:29:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18099354968196431",
+          "permalink": "https://www.instagram.com/p/DhogRIKDL7G/",
+          "at": "2027-01-01T00:22:28.325Z"
+        },
+        "facebook": {
+          "id": "1545557305316101_122100044649605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122100044649605882",
+          "at": "2027-01-01T00:22:38.491Z"
+        }
+      },
       "revisionOf": "c-20261231-1536-zy1",
       "renderedAt": "2026-12-31T08:38:17.759Z",
       "approvedAt": "2026-12-31T08:39:26.859Z"
@@ -414,7 +425,7 @@
     {
       "id": "c-20270101-0720-98q",
       "createdAt": "2027-01-01T00:20:17.437Z",
-      "status": "scheduled",
+      "status": "published",
       "mode": "single",
       "source": "ai",
       "category": "Tips",
@@ -445,11 +456,27 @@
         "feed": "2027-01-01T00:21:26.005Z",
         "story": "2027-01-01T00:21:26.005Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "17896682529454154",
+          "permalink": "https://www.instagram.com/p/DhogT5vDKUl/",
+          "at": "2027-01-01T00:22:52.926Z"
+        },
+        "facebook": {
+          "id": "122100045105605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122100045123605882",
+          "at": "2027-01-01T00:22:56.340Z"
+        },
+        "story": {
+          "id": "17925276813496521",
+          "at": "2027-01-01T00:23:06.648Z"
+        }
+      },
       "photoCredit": "",
       "renderedAt": "2027-01-01T00:20:49.590Z",
       "approvedAt": "2027-01-01T00:21:26.005Z",
-      "publishNow": true
+      "publishNow": true,
+      "publishedAt": "2027-01-01T00:23:06.648Z"
     }
   ]
 }
