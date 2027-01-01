@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "Aksi: approve / now / revise / reject / retry / set_settings / plan"
+        description: "Aksi: approve / now / revise / reject / retry / set_settings / plan / plan_week / approve_week / reject_week"
         required: true
         type: string
       item_id:
@@ -44,6 +44,12 @@ jobs:
           ITEM_ID: ${{ inputs.item_id }}
           PAYLOAD: ${{ inputs.payload }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_API_KEY_2: ${{ secrets.AI_API_KEY_2 }}
+          AI_API_KEY_3: ${{ secrets.AI_API_KEY_3 }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_BUCKET: ${{ secrets.SUPABASE_BUCKET }}
@@ -54,6 +60,7 @@ jobs:
           git config user.name "ruang-tartil-bot"
           git config user.email "actions@users.noreply.github.com"
           git add content/queue.json content/settings.json
+          if [ -f content/week-plan.json ]; then git add content/week-plan.json; fi
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan data."
           else

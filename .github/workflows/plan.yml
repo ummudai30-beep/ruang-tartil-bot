@@ -15,7 +15,7 @@ on:
         type: string
         default: ""
       mode:
-        description: "Mode konten baru: single / carousel / motion / cerita (kosongkan untuk pola otomatis)"
+        description: "Mode konten baru: single / carousel / motion / cerita / acak (kosongkan untuk pola otomatis)"
         type: string
         default: ""
       note:
@@ -72,6 +72,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           ITEM_ID="$(node -p "require('./meta.json').itemId")"
           git add content/queue.json
+          if [ -f content/week-plan.json ]; then git add content/week-plan.json; fi
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan."
           else

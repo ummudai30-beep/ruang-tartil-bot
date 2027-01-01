@@ -9,6 +9,7 @@ const {
   STATUS_LABEL,
   MODES,
   normalizeMode,
+  normalizeModeChoice,
   newItemId,
   loadSchedule,
   normalizeSchedule,
@@ -96,6 +97,9 @@ const MODE_ALIASES = {
   motion: 'motion',
   cerita: 'cerita',
   story: 'cerita',
+  acak: 'acak',
+  random: 'acak',
+  otomatis: 'acak',
   narasi: 'cerita',
   video: 'cerita',
   reel: 'cerita',
@@ -136,7 +140,7 @@ async function loadSettingsFile() {
 }
 
 async function loadMode() {
-  return normalizeMode((await loadSettingsFile()).mode);
+  return normalizeModeChoice((await loadSettingsFile()).mode);
 }
 
 async function saveMode(mode) {
@@ -731,13 +735,13 @@ async function handleCommand(chatId, text, messageId) {
     if (!arg) {
       await telegram.sendMessage(
         chatId,
-        `🎛️ Mode postingan sekarang: ${current}\n\n${list}\n\nGanti dengan: /mode single, /mode carousel, /mode motion, atau /mode cerita.\nMode berlaku untuk konten baru berikutnya (perintah /mulai dan foto kiriman).\nJadwal otomatis harian selalu memakai pola 5 gambar (single/carousel) + 1 video cerita, dengan 2 konten fokus branding.`
+        `🎛️ Mode postingan sekarang: ${current}\n\n${list}\n\nGanti dengan: /mode single, /mode carousel, /mode motion, /mode cerita, atau /mode acak.\nMode berlaku untuk konten baru berikutnya (perintah /mulai dan foto kiriman).\nMode acak memilih mode secara acak untuk tiap konten; jadwal otomatis harian tetap 5 gambar + 1 video per hari, dengan 2 konten fokus branding.`
       );
       return;
     }
     const mode = MODE_ALIASES[String(arg).toLowerCase()];
     if (!mode) {
-      await telegram.sendMessage(chatId, 'Mode tidak dikenal. Pilih: single, carousel, motion, atau cerita.');
+      await telegram.sendMessage(chatId, 'Mode tidak dikenal. Pilih: single, carousel, motion, cerita, atau acak.');
       return;
     }
     await saveMode(mode);

@@ -12,13 +12,17 @@ const {
   formatWib,
   loadSettings,
   normalizeMode,
+  normalizeModeChoice,
   normalizeFocus,
+  normalizeThemes,
+  randomMode,
   findDuplicateTitle,
   uniqueTitle,
 } = require('../lib/common');
 const { asPlanner, asEditor, aiEnabled, pickLibraryItem, libraryDraft } = require('../lib/ai');
 const { pickStyle, applyLibraryStyle } = require('../lib/style');
 const telegram = require('../lib/telegram');
+const weekPlan = require('../lib/week-plan');
 
 // Mode otomatis untuk jadwal harian: 5 konten gambar (single/carousel bergantian)
 // + 1 konten video cerita. Urutan giliran video berganti tiap hari (6 posisi)
@@ -36,11 +40,16 @@ function wibDate(value) {
 // Pola otomatis untuk satu hari (WIB). Null bila hari itu sudah terisi penuh.
 // Konten batch untuk hari mendatang ditandai field planFor, jadi tiap hari
 // tetap mendapat 5 gambar + 1 video.
-function autoForDay(queue, dayKey) {
+function isVideoMode(mode) {
+  return mode === 'cerita' || mode === 'motion';
+}
+
+function autoForDay(queue, dayKey, settings) {
   const dayItems = queue.items.filter(
     (i) => i.source !== 'foto' && !i.revisionOf && (i.planFor || wibDate(i.createdAt)) === dayKey
   );
   if (dayItems.length >= AUTO_PER_DAY) return null;
+  const random = String((settings && settings.mode) || '') === 'acak';
   const dayNum = Math.floor(Date.parse(`${dayKey}T00:00:00Z`) / 86400000);
   const videoPos = ((dayNum % AUTO_PER_DAY) + AUTO_PER_DAY) % AUTO_PER_DAY;
   const pattern = [];
@@ -51,17 +60,19 @@ function autoForDay(queue, dayKey) {
   }
   const idx = dayItems.length;
   let mode = pattern[idx];
+  // Mode "acak": gambar dipilih acak single/carousel, video acak motion/cerita.
+  if (random) mode = isVideoMode(mode) ? (Math.random() < 0.5 ? 'motion' : 'cerita') : Math.random() < 0.5 ? 'single' : 'carousel';
   // Bila video hari itu sudah dibuat, ganti dengan gambar.
-  const videosToday = dayItems.filter((i) => normalizeMode(i.mode) === 'cerita').length;
-  if (mode === 'cerita' && videosToday >= VIDEO_PER_DAY) mode = 'single';
+  const videosToday = dayItems.filter((i) => isVideoMode(normalizeMode(i.mode))).length;
+  if (isVideoMode(mode) && videosToday >= VIDEO_PER_DAY) mode = random ? (Math.random() < 0.5 ? 'single' : 'carousel') : 'single';
   return { mode, index: idx, branding: idx === 2 || idx === 5, dayKey };
 }
 
 async function planOne(opts) {
-  const { posts, queue, requestedMode, auto, revisionOf, revisionNote, settings, focusAktif, silent } = opts;
+  const { posts, queue, requestedMode, auto, revisionOf, revisionNote, settings, focusAktif, themes, silent, planSlot } = opts;
   const mode = aiEnabled() ? 'AI' : 'pustaka';
-  const branding = Boolean(auto && auto.branding);
-  const dayKey = auto ? auto.dayKey : wibDate(new Date());
+  const branding = Boolean(auto && auto.branding) || Boolean(planSlot && planSlot.category === 'Branding');
+  const dayKey = auto ? auto.dayKey : planSlot ? planSlot.date : wibDate(new Date());
 
   let base = null;
   if (revisionOf) {
@@ -69,15 +80,21 @@ async function planOne(opts) {
     if (!base) throw new Error(`Konten yang mau direvisi tidak ditemukan: ${revisionOf}`);
   }
 
+  // Sumber topik: slot rencana mingguan (bila ada), lalu fokus manual/AI pengguna.
+  const slotFocus = planSlot
+    ? { aktif: true, sumber: 'manual', topik: planSlot.topik || planSlot.category || '', arahan: '' }
+    : null;
+  const baseFocus = slotFocus || focusAktif || null;
   // Catatan batch dari panel web (untuk konten baru) digabung dengan fokus.
   const catatan = !base && revisionNote ? revisionNote : '';
   const efektif = catatan
     ? {
         aktif: true,
-        topik: focusAktif ? focusAktif.topik : '',
-        arahan: [focusAktif ? focusAktif.arahan : '', catatan].filter(Boolean).join(' '),
+        sumber: baseFocus ? baseFocus.sumber : 'manual',
+        topik: baseFocus ? baseFocus.topik : '',
+        arahan: [baseFocus ? baseFocus.arahan : '', catatan].filter(Boolean).join(' '),
       }
-    : focusAktif;
+    : baseFocus;
 
   const recentTitles = queue.items.slice(-10).map((i) => i.title);
   const usedLibraryIds = queue.items.map((i) => i.libraryId).filter(Boolean);
@@ -102,7 +119,20 @@ async function planOne(opts) {
       arabNote: base.arabNote || '',
     };
   } else {
-    draft = await asPlanner({ recentTitles, usedLibraryIds, style, branding, focus: efektif });
+    const allowedThemes = themes && themes.length
+      ? branding && !themes.includes('Branding')
+        ? [...themes, 'Branding']
+        : themes
+      : [];
+    draft = await asPlanner({
+      recentTitles,
+      usedLibraryIds,
+      style,
+      branding,
+      focus: efektif,
+      themes: allowedThemes,
+      forcedCategory: planSlot ? planSlot.category : '',
+    });
   }
   // Mode pustaka: susun ulang caption sesuai gaya. Mode AI: gaya diminta ke AI.
   if (draft.source === 'pustaka' && !base) {
@@ -198,7 +228,11 @@ async function planOne(opts) {
 
   // 3. Simpan ke antrean
   const id = newItemId();
-  const chosenMode = base && base.mode ? base.mode : normalizeMode(requestedMode || (auto ? auto.mode : '') || settings.mode);
+  const rawMode = base && base.mode ? base.mode : planSlot ? planSlot.mode : requestedMode || (auto ? auto.mode : '') || settings.mode;
+  const chosenMode =
+    base && base.mode
+      ? base.mode
+      : normalizeMode(normalizeModeChoice(rawMode) === 'acak' ? randomMode() : rawMode);
   const item = {
     id,
     createdAt: new Date().toISOString(),
@@ -268,7 +302,17 @@ async function main() {
   // dari tombol Revisi di web (REVISION_NOTE).
   const focus = normalizeFocus(settings);
   const focusAktif = focus.aktif ? focus : null;
+  const themes = normalizeThemes(settings, posts);
   const revisionNote = String(process.env.REVISION_NOTE || '').trim().slice(0, 500);
+
+  // Rencana mingguan yang sudah disetujui pimpinan dipakai lebih dulu: tiap
+  // konten baru mengikuti slot rencana berikutnya (mode, tema, topik).
+  const plan = weekPlan.loadWeekPlan();
+  const planActive = Boolean(plan && plan.status === 'approved');
+  if (planActive) {
+    const pending = plan.slots.filter((s) => s.status === 'pending').length;
+    console.log(`Rencana mingguan disetujui: ${pending} slot menunggu dibuat.`);
+  }
 
   const silent = count > 1;
   const ids = [];
@@ -279,10 +323,14 @@ async function main() {
     // Mode otomatis: isi hari ini dulu, lalu hari-hari berikutnya sampai
     // jumlah yang diminta terpenuhi (dipakai untuk render 1 minggu ke depan).
     let auto = null;
+    let planSlot = null;
+    if (!revisionOf && planActive) {
+      planSlot = plan.slots.find((s) => s.status === 'pending') || null;
+    }
     if (!requestedMode && !revisionOf) {
       for (let guard = 0; guard < 90; guard++) {
         const key = wibDate(new Date(Date.now() + dayOffset * 86400000));
-        auto = autoForDay(queue, key);
+        auto = autoForDay(queue, key, settings);
         if (auto) break;
         dayOffset += 1;
       }
@@ -302,9 +350,17 @@ async function main() {
         revisionNote,
         settings,
         focusAktif,
+        themes,
         silent,
+        planSlot,
       });
       ids.push(id);
+      if (planSlot) {
+        planSlot.status = 'dipakai';
+        planSlot.queueId = id;
+        planSlot.usedAt = new Date().toISOString();
+        weekPlan.saveWeekPlan(plan);
+      }
     } catch (err) {
       console.error(`GAGAL membuat konten ke-${n + 1}: ${err.message}`);
       failed.push(err.message);

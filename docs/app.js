@@ -19,8 +19,10 @@
     ['sorot', 'Sorot Inti'],
   ];
   var THEMES = ['Terang', 'Navy', 'Hijau', 'Foto'];
+  var THEME_OPTIONS = ['Tajwid Dasar', 'Huruf Hijaiyah', 'Makhraj', 'Mad', 'Waqaf', 'Adab', 'Ayat Pilihan', 'Latihan', 'Tips', 'Motivasi', 'Fakta Singkat', 'Branding'];
   var MODE_LABEL = {
     single: 'Single (gambar)', carousel: 'Carousel', motion: 'Motion (video pendek)', cerita: 'Cerita (video bernarasi)',
+    acak: 'Acak (campur semua mode)',
   };
   var STATUS_LABEL = {
     review: 'Menunggu persetujuan', scheduled: 'Terjadwal', published: 'Sudah terbit',
@@ -30,7 +32,8 @@
 
   var VIEWS = {
     ringkasan: ['Ringkasan', 'Gambaran cepat antrean konten dan jadwal.'],
-    arahan: ['Arahkan Konten', 'Tentukan topik dan arahan untuk konten berikutnya.'],
+    arahan: ['Arahkan Konten', 'Tentukan mode, tema, dan topik untuk konten berikutnya.'],
+    mingguan: ['Rencana Mingguan', 'Laporan rencana konten 1 minggu untuk diperiksa dan diputuskan.'],
     render: ['Render Massal', 'Render postingan kapan saja untuk beberapa hari ke depan.'],
     review: ['Menunggu Persetujuan', 'Konten yang sedang dibuat atau siap disetujui.'],
     scheduled: ['Terjadwal', 'Konten yang sudah masuk jadwal terbit.'],
@@ -39,7 +42,7 @@
     token: ['Token GitHub', 'Atur izin kontrol panel di browser ini.'],
   };
 
-  var state = { queue: { items: [] }, settings: {}, busy: false, batchTouched: false, focusBaseline: null, focusPending: null, focusPendingAt: 0 };
+  var state = { queue: { items: [] }, settings: {}, week: null, busy: false, batchTouched: false, focusBaseline: null, focusPending: null, focusPendingAt: 0 };
 
   function $(id) { return document.getElementById(id); }
   function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
@@ -115,6 +118,14 @@
     var res = await fetch('https://raw.githubusercontent.com/' + OWNER + '/' + REPO + '/main/' + filePath + '?t=' + Date.now());
     if (!res.ok) throw new Error('Gagal membaca ' + filePath + ' (' + res.status + ')');
     return res.json();
+  }
+
+  async function readOptionalJson(filePath) {
+    try {
+      return await readJson(filePath);
+    } catch (err) {
+      return null;
+    }
   }
 
   async function dispatch(workflow, inputs) {
@@ -261,7 +272,7 @@
     var scheduled = items.filter(function (i) { return i.status === 'scheduled'; }).length;
     var published = items.filter(function (i) { return i.status === 'published'; }).length;
     var focus = settings.focus || {};
-    var focusOn = focus.aktif !== false && (focus.topik || focus.arahan);
+    var focusOn = focus.aktif !== false && (focus.topik || focus.arahan || focus.sumber === 'ai');
     var cards = [
       ['Mode aktif', MODE_LABEL[settings.mode] || settings.mode || '-'],
       ['Konten terjadwal', scheduled + ' konten'],
@@ -278,7 +289,7 @@
   function renderPlan() {
     var settings = state.settings || {};
     var focus = settings.focus || {};
-    var focusOn = focus.aktif !== false && (focus.topik || focus.arahan);
+    var focusOn = focus.aktif !== false && (focus.topik || focus.arahan || focus.sumber === 'ai');
     var slots = nextSlots(settings, 6);
     var sched = settings.schedule || {};
     var storyDelta = typeof sched.storyDelta === 'number' ? sched.storyDelta : 30;
@@ -289,11 +300,14 @@
       return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
     }).join(', ')) + ' WIB), geseran acak ±' + esc(typeof sched.jitterMinutes === 'number' ? sched.jitterMinutes : 12) +
       ' menit, cerita ' + esc(storyDelta) + ' menit setelah feed. Tiap slot kosong akan diisi konten baru yang disetujui.</p>';
+    var themeList = Array.isArray(settings.themes) && settings.themes.length ? settings.themes.join(', ') : 'semua tema';
     if (focusOn) {
-      html += '<div class="brief-box"><b>🎯 Fokus konten berikutnya:</b> ' +
-        esc([focus.topik ? 'Topik: ' + focus.topik : '', focus.arahan ? 'Arahan: ' + focus.arahan : ''].filter(Boolean).join(' · ')) + '</div>';
+      var fdesc = focus.sumber === 'ai'
+        ? 'Topik otomatis dari AI (tema: ' + themeList + ')' + (focus.arahan ? ' · Catatan: ' + focus.arahan : '')
+        : [focus.topik ? 'Topik: ' + focus.topik : '', focus.arahan ? 'Arahan: ' + focus.arahan : ''].filter(Boolean).join(' · ');
+      html += '<div class="brief-box"><b>🎯 Fokus konten berikutnya:</b> ' + esc(fdesc) + '</div>';
     } else {
-      html += '<div class="meta">Belum ada fokus khusus. Isi bagian "Arahkan Konten" bila ingin mengarahkan topik/isi.</div>';
+      html += '<div class="meta">Belum ada fokus khusus. Tema: ' + esc(themeList) + '. Atur di bagian "Arahkan Konten".</div>';
     }
     $('plan-info').innerHTML = html;
     if ($('render-slots')) {
@@ -364,16 +378,37 @@
     return {
       mode: s.mode || 'single',
       autoApprove: s.autoApprove === true,
-      focus: { aktif: f.aktif !== false, topik: f.topik || '', arahan: f.arahan || '' },
+      themes: Array.isArray(s.themes) ? s.themes.slice().sort() : [],
+      focus: {
+        aktif: f.aktif !== false,
+        sumber: f.sumber === 'ai' ? 'ai' : 'manual',
+        topik: f.topik || '',
+        arahan: f.arahan || '',
+      },
     };
   }
 
+  function buildThemeList() {
+    var box = $('f-tema-list');
+    if (!box || box.childElementCount) return;
+    box.innerHTML = THEME_OPTIONS.map(function (t) {
+      return '<label class="theme-check"><input type="checkbox" value="' + esc(t) + '"> ' + esc(t) + '</label>';
+    }).join('');
+  }
+
   function focusFormValues() {
+    var themes = [];
+    document.querySelectorAll('#f-tema-list input[type="checkbox"]').forEach(function (c) {
+      if (c.checked) themes.push(c.value);
+    });
+    themes.sort();
     return {
       mode: $('f-mode').value,
       autoApprove: $('f-auto').checked,
+      themes: themes,
       focus: {
         aktif: $('f-aktif').checked,
+        sumber: $('f-sumber').value,
         topik: $('f-topik').value.trim(),
         arahan: $('f-arahan').value.trim(),
       },
@@ -382,9 +417,11 @@
 
   function sameFocus(a, b) {
     if (!a || !b) return false;
-    return a.mode === b.mode && a.autoApprove === b.autoApprove &&
-      a.focus.aktif === b.focus.aktif && a.focus.topik === b.focus.topik &&
-      a.focus.arahan === b.focus.arahan;
+    var at = (a.themes || []).slice().sort().join('|');
+    var bt = (b.themes || []).slice().sort().join('|');
+    return a.mode === b.mode && a.autoApprove === b.autoApprove && at === bt &&
+      a.focus.aktif === b.focus.aktif && a.focus.sumber === b.focus.sumber &&
+      a.focus.topik === b.focus.topik && a.focus.arahan === b.focus.arahan;
   }
 
   // Form berisi perubahan yang belum dikirim ke server.
@@ -395,9 +432,14 @@
   function updateFocusHints() {
     var topik = $('f-topik').value || '';
     var arahan = $('f-arahan').value || '';
+    var auto = $('f-sumber').value === 'ai';
+    $('f-topik').disabled = auto;
+    $('f-arahan').disabled = auto;
+    $('f-topik').placeholder = auto ? 'Diisi otomatis oleh AI sesuai tema' : 'Tulis topik yang ingin dibahas';
+    $('f-arahan').placeholder = auto ? 'Opsional: catatan nada/gaya untuk AI (boleh kosong)' : 'Mis. untuk orang tua anak TK, nada hangat, tekankan contoh sehari-hari, hindari istilah rumit...';
     $('c-topik').textContent = topik.length + '/120';
     $('c-arahan').textContent = arahan.length + '/800';
-    $('focus-warn').hidden = !($('f-aktif').checked && !topik.trim());
+    $('focus-warn').hidden = !(!auto && $('f-aktif').checked && !topik.trim());
     var badge = $('f-dirty');
     if (focusDirty()) {
       badge.hidden = false;
@@ -415,11 +457,17 @@
   function fillFocusForm() {
     var settings = state.settings || {};
     var f = settings.focus || {};
+    buildThemeList();
     $('f-mode').value = settings.mode || 'single';
+    $('f-sumber').value = f.sumber === 'ai' ? 'ai' : 'manual';
     $('f-auto').checked = settings.autoApprove === true;
     $('f-topik').value = f.topik || '';
     $('f-arahan').value = f.arahan || '';
     $('f-aktif').checked = f.aktif !== false;
+    var chosen = Array.isArray(settings.themes) ? settings.themes : [];
+    document.querySelectorAll('#f-tema-list input[type="checkbox"]').forEach(function (c) {
+      c.checked = chosen.indexOf(c.value) >= 0;
+    });
     state.focusBaseline = focusSnapshot(settings);
     updateFocusHints();
   }
@@ -447,18 +495,71 @@
     fillList('list-other', other, 'Tidak ada konten gagal atau dibatalkan.');
   }
 
+  function weekDayLabel(date) {
+    var d = new Date(date + 'T00:00:00+07:00');
+    if (isNaN(d.getTime())) return date;
+    return new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'short' }).format(d);
+  }
+
+  function renderWeekPlan() {
+    var el = $('week-plan');
+    if (!el) return;
+    var plan = state.week;
+    var badge = $('week-status');
+    var meta = $('week-meta');
+    var pill = $('count-week');
+    if (!plan || !Array.isArray(plan.slots) || !plan.slots.length) {
+      badge.textContent = 'belum ada';
+      badge.className = 'badge';
+      meta.textContent = '';
+      el.innerHTML = '<p class="empty">Belum ada rencana mingguan. Tekan "Buat rencana 7 hari (AI)" untuk menyusun laporan rencana.</p>';
+      if (pill) pill.textContent = '–';
+      return;
+    }
+    var st = plan.status || 'draft';
+    badge.textContent = st === 'approved' ? 'Disetujui' : st === 'rejected' ? 'Ditolak' : 'Draf — menunggu keputusan';
+    badge.className = 'badge ' + (st === 'approved' ? 'ok' : st === 'rejected' ? 'bad' : 'warn');
+    var pending = plan.slots.filter(function (s) { return s.status === 'pending'; }).length;
+    var used = plan.slots.length - pending;
+    meta.textContent = 'Dibuat: ' + fmtWib(plan.createdAt) + ' · Tema: ' + ((plan.themes || []).join(', ') || 'semua tema') +
+      ' · ' + pending + ' slot menunggu diproduksi, ' + used + ' sudah dibuat.';
+    if (pill) pill.textContent = pending;
+    var byDate = {};
+    var dates = [];
+    plan.slots.forEach(function (s) {
+      if (!byDate[s.date]) { byDate[s.date] = []; dates.push(s.date); }
+      byDate[s.date].push(s);
+    });
+    dates.sort();
+    el.innerHTML = dates.map(function (date) {
+      return '<div class="week-day"><div class="week-day-head">' + esc(weekDayLabel(date)) + '</div><div class="week-slots">' +
+        byDate[date].map(function (s) {
+          return '<div class="week-slot' + (s.queueId ? ' done' : '') + '">' +
+            '<div class="week-slot-top">' + esc(s.time) + ' · ' + esc(MODE_LABEL[s.mode] || s.mode) + ' · ' + esc(s.category) + '</div>' +
+            '<div>' + esc(s.topik || '-') + '</div>' +
+            (s.queueId ? '<div class="meta">Dibuat: ' + esc(s.queueId) + '</div>' : '') + '</div>';
+        }).join('') + '</div></div>';
+    }).join('');
+  }
+
   function renderAll() {
     renderSummary();
     renderPlan();
+    renderWeekPlan();
     renderLists();
   }
 
   async function refresh() {
     $('sync').textContent = 'memuat...';
     try {
-      var results = await Promise.all([readJson('content/queue.json'), readJson('content/settings.json')]);
+      var results = await Promise.all([
+        readJson('content/queue.json'),
+        readJson('content/settings.json'),
+        readOptionalJson('content/week-plan.json'),
+      ]);
       state.queue = results[0] || { items: [] };
       state.settings = results[1] || {};
+      state.week = results[2] || null;
       if (state.focusPending &&
           (sameFocus(state.focusPending, focusSnapshot(state.settings)) || Date.now() - state.focusPendingAt > 90000)) {
         state.focusPending = null;
@@ -602,22 +703,16 @@
       toast('Token dihapus dari browser ini.');
     });
 
-    ['f-mode', 'f-auto', 'f-topik', 'f-arahan', 'f-aktif'].forEach(function (id) {
+    buildThemeList();
+    ['f-mode', 'f-auto', 'f-sumber', 'f-topik', 'f-arahan', 'f-aktif'].forEach(function (id) {
       $(id).addEventListener('input', updateFocusHints);
       $(id).addEventListener('change', updateFocusHints);
     });
+    $('f-tema-list').addEventListener('change', updateFocusHints);
 
     $('save-settings').addEventListener('click', async function () {
       if (state.busy) return;
-      var payload = {
-        mode: $('f-mode').value,
-        autoApprove: $('f-auto').checked,
-        focus: {
-          aktif: $('f-aktif').checked,
-          topik: $('f-topik').value.trim(),
-          arahan: $('f-arahan').value.trim(),
-        },
-      };
+      var payload = focusFormValues();
       try {
         await webAction('set_settings', '', payload);
         state.focusBaseline = payload;
@@ -635,7 +730,8 @@
       if (state.busy) return;
       var mode = $('f-mode').value;
       var dirtyNote = focusDirty() ? ' Perubahan yang belum disimpan tidak ikut dipakai.' : '';
-      if (!confirm('Buat 1 konten baru sekarang? Perencana & editor akan memakai fokus yang sudah disimpan.' + dirtyNote)) return;
+      var planNote = state.week && state.week.status === 'approved' ? ' Konten akan mengikuti slot rencana mingguan berikutnya.' : '';
+      if (!confirm('Buat 1 konten baru sekarang? Perencana & editor akan memakai fokus yang sudah disimpan.' + planNote + dirtyNote)) return;
       try {
         await dispatch('plan.yml', { mode: mode, revision_of: '', note: '' });
         toast('Tim perencana mulai bekerja. Konten baru muncul di daftar dalam 1–2 menit.');
@@ -643,6 +739,45 @@
         setTimeout(function () { state.busy = false; refresh(); }, 15000);
         setTimeout(refresh, 30000);
         setTimeout(refresh, 50000);
+      } catch (err) { toast(err.message, true); }
+    });
+
+    $('week-build').addEventListener('click', async function () {
+      if (state.busy) return;
+      if (state.week && state.week.status === 'draft' && !confirm('Buat rencana mingguan baru? Rencana draf yang lama akan diganti.')) return;
+      try {
+        await webAction('plan_week');
+        toast('Permintaan rencana mingguan dikirim. Laporan muncul beberapa detik lagi.');
+        state.busy = true;
+        setTimeout(function () { state.busy = false; refresh(); }, 10000);
+        setTimeout(refresh, 22000);
+        setTimeout(refresh, 40000);
+      } catch (err) { toast(err.message, true); }
+    });
+
+    $('week-approve').addEventListener('click', async function () {
+      if (state.busy) return;
+      if (!state.week || !state.week.slots) { toast('Belum ada rencana mingguan.', true); return; }
+      if (!confirm('Setujui rencana mingguan ini? Tim perencana akan membuat konten sesuai rencana secara bertahap.')) return;
+      try {
+        await webAction('approve_week');
+        toast('Rencana mingguan disetujui. Konten mulai dibuat sesuai rencana.');
+        state.busy = true;
+        setTimeout(function () { state.busy = false; refresh(); }, 10000);
+        setTimeout(refresh, 22000);
+      } catch (err) { toast(err.message, true); }
+    });
+
+    $('week-reject').addEventListener('click', async function () {
+      if (state.busy) return;
+      if (!state.week || !state.week.slots) { toast('Belum ada rencana mingguan.', true); return; }
+      if (!confirm('Tolak rencana mingguan ini?')) return;
+      try {
+        await webAction('reject_week');
+        toast('Rencana mingguan ditolak.');
+        state.busy = true;
+        setTimeout(function () { state.busy = false; refresh(); }, 10000);
+        setTimeout(refresh, 22000);
       } catch (err) { toast(err.message, true); }
     });
 

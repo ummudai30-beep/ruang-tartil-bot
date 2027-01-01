@@ -7,12 +7,16 @@ const {
   ROOT,
   loadQueue,
   saveQueue,
+  loadPosts,
   loadSettings,
   saveSettings,
-  normalizeMode,
+  normalizeModeChoice,
+  normalizeThemes,
   computeSchedule,
 } = require('../lib/common');
 const supabase = require('../lib/supabase');
+const telegram = require('../lib/telegram');
+const weekPlan = require('../lib/week-plan');
 
 function parsePayload() {
   try {
@@ -62,11 +66,15 @@ async function main() {
       .map((i) => i.schedule.feed);
 
   if (action === 'set_settings') {
-    if (payload.mode !== undefined) settings.mode = normalizeMode(payload.mode);
+    if (payload.mode !== undefined) settings.mode = normalizeModeChoice(payload.mode);
+    if (Array.isArray(payload.themes)) {
+      settings.themes = normalizeThemes({ themes: payload.themes }, loadPosts());
+    }
     if (payload.focus !== undefined) {
       const f = payload.focus || {};
       settings.focus = {
         aktif: f.aktif !== false,
+        sumber: f.sumber === 'ai' ? 'ai' : 'manual',
         topik: tidy(f.topik, 120),
         arahan: String(f.arahan || '').trim().slice(0, 800),
       };
@@ -74,11 +82,39 @@ async function main() {
     if (typeof payload.autoApprove === 'boolean') settings.autoApprove = payload.autoApprove;
     saveSettings(settings);
     settingsChanged = true;
-    console.log('Pengaturan disimpan.');
+    console.log(
+      `Pengaturan disimpan (mode: ${settings.mode}, tema: ${(settings.themes || []).join(', ') || 'semua'}, ` +
+        `sumber topik: ${settings.focus?.sumber || 'manual'}).`
+    );
+  } else if (action === 'plan_week') {
+    const plan = await weekPlan.buildWeekPlan({ settings, posts: loadPosts(), queue, now });
+    weekPlan.saveWeekPlan(plan);
+    console.log(`Rencana mingguan dibuat: ${plan.slots.length} slot, tema: ${plan.themes.join(', ')}`);
+    await telegram.notify(weekPlan.formatWeekReport(plan));
+  } else if (action === 'approve_week') {
+    const plan = weekPlan.loadWeekPlan();
+    if (!plan) throw new Error('Belum ada rencana mingguan. Buat rencana dulu.');
+    if (plan.status === 'rejected') throw new Error('Rencana sudah ditolak. Buat rencana baru dulu.');
+    plan.status = 'approved';
+    plan.approvedAt = now.toISOString();
+    weekPlan.saveWeekPlan(plan);
+    console.log(`Rencana mingguan disetujui (${plan.slots.filter((s) => s.status === 'pending').length} slot menunggu diproduksi).`);
+    await telegram.notify(
+      '✅ Rencana mingguan disetujui. Tim perencana membuat konten sesuai rencana secara bertahap. ' +
+        'Tiap konten tetap menunggu keputusan akhir Anda di panel.'
+    );
+  } else if (action === 'reject_week') {
+    const plan = weekPlan.loadWeekPlan();
+    if (!plan) throw new Error('Belum ada rencana mingguan.');
+    plan.status = 'rejected';
+    plan.rejectedAt = now.toISOString();
+    weekPlan.saveWeekPlan(plan);
+    console.log('Rencana mingguan ditolak.');
+    await telegram.notify('❌ Rencana mingguan ditolak pimpinan. Buat rencana baru dari panel bila perlu.');
   } else if (action === 'plan') {
     const countRaw = parseInt(payload.count, 10);
     const count = Number.isInteger(countRaw) && countRaw > 0 ? Math.min(countRaw, 60) : 1;
-    const mode = payload.autoMode ? '' : normalizeMode(payload.mode || settings.mode);
+    const mode = payload.autoMode ? '' : normalizeModeChoice(payload.mode || settings.mode);
     workflows.push({
       file: 'plan.yml',
       inputs: {
