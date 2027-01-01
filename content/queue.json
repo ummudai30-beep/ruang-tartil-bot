@@ -3725,7 +3725,7 @@
       "schedule": null,
       "published": {},
       "revisionOf": "c-20270101-1921-6q5",
-      "note": "Sedang direvisi editor"
+      "note": "Direvisi menjadi c-20270102-0052-m05"
     },
     {
       "id": "c-20270101-2041-t5o",
@@ -3783,6 +3783,44 @@
         "items/c-20270101-2041-t5o/stories/c-20270101-2041-t5o.png"
       ],
       "approvedAt": "2027-01-01T16:24:48.318Z"
+    },
+    {
+      "id": "c-20270102-0052-m05",
+      "createdAt": "2027-01-01T17:52:22.389Z",
+      "planFor": "2027-01-04",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Makhraj",
+      "style": "kuis",
+      "title": "Huruf H Hampir Tertukar",
+      "points": [
+        "Ha dan Ha' sering dikira sama padahal bedanya nyata.",
+        "Ha keluar dari tenggorokan bagian tengah secara lembut.",
+        "Ha' keluar dari pangkal tenggorokan secara mendalam."
+      ],
+      "caption": "Tahukah Ayah Bunda, kenapa huruf Ha dan Ha' sering tertukar saat anak membaca Al-Qur'an? Ternyata keduanya punya tempat keluar suara yang sangat berbeda di tenggorokan. Yuk bimbing si kecil mengucapkannya dengan tepat bersama kelas tartil online untuk anak TK-SMP di Ruang Tartil! Apakah si kecil sudah bisa membedakannya?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk kenali bedanya huruf Ha dan Ha' agar bacaan anak makin tepat.",
+      "storyLines": [
+        "Pernah dengar anak tertukar baca huruf Ha dan Ha'?",
+        "Dua huruf ini punya tempat keluar yang berbeda.",
+        "Ha biasa dibaca lembut dari tengah tenggorokan.",
+        "Kalau Ha' keluar dari pangkal tenggorokan.",
+        "Yuk perbaiki bacaan anak bersama Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270101-2040-ruw"
     }
   ]
 }
