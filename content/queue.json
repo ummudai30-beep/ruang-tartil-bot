@@ -436,9 +436,15 @@
         "#KelasOnline"
       ],
       "storyText": "Yuk, luangkan waktu sebentar untuk menemani anak mengaji hari ini.",
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-0720-98q.png",
+        "story": "public/stories/c-20270101-0720-98q.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T00:20:49.590Z"
     }
   ]
 }
