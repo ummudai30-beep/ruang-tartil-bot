@@ -22,7 +22,9 @@
       "mode": "single",
       "category": "Fakta Singkat",
       "topik": "Keutamaan Membaca Al-Qur'an Sejak Dini",
-      "status": "pending"
+      "status": "dipakai",
+      "queueId": "c-20270101-1850-j4s",
+      "usedAt": "2027-01-01T11:50:05.909Z"
     },
     {
       "id": "w-2027-01-01-2",

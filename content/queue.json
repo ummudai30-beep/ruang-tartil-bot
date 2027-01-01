@@ -989,6 +989,47 @@
       "mediaDeletedReason": "dibatalkan",
       "schedule": null,
       "rejectedAt": "2027-01-01T08:51:47.784Z"
+    },
+    {
+      "id": "c-20270101-1850-j4s",
+      "createdAt": "2027-01-01T11:50:05.402Z",
+      "planFor": "2027-01-02",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Fakta Singkat",
+      "style": "tanya",
+      "title": "Manfaat Mengaji Sejak Dini",
+      "points": [
+        "Anak lebih mudah merekam bacaan Al-Qur'an dengan benar sejak kecil.",
+        "Pendampingan tepat membantu anak mencintai proses belajar Al-Qur'an.",
+        "Fondasi bacaan tartil yang kuat terbentuk lebih stabil."
+      ],
+      "caption": "Tahukah Ayah dan Bunda mengapa usia dini adalah waktu terbaik untuk mulai mengaji? Usia emas membuat anak lebih mudah merekam bacaan dan membangun fondasi tartil yang kuat. Yuk, dampingi tumbuh kembang buah hati bersama kelas tartil online di Ruang Tartil!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, biasakan anak membaca Al-Qur'an dengan tartil sejak dini.",
+      "storyLines": [
+        "Pernahkah Ayah dan Bunda memperhatikan cara anak mengaji di rumah?",
+        "Membiasakan anak membaca Al-Qur'an sejak dini beri banyak kebaikan.",
+        "Memori anak masih sangat kuat untuk merekam bacaan yang benar.",
+        "Bimbingan guru yang tepat membuat anak semakin rajin mengaji.",
+        "Yuk, daftarkan buah hati tercinta di kelas Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Keutamaan Membaca Al-Qur'an Sejak Dini",
+        "arahan": ""
+      }
     }
   ]
 }
