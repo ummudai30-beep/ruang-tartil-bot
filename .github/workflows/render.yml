@@ -93,20 +93,25 @@ jobs:
         run: |
           git config user.name "ruang-tartil-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add public content/queue.json
-          if git diff --cached --quiet; then
-            echo "Tidak ada perubahan."
+          if [ -n "$VOICES" ]; then
+            MSG="contoh suara: $VOICES"
+          elif [ "$(printf '%s' "$ITEM_IDS" | tr -cd ',' | wc -c)" -gt 0 ]; then
+            MSG="render massal: $ITEM_IDS"
           else
-            if [ -n "$VOICES" ]; then
-              git commit -m "contoh suara: $VOICES"
-            elif [ "$(printf '%s' "$ITEM_IDS" | tr -cd ',' | wc -c)" -gt 0 ]; then
-              git commit -m "render massal: $ITEM_IDS"
-            else
-              git commit -m "render: $ITEM_ID"
-            fi
-            git pull --rebase --autostash
-            git push
+            MSG="render: $ITEM_ID"
           fi
+          # Pengaman: hasil render digabung per item dengan isi repo terbaru,
+          # jadi tidak menimpa konten baru dari tim perencana.
+          node scripts/save-commit.js "$MSG" public content/queue.json
+
+      - name: Simpan cadangan antrean bila gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadangan-antrean-render-${{ github.run_id }}
+          path: content/queue.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Kirim pratinjau ke Telegram
         if: ${{ inputs.voices == '' }}

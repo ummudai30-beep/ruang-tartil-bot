@@ -72,15 +72,22 @@ jobs:
           git config user.name "ruang-tartil-bot"
           git config user.email "actions@users.noreply.github.com"
           ITEM_ID="$(node -p "require('./meta.json').itemId")"
-          git add content/queue.json
-          if [ -f content/week-plan.json ]; then git add content/week-plan.json; fi
-          if git diff --cached --quiet; then
-            echo "Tidak ada perubahan."
-          else
-            git commit -m "plan: ${ITEM_ID}"
-            git pull --rebase --autostash
-            git push
-          fi
+          FILES="content/queue.json"
+          if [ -f content/week-plan.json ]; then FILES="$FILES content/week-plan.json"; fi
+          # Pengaman: perubahan digabung per item dengan isi repo terbaru,
+          # jadi tidak menimpa data antrean dari tim render.
+          node scripts/save-commit.js "plan: ${ITEM_ID}" $FILES
+
+      - name: Simpan cadangan konten bila gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadangan-konten-plan-${{ github.run_id }}
+          path: |
+            content/queue.json
+            content/week-plan.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Minta tim render membuat gambar
         env:
