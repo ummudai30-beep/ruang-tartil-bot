@@ -1686,6 +1686,1276 @@
         "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-5-penutup.png",
         "items/c-20270101-1907-vu6/stories/c-20270101-1907-vu6.png"
       ]
+    },
+    {
+      "id": "c-20270101-1921-444",
+      "createdAt": "2027-01-01T12:21:22.931Z",
+      "planFor": "2027-01-04",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "checklist",
+      "title": "Daftar Sekarang Kelas Ngaji Anak",
+      "points": [
+        "✅ Pilih waktu belajar yang nyaman dan sesuai jadwal harian anak.",
+        "✅ Dapatkan bimbingan intensif dari guru sabar dan berpengalaman.",
+        "✅ Daftarkan buah hati agar bacaan Al-Qur'annya semakin tartil."
+      ],
+      "caption": "Ayah dan Bunda tentu ingin si kecil lancar dan cinta membaca Al-Qur'an sejak dini. Bersama kelas tartil online di Ruang Tartil untuk anak TK-SMP, belajar ngaji jadi lebih menyenangkan. Yuk, daftarkan buah hati sekarang!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, daftarkan anak di kelas ngaji online Ruang Tartil sekarang!",
+      "storyLines": [
+        "Ayah dan Bunda ingin anak lancar ngaji di rumah?",
+        "Ruang Tartil siap membimbing buah hati belajar dengan sabar.",
+        "Materi disesuaikan untuk anak TK sampai SMP dengan mudah.",
+        "Bimbingan terarah bikin anak makin semangat mengaji.",
+        "Yuk, daftar sekarang dan mulai perjalanan ngaji bersama kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Daftar Sekarang Kelas Ngaji Anak",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1921-3jf",
+      "createdAt": "2027-01-01T12:21:25.042Z",
+      "planFor": "2027-01-04",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Tajwid Dasar",
+      "style": "kisah",
+      "title": "Cara Mudah Paham Idgham Bighunnah",
+      "points": [
+        "Leburkan nun mati atau tanwin ke huruf idgham bighunnah.",
+        "Bunyi bacaan dimasukkan ke hidung atau berdengung dua harakat.",
+        "Bimbingan guru sabar bantu anak lancar praktikkan tajwid."
+      ],
+      "caption": "Suara lembut anak-anak mengaji selalu membawa ketenangan tersendiri di rumah setiap sore. Agar bacaannya semakin tartil dan sesuai kaidah, yuk kenalkan hukum idgham bighunnah bersama kelas tartil online Ruang Tartil untuk anak TK-SMP. Bagaimana cara Ananda melafalkan hukum ini hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk dampingi anak belajar idgham bighunnah bersama Ruang Tartil!",
+      "storyLines": [
+        "Sore hari biasanya anak-anak mulai semangat belajar mengaji bersama.",
+        "Ada hukum tajwid seru yang perlu anak kenal sejak dini.",
+        "Namanya idgham bighunnah, saat nun mati bertemu huruf tertentu.",
+        "Cara bacanya harus dilebur sambil didengungkan ke hidung.",
+        "Yuk daftar di Ruang Tartil agar ngaji anak makin terarah."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Memahami Hukum Bacaan Idgham Bighunnah",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1921-6q5",
+      "createdAt": "2027-01-01T12:21:27.087Z",
+      "planFor": "2027-01-04",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Makhraj",
+      "style": "mitos",
+      "title": "Huruf H Hampir Tertukar",
+      "points": [
+        "Banyak yang mengira huruf Ha dan Ha' sama saja cara bacanya.",
+        "Ha biasa keluar dari tenggorokan tengah dengan lembut.",
+        "Ha' keluar dari pangkal tenggorokan secara mendalam."
+      ],
+      "caption": "Katanya huruf Ha dan Ha' itu sama saja, padahal cara bacanya beda jauh, lho. Yuk, bantu anak menguasai makhraj yang tepat bersama kelas tartil online Ruang Tartil untuk anak TK-SMP. Mana nih huruf yang paling sering bikin buah hati tertukar?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk kenali bedanya huruf Ha dan Ha' agar bacaan anak makin tepat.",
+      "storyLines": [
+        "Pernah dengar anak ketukar baca huruf Ha dan Ha' belum?",
+        "Mitosnya dua huruf ini dibaca sama persis.",
+        "Padahal Ha biasa dibaca lembut dari tengah tenggorokan.",
+        "Kalau Ha' beda lagi karena dari pangkal tenggorokan.",
+        "Yuk perbaiki bacaan anak bersama Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Kisah Asyik Menemukan Makhraj Huruf",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1921-lqd",
+      "createdAt": "2027-01-01T12:21:28.897Z",
+      "planFor": "2027-01-04",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Branding",
+      "style": "singkat",
+      "title": "Serunya Metode Belajar Al-Qur'an Online",
+      "points": [
+        "Anak belajar dengan media visual interaktif yang tidak membosankan.",
+        "Guru membimbing sabar agar bacaan tartil anak terpantau baik.",
+        "Suasana kelas hangat membuat anak semangat menanti jadwal mengaji."
+      ],
+      "caption": "Belajar Al-Qur'an kini makin seru dan menyenangkan di kelas tartil online untuk anak TK–SMP bersama Ruang Tartil. Suasana interaktif membuat anak lebih antusias setiap harinya. Yuk, ajak buah hati bergabung sekarang!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, rasakan serunya belajar Al-Qur'an online yang interaktif bersama Ruang Tartil.",
+      "storyLines": [
+        "Belajar Al-Qur'an online kini makin seru.",
+        "Anak menikmati media visual interaktif menarik.",
+        "Guru sabar membimbing bacaan tartil anak.",
+        "Suasana kelas hangat penuh semangat.",
+        "Daftarkan buah hati tercinta sekarang."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Metode Interaktif Belajar Al-Qur'an Online",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1921-xfn",
+      "createdAt": "2027-01-01T12:21:30.897Z",
+      "planFor": "2027-01-04",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Latihan",
+      "style": "langkah",
+      "title": "Latihan Menjaga Panjang Pendek Bacaan",
+      "points": [
+        "1. Ketuk jari pelan untuk menjaga dua harakat mad agar tidak keliru.",
+        "2. Tirukan contoh bacaan dari guru sampai ritmenya pas dan tepat.",
+        "3. Cek ulang bacaan bersama pendampingan guru agar terbiasa konsisten."
+      ],
+      "caption": "Menjaga panjang pendek bacaan ternyata bisa dilatih lewat langkah-langkah sederhana di rumah. Yuk, dampingi buah hati belajar tartil yang menyenangkan bersama Ruang Tartil! Apakah si kecil sudah lancar membedakan bacaan panjang dan pendek hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, latih panjang pendek bacaan Al-Qur'an bersama Ruang Tartil!",
+      "storyLines": [
+        "Halo Ayah dan Bunda, yuk latih bacaan anak tetap pas.",
+        "Gunakan ketukan jari untuk menjaga ukuran panjang dua harakat.",
+        "Tirukan langsung contoh bacaan dari guru agar ritmenya tepat.",
+        "Biasakan cek ulang bacaan bersama guru agar semakin konsisten.",
+        "Yuk, dampingi buah hati belajar tartil yang terarah bersama kami!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Latihan Menjaga Panjang Pendek Bacaan",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1921-af7",
+      "createdAt": "2027-01-01T12:21:32.656Z",
+      "planFor": "2027-01-05",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Waqaf",
+      "style": "kuis",
+      "title": "Apa Arti Tanda Waqaf Lazim?",
+      "points": [
+        "Tanda waqaf lazim berbentuk huruf mim kecil di atas ayat.",
+        "Artinya pembaca harus berhenti sempurna sebelum melanjutkan bacaan berikutnya.",
+        "Berhenti di sini penting agar makna ayat tidak keliru."
+      ],
+      "caption": "Pernahkah si kecil bertanya arti huruf mim kecil di mushafnya? Itu adalah tanda waqaf lazim yang wajib berhenti agar maknanya tidak keliru. Yuk, dampingi mereka memahami aturan bacaan ini dengan lebih mudah di kelas tartil online untuk anak TK-SMP!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk kenali tanda waqaf lazim agar bacaan Al-Qur'an anak makin tartil.",
+      "storyLines": [
+        "Pernah lihat huruf mim kecil di Al-Qur'an anak belum?",
+        "Itu namanya tanda waqaf lazim yang artinya harus berhenti.",
+        "Anak wajib berhenti dulu sebelum lanjut ke kata berikutnya.",
+        "Supaya arti ayatnya tetap pas dan tidak keliru.",
+        "Yuk bimbing anak belajar tartil bersama Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Tanda Waqaf Lazim Dan Artinya",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1921-sym",
+      "createdAt": "2027-01-01T12:21:34.357Z",
+      "planFor": "2027-01-05",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "nasihat",
+      "title": "Solusi Tepat Mengaji untuk Anak",
+      "points": [
+        "Ruang Tartil membimbing anak membaca Al-Qur'an secara sabar dan benar.",
+        "Metode online khusus membantu anak TK sampai SMP mudah paham.",
+        "Mari biasakan buah hati mencintai Al-Qur'an sejak dini."
+      ],
+      "caption": "Ayah Bunda, menuntun buah hati mengaji adalah investasi terindah untuk masa depan mereka. Di kelas tartil online untuk anak TK–SMP, kami siap membersamai langkah kecil mereka dengan penuh kesabaran. Sudahkah Ayah Bunda menyiapkan waktu terbaik untuk mengaji bersama hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk Ayah Bunda, jadikan Ruang Tartil solusi belajar ngaji terbaik untuk anak.",
+      "storyLines": [
+        "Ayah Bunda sedang cari tempat mengaji online untuk anak?",
+        "Ruang Tartil siap membimbing dengan sabar dan menyenangkan.",
+        "Materi dirancang khusus untuk anak TK hingga SMP.",
+        "Belajar makin terarah bersama guru yang telaten.",
+        "Yuk daftarkan buah hati tercinta sekarang."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Ruang Tartil Solusi Ngaji Anak",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-dxs",
+      "createdAt": "2027-01-01T12:22:04.348Z",
+      "planFor": "2027-01-05",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Tips",
+      "style": "sorot",
+      "title": "Waktu Terbaik Belajar Ngaji Anak",
+      "points": [
+        "Pilih waktu setelah subuh atau sore saat kondisi anak masih segar.",
+        "Hindari jam belajar saat anak sedang lelah atau ngantuk berat.",
+        "Buat jadwal rutin harian agar anak terbiasa belajar secara terarah."
+      ],
+      "caption": "Menemukan waktu yang tepat adalah kunci utama agar si kecil lebih fokus dan semangat mengaji. Mari dampingi proses belajar mereka bersama bimbingan interaktif di kelas tartil online Ruang Tartil untuk anak TK-SMP. Kapan biasanya Ayah Bunda menemani si kecil mengaji di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk Ayah Bunda, temukan waktu terbaik agar anak makin semangat mengaji.",
+      "storyLines": [
+        "Pilih waktu terbaik untuk anak belajar mengaji ya, Ayah Bunda.",
+        "Ajak anak belajar saat kondisi tubuhnya masih segar.",
+        "Hindari jam belajar saat anak sedang lelah atau mengantuk.",
+        "Biasakan jadwal rutin harian agar anak semakin mudah paham.",
+        "Yuk bimbing buah hati bersama kelas Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Tips Memilih Waktu Belajar Anak",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-w59",
+      "createdAt": "2027-01-01T12:22:06.363Z",
+      "planFor": "2027-01-05",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Motivasi",
+      "style": "santai",
+      "title": "Kunci Semangat Menghafal Al-Qur'an",
+      "points": [
+        "Mulailah dari satu ayat pendek agar anak tidak merasa terbebani.",
+        "Pilih waktu yang sama setiap hari agar jadi kebiasaan menyenangkan.",
+        "Berikan pujian hangat setiap kali anak selesai menghafal ayatnya."
+      ],
+      "caption": "Ayah dan Bunda, punya cara seru nih biar si kecil makin semangat menghafal Al-Qur'an di rumah. Yuk, dampingi proses tumbuh kembangnya lewat kelas tartil online untuk anak TK-SMP di Ruang Tartil! Kira-kira, apa ayat favorit si kecil minggu ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk dampingi anak semangat menghafal Al-Qur'an setiap hari bersama Ruang Tartil.",
+      "storyLines": [
+        "Halo Ayah dan Bunda tercinta.",
+        "Mulai dari satu ayat saja sehari.",
+        "Pilih waktu yang sama ya.",
+        "Beri pujian hangat setiap hari.",
+        "Yuk gabung kelas ngaji online kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Semangat Menghafal Al-Qur'an Setiap Hari",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-zdu",
+      "createdAt": "2027-01-01T12:22:08.888Z",
+      "planFor": "2027-01-05",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Branding",
+      "style": "tanya",
+      "title": "Pengalaman Seru Belajar di Ruang Tartil",
+      "points": [
+        "Suasana belajar interaktif membuat anak antusias mengaji.",
+        "Guru sabar membimbing bacaan dengan penuh perhatian.",
+        "Orang tua tenang mendampingi proses tumbuh kembang anak."
+      ],
+      "caption": "Pernahkah Ayah Bunda melihat si kecil begitu antusias saat waktu mengaji tiba? Di Ruang Tartil, kelas online kami dirancang hangat dan interaktif khusus anak TK sampai SMP agar mereka jatuh cinta pada Al-Qur'an. Yuk, ceritakan pengalaman seru ngaji si kecil di kolom komentar!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk intip serunya kelas ngaji online anak di Ruang Tartil.",
+      "storyLines": [
+        "Pernah bayangkan anak belajar ngaji online dengan seru?",
+        "Suasana kelas dibuat interaktif agar anak tidak bosan.",
+        "Guru sabar membimbing bacaan santri satu per satu.",
+        "Orang tua jadi tenang melihat perkembangan buah hati.",
+        "Yuk daftarkan anak bergabung bersama Ruang Tartil!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Pengalaman Seru Belajar di Ruang Tartil",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-3yv",
+      "createdAt": "2027-01-01T12:22:10.910Z",
+      "planFor": "2027-01-05",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Ayat Pilihan",
+      "style": "checklist",
+      "title": "Belajar Kasih Sayang Lewat Al-Qur'an",
+      "points": [
+        "✅ QS. Al-Baqarah ayat 83 mengajarkan kita untuk selalu berbuat baik.",
+        "✅ Memahami ayat kasih sayang membantu anak tumbuh penuh kepedulian.",
+        "✅ Ruang Tartil membimbing anak memahami Al-Qur'an dengan sabar dan telaten."
+      ],
+      "caption": "Menanamkan rasa kasih sayang sejak dini bisa dimulai dengan memahami pesan indah dari Al-Qur'an. Yuk, dampingi buah hati belajar bersama kelas tartil online untuk anak TK–SMP di Ruang Tartil agar mereka tumbuh menjadi pribadi yang peduli. Apa ayat favorit si kecil selama belajar ngaji?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, ajak anak memahami pesan kasih sayang dalam Al-Qur'an bersama Ruang Tartil.",
+      "storyLines": [
+        "Halo Ayah dan Bunda yang hebat.",
+        "Al-Qur'an punya banyak pesan indah tentang kasih sayang.",
+        "Anak bisa belajar kebaikan dengan guru yang sabar.",
+        "Mari daftarkan buah hati tercinta ke Ruang Tartil.",
+        "Yuk, mulai perjalanan ngaji anak bersama kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Ayat Pilihan Tentang Kasih Sayang",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-pxl",
+      "createdAt": "2027-01-01T12:22:14.353Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Fakta Singkat",
+      "style": "kisah",
+      "title": "Sejarah Unik Penulisan Al-Qur'an",
+      "points": [
+        "Mushaf Al-Qur'an zaman dulu ditulis tanpa titik dan harakat.",
+        "Para sahabat menulis wahyu di atas pelepah kurma dan batu.",
+        "Tanda baca kini memudahkan anak-anak belajar Al-Qur'an dengan lancar."
+      ],
+      "caption": "Dulu waktu awal ditulis, mushaf Al-Qur'an ternyata belum ada titik dan harakatnya sama sekali lho. Bayangkan betapa telitinya para sahabat saat itu menjaga keaslian bacaan Nabi. Sekarang, anak-anak bisa belajar membaca Al-Qur'an dengan lebih mudah bersama kelas tartil online Ruang Tartil. Yuk, ajak buah hati mulai belajar tartil dari sekarang!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Dulu mushaf Al-Qur'an ternyata ditulis tanpa titik dan harakat lho.",
+      "storyLines": [
+        "Pernah bayangkan bagaimana mushaf Al-Qur'an ditulis pertama kali?",
+        "Dulu sahabat menulis ayat di atas pelepah kurma dan batu.",
+        "Tulisan Al-Qur'an tadinya bahkan tidak ada titiknya sama sekali.",
+        "Seiring waktu, tanda baca dibuat agar kita lebih mudah membacanya.",
+        "Yuk belajar baca Al-Qur'an dengan benar bersama Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Fakta Unik Sejarah Penulisan Mushaf",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-zk0",
+      "createdAt": "2027-01-01T12:22:17.206Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "mitos",
+      "title": "Ayah Bunda Yuk Bimbing Anak Ngaji",
+      "points": [
+        "Banyak yang mengira ngaji cukup diserahkan guru, padahal peran orang tua tetap utama.",
+        "Dampingi anak belajar membaca Al-Qur'an sejak usia dini secara konsisten di rumah.",
+        "Ajak anak bergabung di Ruang Tartil agar bacaan Al-Qur'annya semakin terarah."
+      ],
+      "caption": "Katanya anak cukup ngaji di sekolah saja, padahal bimbingan Ayah Bunda di rumah jauh lebih bermakna. Yuk, dampingi buah hati tercinta belajar membaca Al-Qur'an bersama kelas tartil online untuk anak TK-SMP di Ruang Tartil. Bagaimana cara Ayah Bunda meluangkan waktu ngaji hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk Ayah Bunda, dampingi anak belajar mengaji dengan sabar setiap hari.",
+      "storyLines": [
+        "Ngaji cukup diserahkan guru? Tentu tidak, Ayah Bunda tetap nomor satu.",
+        "Luangkan waktu sebentar untuk menemani mereka membaca Al-Qur'an setiap hari.",
+        "Kesabaran kita sangat membantu anak merasa nyaman saat belajar mengaji.",
+        "Bimbingan yang tepat membuat proses belajar mereka jadi jauh lebih terarah.",
+        "Yuk daftarkan buah hati tercinta untuk belajar tartil bersama kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Ayah Bunda Yuk Bimbing Anak Ngaji",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-lry",
+      "createdAt": "2027-01-01T12:22:19.859Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Makhraj",
+      "style": "singkat",
+      "title": "Kenal Tempat Keluar Huruf Lidah",
+      "points": [
+        "Lidah jadi tempat keluar huruf terbanyak dalam Al-Qur'an.",
+        "Huruf ta, dal, dan tha keluar dari ujung lidah.",
+        "Kelas online Ruang Tartil bantu anak lafalkan huruf tepat."
+      ],
+      "caption": "Tahukah Ayah Bunda, sebagian besar huruf Al-Qur'an keluar dari area lidah kita? Di Ruang Tartil, anak TK-SMP dibimbing mengenali tempat keluar huruf dengan tepat. Yuk, bantu si kecil lancar membaca Al-Qur'an!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk Ayah Bunda, dampingi anak belajar makhraj huruf lidah bersama Ruang Tartil.",
+      "storyLines": [
+        "Halo Ayah Bunda, yuk kenali makhraj huruf lidah anak.",
+        "Banyak huruf Al-Qur'an keluar dari bagian lidah.",
+        "Ujung lidah bertemu gigi hasilkan bunyi pas.",
+        "Guru Ruang Tartil siap membimbing dengan sabar.",
+        "Yuk dampingi anak belajar tartil bersama kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Mengenal Tempat Keluar Huruf Lidah",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-jfc",
+      "createdAt": "2027-01-01T12:22:23.186Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Adab",
+      "style": "langkah",
+      "title": "Adab Mendengarkan Bacaan Al-Qur'an",
+      "points": [
+        "1. Diam tenang dan dengarkan baik-baik saat ayat suci Al-Qur'an dibacakan.",
+        "2. Hentikan dulu semua aktivitas bicara atau bermain agar hati lebih siap.",
+        "3. Perhatikan bacaannya dengan penuh khidmat sebagai wujud rasa hormat."
+      ],
+      "caption": "Membiasakan anak menyimak ayat suci sejak dini melatih kelembutan hatinya. Yuk, bimbing buah hati belajar ngaji dengan menyenangkan bersama kelas tartil online Ruang Tartil untuk anak TK-SMP. Bagaimana cara Ayah Bunda melatih si kecil di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, latih anak tenang dan menyimak saat Al-Qur'an dibacakan.",
+      "storyLines": [
+        "Halo Ayah dan Bunda, yuk ajarkan anak adab menyimak Al-Qur'an.",
+        "Pertama, biasakan anak duduk tenang saat mendengar ayat suci dibacakan.",
+        "Kedua, minta mereka hentikan mainan agar lebih fokus mendengarkan.",
+        "Ketiga, ajak mereka menyimak dengan penuh rasa hormat.",
+        "Yuk, bimbing si kecil belajar ngaji dengan menyenangkan di Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Adab Mendengarkan Orang Membaca Al-Qur'an",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-8mi",
+      "createdAt": "2027-01-01T12:22:26.238Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "kuis",
+      "title": "Mana Komunitas Ngaji Paling Seru?",
+      "points": [
+        "Ruang Tartil sediakan suasana ngaji online yang ramah dan menyenangkan anak.",
+        "Anak belajar bersama teman sebaya didampingi guru sabar dan telaten.",
+        "Kegiatan interaktif bikin anak makin cinta membaca Al-Qur'an dengan benar."
+      ],
+      "caption": "Pernahkah Ayah Bunda mencari tempat ngaji online yang asyik dan tidak membosankan? Di kelas tartil online untuk anak TK hingga SMP bersama Ruang Tartil, suasana belajarnya selalu seru dan ramah anak. Yuk, ceritakan pengalaman seru si kecil saat belajar mengaji di kolom komentar ya!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Cari tempat ngaji seru dan ramah anak? Yuk gabung Ruang Tartil!",
+      "storyLines": [
+        "Pernah bingung cari tempat ngaji online yang asyik buat anak?",
+        "Ruang Tartil punya kelas yang ramah dan menyenangkan banget.",
+        "Anak bisa belajar bareng teman sebaya didampingi guru penyabar.",
+        "Suasananya bikin mereka betah dan semangat belajar tiap hari.",
+        "Yuk daftarkan buah hati tercinta di kelas Ruang Tartil!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Komunitas Belajar Al-Qur'an Ramah Anak",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1922-9h2",
+      "createdAt": "2027-01-01T12:22:28.184Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Waqaf",
+      "style": "nasihat",
+      "title": "Cara Berhenti Saat Ayat Panjang",
+      "points": [
+        "Anak sering kehabisan napas saat membaca ayat panjang tanpa jeda yang tepat.",
+        "Ajarkan anak mengenali tanda waqaf agar napas tetap terjaga saat mengaji.",
+        "Di Ruang Tartil, anak dibimbing memahami tempat berhenti yang benar dengan sabar."
+      ],
+      "caption": "Melihat anak kehabisan napas saat membaca ayat panjang tentu membuat kita merasa cemas ya, Ayah Bunda. Padahal, dengan panduan yang tepat, mereka bisa belajar mengenali tanda waqaf agar bacaannya tetap nyaman dan tartil. Yuk, temani buah hati belajar bersama guru sabar di kelas tartil online Ruang Tartil! Bagaimana biasanya Ayah Bunda melatih anak berhenti di ayat panjang?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Bingung cari tempat berhenti di ayat panjang? Yuk belajar di Ruang Tartil.",
+      "storyLines": [
+        "Pernah dengar anak kehabisan napas saat mengaji?",
+        "Ayat yang panjang memang butuh trik khusus berhenti.",
+        "Kenalkan tanda waqaf agar bacaan tetap nyaman.",
+        "Guru kami siap membimbing anak secara telaten.",
+        "Yuk daftar kelas online Ruang Tartil sekarang."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Kisah Berhenti Saat Membaca Ayat Panjang",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1923-c3t",
+      "createdAt": "2027-01-01T12:23:02.585Z",
+      "planFor": "2027-01-07",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Mad",
+      "style": "sorot",
+      "title": "Mengenal Mad Farqi Sederhana",
+      "points": [
+        "Bedakan arti tanya dan berita dengan bacaan mad farqi yang tepat.",
+        "Panjang bacaan enam harakat agar makna ayat tetap jelas terjaga.",
+        "Bimbing anak belajar hukum tajwid seru bersama kelas tartil online Ruang Tartil."
+      ],
+      "caption": "Mengenal hukum mad farqi jadi lebih mudah dan menyenangkan lewat bimbingan sabar di Ruang Tartil. Yuk, dampingi buah hati memahami aturan bacaan Al-Qur'an sejak dini bersama kami! Bagaimana cara anak-anak menghafal panjang harakat di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk belajar cara baca mad farqi yang benar bareng Ruang Tartil.",
+      "storyLines": [
+        "Yuk kenalan sama mad farqi bareng Ruang Tartil hari ini.",
+        "Bacaan ini penting buat bedain kalimat tanya sama berita.",
+        "Panjangnya enam harakat biar artinya tetap pas dan jelas.",
+        "Biar makin jago, yuk belajar ngaji seru bersama kami!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Mengenal Jenis Mad Farqi Sederhana",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1923-cpp",
+      "createdAt": "2027-01-01T12:23:05.332Z",
+      "planFor": "2027-01-07",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "santai",
+      "title": "Memilih Wadah Ngaji Terbaik Anak",
+      "points": [
+        "Pastikan metode belajar sesuai usia anak agar mereka nyaman dan gembira.",
+        "Bimbingan guru yang sabar membantu anak memahami bacaan dengan benar.",
+        "Lingkungan belajar positif membuat anak semangat mencintai Al-Qur'an sejak dini."
+      ],
+      "caption": "Hai Ayah Bunda, bingung cari tempat ngaji yang pas buat si kecil di rumah? Di kelas tartil online Ruang Tartil untuk anak TK-SMP, buah hati bisa belajar dengan suasana yang seru dan menyenangkan. Yuk, temani langkah awal mereka mencintai Al-Qur'an bersama kami!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk Ayah Bunda, berikan wadah belajar Al-Qur'an terbaik untuk buah hati tercinta.",
+      "storyLines": [
+        "Pilih tempat ngaji yang pas untuk si kecil.",
+        "Metode asyik bikin anak makin semangat belajar.",
+        "Guru sabar bimbing bacaan mereka setiap hari.",
+        "Lingkungan positif bantu anak cinta Al-Qur'an.",
+        "Yuk temani langkah ngaji mereka bersama kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Wadah Belajar Al-Qur'an Terbaik Anak",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1923-b8k",
+      "createdAt": "2027-01-01T12:23:07.780Z",
+      "planFor": "2027-01-07",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Motivasi",
+      "style": "tanya",
+      "title": "Mengapa Istiqomah Kunci Ngaji Anak",
+      "points": [
+        "Membaca sedikit tapi rutin jauh lebih baik daripada banyak tapi jarang.",
+        "Kebiasaan kecil setiap hari menumbuhkan kecintaan anak pada Al-Qur'an selamanya.",
+        "Bimbingan rutin di Ruang Tartil menjaga semangat ngaji anak tetap terjaga."
+      ],
+      "caption": "Pernahkah Ayah Bunda bertanya-tanya, mengapa konsistensi sangat penting dalam belajar ngaji? Kuncinya ada pada kebiasaan kecil yang rutin, pembentukan cinta Al-Qur'an sejak dini, serta pendampingan belajar yang menyenangkan di Ruang Tartil untuk anak TK hingga SMP. Yuk, temani buah hati membangun kebiasaan baik ini bersama kami!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk dampingi anak istiqomah ngaji bersama Ruang Tartil setiap hari.",
+      "storyLines": [
+        "Ayah Bunda, kenapa ya anak harus rajin ngaji tiap hari?",
+        "Kebiasaan kecil yang rutin jauh lebih baik daripada jarang.",
+        "Konsistensi membuat anak lebih cinta pada Al-Qur'an.",
+        "Pendampingan tepat di Ruang Tartil buat anak makin semangat.",
+        "Yuk, temani buah hati istiqomah ngaji bersama kami!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Pentingnya Istiqomah Dalam Membaca Al-Qur'an",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1923-wrw",
+      "createdAt": "2027-01-01T12:23:10.841Z",
+      "planFor": "2027-01-07",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Huruf Hijaiyah",
+      "style": "checklist",
+      "title": "Cara Menulis Huruf Hijaiyah Terpisah",
+      "points": [
+        "✅ Mulailah menulis dari arah kanan ke kiri dengan posisi rapi.",
+        "✅ Sesuaikan letak huruf pada garis buku agar proporsional.",
+        "✅ Latih bentuk dasar huruf berulang kali sampai anak lancar."
+      ],
+      "caption": "Menulis huruf hijaiyah butuh ketelatenan agar bentuknya tetap indah dan mudah dibaca. Yuk, dampingi si kecil belajar bersama kelas tartil online untuk anak TK–SMP di Ruang Tartil! Bagaimana pengalaman Ayah dan Bunda saat menemani anak belajar menulis huruf hijaiyah hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk dampingi anak belajar menulis huruf hijaiyah terpisah dengan benar hari ini.",
+      "storyLines": [
+        "Halo Ayah dan Bunda yang hebat di rumah.",
+        "Mari kita ajak anak menulis dari kanan ke kiri.",
+        "Pastikan posisinya pas di atas garis buku tulis.",
+        "Latih terus setiap bentuk dasarnya dengan sabar ya.",
+        "Yuk belajar menulis hijaiyah bersama Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Cara Menulis Huruf Hijaiyah Terpisah",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1923-3d4",
+      "createdAt": "2027-01-01T12:23:13.451Z",
+      "planFor": "2027-01-07",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "kisah",
+      "title": "Guru Berpengalaman Siap Membimbing Anak",
+      "points": [
+        "Guru sabar membimbing bacaan Al-Qur'an anak setiap hari.",
+        "Suasana belajar hangat membuat anak senang mengaji online.",
+        "Kesalahan bacaan langsung diperbaiki agar anak lebih percaya diri."
+      ],
+      "caption": "Sore hari jadi waktu favorit saat anak-anak mulai bersiap untuk jadwal ngajinya. Lewat kelas tartil online untuk anak TK-SMP di Ruang Tartil, buah hati dibimbing penuh kesabaran oleh guru berpengalaman kami. Bagaimana cara Ayah Ibu menjaga semangat ngaji si kecil di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Biar anak semangat ngaji, yuk dampingi dengan guru berpengalaman.",
+      "storyLines": [
+        "Sore hari jadi waktu seru anak bersiap ngaji.",
+        "Guru sabar membimbing bacaan anak pelan-pelan.",
+        "Suasana belajar dibuat hangat agar anak betah.",
+        "Setiap huruf langsung dibetulkan dengan ramah.",
+        "Yuk dampingi buah hati bersama guru terbaik kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Guru Berpengalaman Siap Membimbing Anak",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1923-ym4",
+      "createdAt": "2027-01-01T12:23:16.360Z",
+      "planFor": "2027-01-07",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Fakta Singkat",
+      "style": "mitos",
+      "title": "Tradisi Khatam Al-Qur'an",
+      "points": [
+        "Mitos: Khatam Al-Qur'an hanya acara besar yang merepotkan.",
+        "Fakta: Ini adalah bentuk rasa syukur anak menyelesaikan bacaan.",
+        "Tradisi ini memotivasi anak semakin semangat belajar tartil."
+      ],
+      "caption": "Banyak yang mengira khatam Al-Qur'an hanya perayaan besar yang melelahkan. Padahal, momen ini adalah wujud syukur atas proses panjang anak belajar bersama kelas tartil online untuk anak TK–SMP di Ruang Tartil. Bagaimana cara Ayah Bunda merayakan khatam si kecil di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk kenali fakta menarik seputar tradisi indah khatam Al-Qur'an anak.",
+      "storyLines": [
+        "Banyak yang keliru mengira khatam itu acara besar.",
+        "Padahal ini wujud syukur anak menyelesaikan bacaannya.",
+        "Tradisi ini justru bikin anak makin semangat mengaji.",
+        "Di Ruang Tartil, anak dibimbing sabar sampai khatam.",
+        "Yuk dampingi si kecil tuntas belajar Al-Qur'an."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Fakta Menarik Tradisi Khatam Al-Qur'an",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1923-b7s",
+      "createdAt": "2027-01-01T12:23:20.154Z",
+      "planFor": "2027-01-08",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Tajwid Dasar",
+      "style": "singkat",
+      "title": "Kisah Sukses Anak Lancar Membaca",
+      "points": [
+        "Anak rajin berlatih tajwid dasar setiap hari.",
+        "Pelafalan makhraj huruf hijaiyah semakin jelas.",
+        "Ayah bunda bangga melihat perkembangan ngaji anak."
+      ],
+      "caption": "Melihat anak lancar mengaji adalah kebahagiaan terbesar orang tua. Di Ruang Tartil, anak TK hingga SMP dibimbing sabar agar makin percaya diri membaca Al-Qur'an. Yuk, dukung langkah awal si kecil hari ini!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk dampingi anak belajar tartil bersama Ruang Tartil setiap hari.",
+      "storyLines": [
+        "Lihat senyum bahagia anak saat lancar mengaji.",
+        "Dulu malu membaca, kini makin percaya diri.",
+        "Tajwid dasar dipelajari perlahan dengan gembira.",
+        "Bacaan Al-Qur'an anak terdengar semakin tartil.",
+        "Yuk daftarkan buah hati di Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Kisah Sukses Anak Lancar Membaca",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1923-hr0",
+      "createdAt": "2027-01-01T12:23:22.723Z",
+      "planFor": "2027-01-08",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "langkah",
+      "title": "Langkah Bergabung Bersama Ruang Tartil",
+      "points": [
+        "1. Daftarkan buah hati tercinta melalui tautan profil akun kami.",
+        "2. Pilih jadwal belajar online yang paling nyaman untuk anak.",
+        "3. Mari tumbuh bersama membimbing anak membaca Al-Qur'an dengan tartil."
+      ],
+      "caption": "Membimbing anak dekat dengan Al-Qur'an kini makin mudah melalui kelas tartil online untuk anak TK-SMP di Ruang Tartil. Yuk, ikuti langkah mudahnya dan jadikan hari-hari si kecil lebih bermakna. Apa jadwal favorit si kecil untuk belajar?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk daftarkan buah hati tercinta bergabung bersama keluarga besar Ruang Tartil.",
+      "storyLines": [
+        "Yuk daftarkan buah hati bergabung bersama keluarga Ruang Tartil.",
+        "Pertama, klik tautan pendaftaran di profil media sosial kami.",
+        "Kedua, pilih jadwal belajar online yang paling nyaman untuk anak.",
+        "Ketiga, mari mulai perjalanan belajar Al-Qur'an dengan bimbingan terbaik.",
+        "Segera daftarkan anak sekarang dan jadilah bagian dari keluarga kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Mari Bergabung Bersama Keluarga Ruang Tartil",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1924-232",
+      "createdAt": "2027-01-01T12:24:02.573Z",
+      "planFor": "2027-01-08",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Adab",
+      "style": "kuis",
+      "title": "Adab Baik Sebelum Membaca Al-Qur'an",
+      "points": [
+        "Mulailah dengan berwudu agar suci jasmani dan rohani.",
+        "Pilih tempat yang bersih, tenang, dan menghadap kiblat.",
+        "Baca ta'awuz dengan khusyuk sebelum mulai membaca."
+      ],
+      "caption": "Tahukah Ayah dan Bunda, apa saja adab penting sebelum anak mulai mengaji? Yuk, biasakan tiga langkah mudah ini agar hati mereka lebih siap menerima ilmu di kelas tartil online Ruang Tartil untuk anak TK-SMP. Adab apa yang paling sering anak-anak lakukan di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Sudahkah anak-anak melakukan adab ini sebelum mulai mengaji hari ini?",
+      "storyLines": [
+        "Halo Ayah dan Bunda di rumah.",
+        "Pertama, ambil air wudu yang bersih.",
+        "Kedua, cari tempat duduk yang nyaman.",
+        "Ketiga, baca ta'awuz dengan suara lembut.",
+        "Yuk, bimbing adab mengajinya bersama kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Adab Sebelum Memulai Membaca Al-Qur'an",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1924-p7j",
+      "createdAt": "2027-01-01T12:24:05.512Z",
+      "planFor": "2027-01-08",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Latihan",
+      "style": "nasihat",
+      "title": "Tips latihan lancar membaca Al-Qur'an",
+      "points": [
+        "Baca perlahan dan eja huruf yang belum jelas dengan sabar.",
+        "Ulangi ayat yang sama tiga kali agar lidah terbiasa.",
+        "Dengarkan contoh bacaan yang benar lalu tirukan dengan seksama."
+      ],
+      "caption": "Mendampingi ananda belajar membaca Al-Qur'an memang butuh kesabaran dan ketelatenan setiap hari. Melalui bimbingan yang tepat di Ruang Tartil, proses belajar anak terasa lebih tenang dan menyenangkan. Mari bantu buah hati lancar mengaji, apa cara favorit Ayah dan Bunda saat mendampingi si kecil?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk dampingi anak latihan membaca Al-Qur'an tanpa terbata setiap hari.",
+      "storyLines": [
+        "Halo Ayah dan Bunda yang hebat di rumah.",
+        "Cobalah latih anak membaca perlahan tanpa terburu-buru.",
+        "Ajak mereka mengulang ayat yang sama beberapa kali.",
+        "Pastikan anak mendengarkan contoh bacaan yang benar ya.",
+        "Yuk daftarkan anak belajar ngaji di Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Latihan Lancar Membaca Tanpa Terbata",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1924-jsw",
+      "createdAt": "2027-01-01T12:24:23.440Z",
+      "planFor": "2027-01-08",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "sorot",
+      "title": "Pilih Kelas Privat atau Kelompok",
+      "points": [
+        "Kelas privat beri perhatian penuh pada perkembangan bacaan anak secara personal.",
+        "Kelas kelompok latih rasa percaya diri anak saat mengaji bersama teman.",
+        "Ruang Tartil sediakan dua pilihan kelas nyaman sesuai kebutuhan buah hati."
+      ],
+      "caption": "Bimbingan intensif privat maupun kelompok sama-sama dirancang untuk kenyamanan buah hati belajar Al-Qur'an. Di Ruang Tartil, setiap anak mendapat pendampingan sabar sesuai gaya belajarnya masing-masing. Kelas mana nih yang paling cocok untuk si kecil hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk pilih kelas ngaji terbaik untuk buah hati tercinta.",
+      "storyLines": [
+        "Ayah bunda bingung pilih kelas ngaji untuk anak?",
+        "Kelas privat cocok untuk bimbingan yang sangat fokus.",
+        "Kelas kelompok seru buat anak belajar bersosialisasi.",
+        "Keduanya siap dibimbing guru sabar di Ruang Tartil.",
+        "Daftar sekarang yuk supaya anak makin rajin ngaji."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Bimbingan Intensif Privat Maupun Kelompok",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1924-0oc",
+      "createdAt": "2027-01-01T12:24:25.684Z",
+      "planFor": "2027-01-08",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Mad",
+      "style": "santai",
+      "title": "Mengenal Panjang Bacaan Mad Wajib",
+      "points": [
+        "Mad wajib dibaca panjang lima harakat agar bacaan anak benar.",
+        "Guru sabar membantu anak membedakan panjang mad dengan mudah.",
+        "Belajar di Ruang Tartil membuat pemahaman tajwid anak makin kuat."
+      ],
+      "caption": "Ayah dan Bunda, bacaan mad wajib yang pas bikin tartil anak makin indah didengar, lho. Yuk, dampingi buah hati belajar tajwid dasar bersama kelas tartil online untuk anak TK–SMP di Ruang Tartil! Si kecil sudah lancar membedakan panjang pendek bacaan belum, nih?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, kenalkan bacaan mad wajib pada anak bersama Ruang Tartil!",
+      "storyLines": [
+        "Halo Ayah dan Bunda, yuk kenali mad wajib bersama kami.",
+        "Mad wajib dibaca lima harakat agar tartil anak makin indah.",
+        "Guru kami membimbing anak membedakan bacaan dengan sabar.",
+        "Belajar tajwid dasar jadi lebih mudah dan menyenangkan.",
+        "Yuk, dampingi buah hati belajar Al-Qur'an bersama kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Mengenal Panjang Bacaan Mad Wajib",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1924-peu",
+      "createdAt": "2027-01-01T12:24:28.327Z",
+      "planFor": "2027-01-09",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Tips",
+      "style": "tanya",
+      "title": "Cara Mudah Menjaga Hafalan Anak",
+      "points": [
+        "Ajak anak mengulang hafalan baru selesai shalat wajib secara rutin.",
+        "Berikan apresiasi hangat setiap kali anak berhasil menyetorkan hafalannya.",
+        "Dampingi proses muraja'ah di rumah dengan suasana belajar menyenangkan."
+      ],
+      "caption": "Pernah bingung bagaimana cara menjaga hafalan Al-Qur'an si kecil agar tidak mudah lupa? Yuk, terapkan tiga langkah sederhana ini untuk membantu mereka tetap semangat belajar di rumah bersama kelas tartil online Ruang Tartil untuk anak TK-SMP. Bagaimana cara favorit Ayah dan Bunda saat mendampingi anak muraja'ah hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk bantu si kecil menjaga hafalannya dengan rutin mengulang bersama.",
+      "storyLines": [
+        "Pernah bingung cara menjaga hafalan Al-Qur'an si kecil?",
+        "Coba ajak anak muraja'ah rutin setiap habis shalat.",
+        "Jangan lupa beri pujian hangat agar ia semangat.",
+        "Dampingi terus proses belajarnya dengan sabar.",
+        "Yuk gabung di Ruang Tartil untuk bimbingan terbaik."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Tips Menjaga Hafalan Al-Qur'an Anak",
+        "arahan": ""
+      }
+    },
+    {
+      "id": "c-20270101-1924-w69",
+      "createdAt": "2027-01-01T12:24:30.941Z",
+      "planFor": "2027-01-09",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Branding",
+      "style": "checklist",
+      "title": "✅ Cerita Inspiratif Alumni Ruang Tartil",
+      "points": [
+        "✅ Dulu anak ragu, kini jadi lebih percaya diri membaca Al-Qur'an.",
+        "✅ Bimbingan sabar dari guru bantu anak nikmati proses belajar tartil.",
+        "✅ Yuk, daftarkan buah hati untuk mulai perjalanan belajar yang menyenangkan."
+      ],
+      "caption": "Melihat si kecil tumbuh makin percaya diri saat mengaji tentu jadi kebahagiaan tersendiri bagi orang tua. Di kelas tartil online untuk anak TK–SMP di Ruang Tartil, kami mendampingi setiap proses mereka dengan penuh kesabaran. Yuk, ceritakan pengalaman seru buah hati saat mengaji di kolom komentar ya!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, simak cerita inspiratif alumni Ruang Tartil yang kini makin lancar!",
+      "storyLines": [
+        "Dulu anak ragu, kini makin percaya diri baca Al-Qur'an.",
+        "Bimbingan sabar dari guru bikin anak rajin belajar.",
+        "Mereka sekarang senang dan bangga mengaji setiap hari.",
+        "Yuk, daftarkan buah hati untuk mulai langkah baik ini.",
+        "Mari bergabung bersama Ruang Tartil sekarang juga."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "Cerita Inspiratif Alumni Ruang Tartil",
+        "arahan": ""
+      }
     }
   ]
 }
