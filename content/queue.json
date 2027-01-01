@@ -2635,7 +2635,7 @@
       "storagePaths": [],
       "mediaDeletedAt": "2027-01-01T18:03:49.906Z",
       "mediaDeletedReason": "dibatalkan",
-      "note": "Direvisi: ganti photo"
+      "note": "Direvisi menjadi c-20270102-0104-mkn"
     },
     {
       "id": "c-20270101-1922-9h2",
@@ -2827,7 +2827,7 @@
       "id": "c-20270101-1923-b8k",
       "createdAt": "2027-01-01T12:23:07.780Z",
       "planFor": "2027-01-07",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Motivasi",
@@ -2861,7 +2861,10 @@
         "feed": "public/posts/c-20270101-1923-b8k.png",
         "story": "public/stories/c-20270101-1923-b8k.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T08:51:00.000Z",
+        "story": "2027-01-04T09:21:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Pentingnya Istiqomah Dalam Membaca Al-Qur'an",
@@ -2877,13 +2880,14 @@
       "storagePaths": [
         "items/c-20270101-1923-b8k/posts/c-20270101-1923-b8k.png",
         "items/c-20270101-1923-b8k/stories/c-20270101-1923-b8k.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:07:08.719Z"
     },
     {
       "id": "c-20270101-1923-wrw",
       "createdAt": "2027-01-01T12:23:10.841Z",
       "planFor": "2027-01-07",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Huruf Hijaiyah",
@@ -2924,7 +2928,10 @@
         ],
         "story": "public/stories/c-20270101-1923-wrw.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T08:54:00.000Z",
+        "story": "2027-01-04T09:24:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Cara Menulis Huruf Hijaiyah Terpisah",
@@ -2951,7 +2958,8 @@
         "items/c-20270101-1923-wrw/posts/c-20270101-1923-wrw-4-poin-3.png",
         "items/c-20270101-1923-wrw/posts/c-20270101-1923-wrw-5-penutup.png",
         "items/c-20270101-1923-wrw/stories/c-20270101-1923-wrw.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:06:35.767Z"
     },
     {
       "id": "c-20270101-1923-3d4",
@@ -3927,6 +3935,44 @@
         "items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
         "items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4"
       ]
+    },
+    {
+      "id": "c-20270102-0104-mkn",
+      "createdAt": "2027-01-01T18:04:33.998Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "nasihat",
+      "title": "Tempat Ngaji Seru untuk Buah Hati",
+      "points": [
+        "Suasana belajar online yang ramah, hangat, dan menyenangkan bagi anak.",
+        "Didampingi guru sabar dan telaten membimbing bacaan dengan benar.",
+        "Belajar bersama teman sebaya membuat anak makin semangat."
+      ],
+      "caption": "Mendampingi anak belajar Al-Qur'an kini terasa lebih hangat di kelas tartil online Ruang Tartil untuk anak TK-SMP. Suasana yang asyik membuat mereka tumbuh mencintai kalam-Nya sejak dini. Yuk, Ayah Bunda, temani langkah kecilnya bersama kami hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Temani buah hati tercinta belajar Al-Qur'an dengan suasana yang hangat.",
+      "storyLines": [
+        "Mencari tempat mengaji yang ramah untuk buah hati?",
+        "Ruang Tartil hadir membawa suasana belajar yang menyenangkan.",
+        "Anak belajar bersama teman sebaya dengan guru yang sabar.",
+        "Mereka dibimbing membaca Al-Qur'an dengan tartil dan benar.",
+        "Yuk, Ayah Bunda daftarkan si kecil sekarang juga!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270101-1922-8mi"
     }
   ]
 }
