@@ -3759,10 +3759,25 @@
         "Belajar makin terarah bersama guru yang telaten setiap hari.",
         "Yuk daftarkan buah hati tercinta sekarang juga."
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-2041-t5o.png",
+        "story": "public/stories/c-20270101-2041-t5o.png"
+      },
       "schedule": null,
       "published": {},
-      "revisionOf": "c-20270101-1921-sym"
+      "revisionOf": "c-20270101-1921-sym",
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T13:42:50.996Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-2041-t5o/posts/c-20270101-2041-t5o.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-2041-t5o/stories/c-20270101-2041-t5o.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-2041-t5o/posts/c-20270101-2041-t5o.png",
+        "items/c-20270101-2041-t5o/stories/c-20270101-2041-t5o.png"
+      ]
     }
   ]
 }
