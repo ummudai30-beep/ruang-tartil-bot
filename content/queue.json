@@ -3969,10 +3969,25 @@
         "Mereka dibimbing membaca Al-Qur'an dengan tartil dan benar.",
         "Yuk, Ayah Bunda daftarkan si kecil sekarang juga!"
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270102-0104-mkn.png",
+        "story": "public/stories/c-20270102-0104-mkn.png"
+      },
       "schedule": null,
       "published": {},
-      "revisionOf": "c-20270101-1922-8mi"
+      "revisionOf": "c-20270101-1922-8mi",
+      "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
+      "renderedAt": "2027-01-01T18:08:24.213Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-mkn/posts/c-20270102-0104-mkn.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-mkn/stories/c-20270102-0104-mkn.png"
+      },
+      "storagePaths": [
+        "items/c-20270102-0104-mkn/posts/c-20270102-0104-mkn.png",
+        "items/c-20270102-0104-mkn/stories/c-20270102-0104-mkn.png"
+      ]
     },
     {
       "id": "c-20270102-0108-m20",
