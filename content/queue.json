@@ -707,6 +707,88 @@
       "photoCredit": "",
       "renderedAt": "2027-01-01T03:10:35.430Z",
       "approvedAt": "2027-01-01T03:44:22.320Z"
+    },
+    {
+      "id": "c-20270101-1333-stz",
+      "createdAt": "2027-01-01T06:33:44.613Z",
+      "planFor": "2027-01-02",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Tips",
+      "style": "singkat",
+      "title": "Tips Uji Coba Belajar Rutin",
+      "points": [
+        "Pilih waktu sama setiap hari agar anak terbiasa mengaji.",
+        "Mulai durasi singkat sepuluh menit demi menjaga fokus anak.",
+        "Dampingi proses belajar dengan suasana hangat dan penuh kesabaran."
+      ],
+      "caption": "Membangun kebiasaan mengaji butuh konsistensi yang tepat. Di Ruang Tartil, kelas online anak TK-SMP dirancang agar belajar terasa ringan dan menyenangkan. Yuk, coba praktikkan tips ini hari ini!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, biasakan anak mengaji setiap hari bersama Ruang Tartil!",
+      "storyLines": [
+        "Halo Ayah dan Bunda hebat.",
+        "Mari biasakan anak mengaji setiap hari.",
+        "Pilih waktu sama secara rutin.",
+        "Mulai dari durasi singkat saja.",
+        "Yuk, dampingi buah hati hari ini."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "",
+        "arahan": "uji render massal"
+      }
+    },
+    {
+      "id": "c-20270101-1333-ytk",
+      "createdAt": "2027-01-01T06:33:46.543Z",
+      "planFor": "2027-01-02",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Tips",
+      "style": "langkah",
+      "title": "Tiga Langkah Praktis Uji Render Massal",
+      "points": [
+        "1. Siapkan data materi tartil anak secara berurutan dan teratur.",
+        "2. Gunakan sistem otomatis untuk memproses konten belajar secara cepat.",
+        "3. Periksa kembali hasil cetak agar tetap rapi dan nyaman dibaca."
+      ],
+      "caption": "Ayah dan Bunda, yuk ikuti tiga langkah praktis uji render massal untuk materi belajar si kecil. Proses belajar tartil anak TK hingga SMP jadi makin rapi dan menyenangkan bersama Ruang Tartil. Bagaimana cara Ayah dan Bunda menyiapkan materi belajar di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, kenali cara mudah uji render massal untuk materi anak!",
+      "storyLines": [
+        "Halo Ayah dan Bunda, yuk cek materi anak hari ini.",
+        "Pertama, siapkan semua bahan belajar tartil dengan rapi ya.",
+        "Kedua, gunakan sistem otomatis agar prosesnya jauh lebih cepat.",
+        "Ketiga, selalu periksa hasil akhirnya supaya tetap nyaman dibaca.",
+        "Yuk, dukung semangat ngaji anak bersama Ruang Tartil!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "brief": {
+        "topik": "",
+        "arahan": "uji render massal"
+      }
     }
   ]
 }
