@@ -2963,7 +2963,7 @@
       "id": "c-20270101-1923-3d4",
       "createdAt": "2027-01-01T12:23:13.451Z",
       "planFor": "2027-01-07",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -2997,7 +2997,10 @@
         "feed": "public/posts/c-20270101-1923-3d4.png",
         "story": "public/stories/c-20270101-1923-3d4.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T02:51:00.000Z",
+        "story": "2027-01-04T03:21:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Guru Berpengalaman Siap Membimbing Anak",
@@ -3013,7 +3016,8 @@
       "storagePaths": [
         "items/c-20270101-1923-3d4/posts/c-20270101-1923-3d4.png",
         "items/c-20270101-1923-3d4/stories/c-20270101-1923-3d4.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:01:12.002Z"
     },
     {
       "id": "c-20270101-1923-ym4",
