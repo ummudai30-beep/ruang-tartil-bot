@@ -1128,7 +1128,7 @@
       "id": "c-20270101-1906-6qd",
       "createdAt": "2027-01-01T12:06:50.515Z",
       "planFor": "2027-01-02",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -1162,7 +1162,10 @@
         "feed": "public/posts/c-20270101-1906-6qd.png",
         "story": "public/stories/c-20270101-1906-6qd.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-01T14:04:00.000Z",
+        "story": "2027-01-01T14:34:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Belajar Tartil Menyenangkan di Ruang Tartil",
@@ -1178,7 +1181,8 @@
       "storagePaths": [
         "items/c-20270101-1906-6qd/posts/c-20270101-1906-6qd.png",
         "items/c-20270101-1906-6qd/stories/c-20270101-1906-6qd.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T13:36:21.764Z"
     },
     {
       "id": "c-20270101-1906-grj",
