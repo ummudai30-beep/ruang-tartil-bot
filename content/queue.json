@@ -1954,7 +1954,7 @@
       "id": "c-20270101-1921-af7",
       "createdAt": "2027-01-01T12:21:32.656Z",
       "planFor": "2027-01-05",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Waqaf",
@@ -1995,7 +1995,10 @@
         ],
         "story": "public/stories/c-20270101-1921-af7.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-02T06:05:00.000Z",
+        "story": "2027-01-02T06:35:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Tanda Waqaf Lazim Dan Artinya",
@@ -2022,7 +2025,8 @@
         "items/c-20270101-1921-af7/posts/c-20270101-1921-af7-4-poin-3.png",
         "items/c-20270101-1921-af7/posts/c-20270101-1921-af7-5-penutup.png",
         "items/c-20270101-1921-af7/stories/c-20270101-1921-af7.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T13:40:25.014Z"
     },
     {
       "id": "c-20270101-1921-sym",
