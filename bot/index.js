@@ -15,6 +15,8 @@ const {
   parseSlot,
   formatMinutes,
   normalizeAutoLimit,
+  findDuplicateTitle,
+  uniqueTitle,
   nextFeedSlot,
 } = require('../lib/common');
 const { tokenStatus, recordTokenStart, TOKEN_LIFETIME_DAYS, TOKEN_WARN_DAYS } = require('../lib/meta-token');
@@ -879,8 +881,11 @@ async function queuePhotos(chatId, photos, caption) {
     rels.push(rel);
   }
 
-  const title = caption ? caption.split(/\r?\n/)[0].slice(0, 80) : 'Foto Ruang Tartil';
+  const rawTitle = caption ? caption.split(/\r?\n/)[0].slice(0, 80) : 'Foto Ruang Tartil';
   const queue = await loadQueue();
+  // Pemeriksa judul ganda: judul foto kiriman tidak boleh sama dengan konten lain.
+  const titleDup = findDuplicateTitle(queue, rawTitle);
+  const title = uniqueTitle(queue, rawTitle);
   queue.items.push({
     id,
     createdAt: new Date().toISOString(),
@@ -913,13 +918,18 @@ async function queuePhotos(chatId, photos, caption) {
     [
       info,
       `Judul: ${title}`,
+      titleDup
+        ? `⚠️ Pemeriksa judul ganda: judul "${rawTitle}" sudah dipakai konten lain (${titleDup.id}), diberi pembeda menjadi "${title}".`
+        : '',
       `ID: ${id}`,
       '',
       '🎨 Tim render sedang menyiapkan gambar slide dan cerita.',
       'Pratinjau akan dikirim di chat ini sebentar lagi.',
       '',
       caption ? '✅ Caption dari pesan Anda dipakai apa adanya.' : 'ℹ️ Tanpa caption, sistem memakai caption singkat bawaan. Kirim foto beserta caption dalam satu pesan bila ingin caption sendiri.',
-    ].join('\n')
+    ]
+      .filter(Boolean)
+      .join('\n')
   );
 }
 

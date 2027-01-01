@@ -13,8 +13,9 @@ const {
   loadSettings,
   normalizeMode,
   findDuplicateTitle,
+  uniqueTitle,
 } = require('../lib/common');
-const { asPlanner, asEditor, aiEnabled } = require('../lib/ai');
+const { asPlanner, asEditor, aiEnabled, pickLibraryItem, libraryDraft } = require('../lib/ai');
 const { pickStyle, applyLibraryStyle } = require('../lib/style');
 const telegram = require('../lib/telegram');
 
@@ -116,7 +117,9 @@ async function main() {
   });
 
   // Pemeriksa judul ganda: judul yang sudah dipakai konten lain (selain yang
-  // ditolak) diminta diganti sekali ke editor. Bila tetap sama, diberi pembeda.
+  // ditolak) diminta diganti sekali ke editor. Di mode pustaka tanpa AI, coba
+  // item pustaka lain yang belum dipakai dan judulnya unik. Bila tetap sama,
+  // judul diberi pembeda "(Bagian N)".
   if (!base) {
     let dup = findDuplicateTitle(queue, edited.title);
     if (dup && aiEnabled()) {
@@ -136,15 +139,32 @@ async function main() {
       );
       dup = findDuplicateTitle(queue, edited.title);
     }
+    if (dup && !aiEnabled() && draft.source === 'pustaka') {
+      const used = new Set(usedLibraryIds);
+      if (draft.libraryId) used.add(draft.libraryId);
+      const alt = pickLibraryItem(posts, [...used], {
+        branding,
+        isTitleTaken: (t) => Boolean(findDuplicateTitle(queue, t)),
+      });
+      if (alt) {
+        const oldTitle = edited.title;
+        draft = libraryDraft(alt);
+        draft.caption = applyLibraryStyle(draft, style.id);
+        edited = await asEditor(draft, {
+          revisionNote: base ? 'Ini revisi. Buat lebih menarik dan lebih jelas, tetap akurat.' : '',
+          style,
+        });
+        dup = findDuplicateTitle(queue, edited.title);
+        console.log(`Judul ganda: "${oldTitle}" dipakai konten lain. Item pustaka diganti ke ${alt.id}: "${draft.title}".`);
+        await telegram.notify(
+          `⚠️ Pemeriksa judul ganda: judul "${oldTitle}" sudah ada di pustaka. ` +
+            `Dipilih item pustaka lain: "${edited.title}".`
+        );
+      }
+    }
     if (dup) {
       const baseTitle = String(edited.title || 'Konten Ruang Tartil');
-      let n = 2;
-      let candidate = `${baseTitle} (Bagian ${n})`;
-      while (findDuplicateTitle(queue, candidate)) {
-        n += 1;
-        candidate = `${baseTitle} (Bagian ${n})`;
-      }
-      edited = { ...edited, title: candidate.slice(0, 80) };
+      edited = { ...edited, title: uniqueTitle(queue, baseTitle) };
       console.log(`Judul tetap ganda, diberi pembeda: ${edited.title}`);
       await telegram.notify(
         `⚠️ Pemeriksa judul ganda: judul "${baseTitle}" sudah dipakai konten lain. ` +

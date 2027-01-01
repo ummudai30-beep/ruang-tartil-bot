@@ -218,7 +218,9 @@ Bila `FB_PAGE_ID` dan `FB_PAGE_TOKEN` sudah diisi, feed juga ikut terposting ke 
 Sebelum konten baru disimpan, tim perencana membandingkan judul hasil editor dengan semua judul yang pernah ada di `content/queue.json` (huruf besar/kecil, tanda baca, dan spasi berlebih diabaikan; konten yang ditolak tidak dihitung).
 
 - Bila judul sudah dipakai, editor diminta sekali lagi membuat judul baru (maksimal 6 kata).
-- Bila judul tetap sama (misalnya mode pustaka tanpa AI, atau editor mengulang), judul diberi pembeda `(Bagian 2)`, `(Bagian 3)`, dan seterusnya, lalu bot mengirim pemberitahuan.
+- Di mode pustaka tanpa AI, bila judul item pustaka sudah dipakai, sistem memilih item pustaka lain yang belum dipakai dan judulnya unik. Bila tidak ada, judul diberi pembeda.
+- Bila judul tetap sama (misalnya editor mengulang, atau semua judul pustaka sudah terpakai), judul diberi pembeda `(Bagian 2)`, `(Bagian 3)`, dan seterusnya, lalu bot mengirim pemberitahuan.
+- Foto kiriman juga diperiksa: bila baris pertama caption (judul foto) sama dengan konten lain, judul foto diberi pembeda `(Bagian N)` dan bot memberi tahu di balasan pesan foto. Caption tetap dipakai apa adanya.
 - Revisi tidak diperiksa, supaya judul konten yang direvisi boleh tetap sama.
 
 ## Pengingat otomatis dari bot
