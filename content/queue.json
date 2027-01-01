@@ -518,7 +518,7 @@
     {
       "id": "c-20270101-0921-8vg",
       "createdAt": "2027-01-01T02:21:11.790Z",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Tajwid Dasar",
@@ -552,10 +552,14 @@
         ],
         "story": "public/stories/c-20270101-0921-8vg.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-01T05:53:00.000Z",
+        "story": "2027-01-01T06:23:00.000Z"
+      },
       "published": {},
       "photoCredit": "",
-      "renderedAt": "2027-01-01T02:21:44.029Z"
+      "renderedAt": "2027-01-01T02:21:44.029Z",
+      "approvedAt": "2027-01-01T02:31:51.117Z"
     }
   ]
 }
