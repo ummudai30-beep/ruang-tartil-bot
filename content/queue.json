@@ -514,6 +514,35 @@
       "published": {},
       "renderedAt": "2027-01-01T00:31:03.211Z",
       "rejectedAt": "2027-01-01T00:42:00.638Z"
+    },
+    {
+      "id": "c-20270101-0921-8vg",
+      "createdAt": "2027-01-01T02:21:11.790Z",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Tajwid Dasar",
+      "style": "tanya",
+      "title": "Cara Mudah Memahami Iqlab",
+      "points": [
+        "Nun sukun atau tanwin bertemu huruf ba adalah hukum iqlab.",
+        "Ubah suara nun sukun atau tanwin menjadi suara mim.",
+        "Dengungkan bacaan iqlab dengan jelas selama dua harakat."
+      ],
+      "caption": "Sudahkah si kecil melafalkan hukum iqlab dengan dengungan yang sempurna? Di kelas tartil online untuk anak TK-SMP di Ruang Tartil, belajar tajwid jadi lebih mudah dan menyenangkan. Yuk, coba praktikan cara bacanya bersama Ayah dan Bunda hari ini!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Sudah tahu cara baca hukum tajwid iqlab dengan benar?",
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
