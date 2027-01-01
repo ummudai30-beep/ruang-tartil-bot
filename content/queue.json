@@ -2831,7 +2831,7 @@
       "id": "c-20270101-1923-b8k",
       "createdAt": "2027-01-01T12:23:07.780Z",
       "planFor": "2027-01-07",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Motivasi",
@@ -2865,7 +2865,10 @@
         "feed": "public/posts/c-20270101-1923-b8k.png",
         "story": "public/stories/c-20270101-1923-b8k.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T08:51:00.000Z",
+        "story": "2027-01-04T09:21:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Pentingnya Istiqomah Dalam Membaca Al-Qur'an",
@@ -2881,7 +2884,8 @@
       "storagePaths": [
         "items/c-20270101-1923-b8k/posts/c-20270101-1923-b8k.png",
         "items/c-20270101-1923-b8k/stories/c-20270101-1923-b8k.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:07:08.719Z"
     },
     {
       "id": "c-20270101-1923-wrw",
@@ -3913,10 +3917,28 @@
         "Guru kami siap membimbing anak secara telaten.",
         "Yuk dampingi anak belajar bersama Ruang Tartil."
       ],
-      "images": null,
+      "images": {
+        "mode": "cerita",
+        "feed": "public/posts/c-20270102-0104-0hb.mp4",
+        "feedVideo": "public/posts/c-20270102-0104-0hb.mp4",
+        "story": "public/stories/c-20270102-0104-0hb.mp4",
+        "storyVideo": "public/stories/c-20270102-0104-0hb.mp4"
+      },
       "schedule": null,
       "published": {},
-      "revisionOf": "c-20270101-1922-9h2"
+      "revisionOf": "c-20270101-1922-9h2",
+      "renderedAt": "2027-01-01T18:07:31.885Z",
+      "media": {
+        "mode": "cerita",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4",
+        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
+        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4"
+      },
+      "storagePaths": [
+        "items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
+        "items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4"
+      ]
     },
     {
       "id": "c-20270102-0104-mkn",
