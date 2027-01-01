@@ -829,7 +829,16 @@
         "#RuangTartil",
         "#HurufHijaiyah",
         "#BelajarAlQuran"
-      ]
+      ],
+      "photoCredit": "",
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-uji-arab.png",
+        "story": "public/stories/c-20270101-uji-arab.png"
+      },
+      "renderedAt": "2027-01-01T07:22:36.709Z",
+      "media": null,
+      "storagePaths": []
     }
   ]
 }
