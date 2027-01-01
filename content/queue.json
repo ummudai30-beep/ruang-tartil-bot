@@ -642,10 +642,17 @@
         "Selalu gunakan tangan kanan saat memegang mushaf ya.",
         "Yuk dampingi anak belajar tartil bersama Ruang Tartil."
       ],
-      "images": null,
+      "images": {
+        "mode": "cerita",
+        "feed": "public/posts/c-20270101-1004-pfa.mp4",
+        "feedVideo": "public/posts/c-20270101-1004-pfa.mp4",
+        "story": "public/stories/c-20270101-1004-pfa.mp4",
+        "storyVideo": "public/stories/c-20270101-1004-pfa.mp4"
+      },
       "schedule": null,
       "published": {},
-      "revisionOf": "c-20270101-0958-kt2"
+      "revisionOf": "c-20270101-0958-kt2",
+      "renderedAt": "2027-01-01T03:06:36.115Z"
     }
   ]
 }
