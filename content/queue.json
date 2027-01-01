@@ -2449,7 +2449,7 @@
       "storagePaths": [],
       "mediaDeletedAt": "2027-01-01T18:08:06.683Z",
       "mediaDeletedReason": "dibatalkan",
-      "note": "Direvisi: ganti photo"
+      "note": "Direvisi menjadi c-20270102-0108-m20"
     },
     {
       "id": "c-20270101-1922-lry",
@@ -3973,6 +3973,44 @@
       "schedule": null,
       "published": {},
       "revisionOf": "c-20270101-1922-8mi"
+    },
+    {
+      "id": "c-20270102-0108-m20",
+      "createdAt": "2027-01-01T18:08:36.858Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "sorot",
+      "title": "Ayah Bunda Yuk Bimbing Anak Ngaji",
+      "points": [
+        "Peran orang tua tetap utama meski anak sudah belajar di sekolah.",
+        "Dampingi anak membaca Al-Qur'an secara konsisten di rumah setiap hari.",
+        "Arahkan bacaan Al-Qur'an anak bersama kelas tartil online Ruang Tartil."
+      ],
+      "caption": "Peran Ayah Bunda sangat menentukan keberhasilan anak dalam belajar membaca Al-Qur'an setiap hari. Yuk, berikan bimbingan terbaik bersama kelas tartil online Ruang Tartil untuk anak TK hingga SMP. Bagian mana yang paling sering Ayah Bunda dampingi saat anak belajar di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk Ayah Bunda, dampingi anak belajar mengaji dengan sabar setiap hari.",
+      "storyLines": [
+        "Peran utama pembimbing ngaji anak ternyata ada di tangan orang tua.",
+        "Luangkan waktu sebentar untuk menemani mereka membaca Al-Qur'an setiap hari.",
+        "Kesabaran kita sangat membantu anak merasa nyaman saat belajar mengaji.",
+        "Bimbingan yang tepat membuat proses belajar mereka jadi jauh lebih terarah.",
+        "Yuk dampingi buah hati tercinta belajar tartil bersama kami."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270101-1922-zk0"
     }
   ]
 }
