@@ -608,7 +608,44 @@
       "schedule": null,
       "published": {},
       "renderedAt": "2027-01-01T03:01:30.083Z",
-      "note": "Sedang direvisi editor"
+      "note": "Direvisi menjadi c-20270101-1004-pfa"
+    },
+    {
+      "id": "c-20270101-1004-pfa",
+      "createdAt": "2027-01-01T03:04:16.066Z",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Adab",
+      "style": "kisah",
+      "title": "Adab Memegang Mushaf Al-Qur'an",
+      "points": [
+        "Cuci tangan bersih sebelum membuka dan membaca lembaran mushaf.",
+        "Letakkan mushaf di tempat tinggi dan bersih, bukan di lantai.",
+        "Gunakan tangan kanan saat memegang Al-Qur'an sebagai bentuk penghormatan."
+      ],
+      "caption": "Pernahkah Ayah dan Bunda melihat si kecil langsung mengambil Al-Qur'an tanpa cuci tangan dulu? Membiasakan adab memegang mushaf sejak dini adalah langkah awal menanamkan cinta pada kalam-Nya melalui kelas tartil online untuk anak TK–SMP di Ruang Tartil. Bagaimana cara Ayah dan Bunda mengenalkan adab ini di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk ajarkan anak adab memegang mushaf dengan baik sejak dini.",
+      "storyLines": [
+        "Halo Ayah dan Bunda di rumah.",
+        "Mari biasakan si kecil mencuci tangan sebelum ngaji.",
+        "Letakkan mushaf di tempat yang tinggi dan bersih.",
+        "Selalu gunakan tangan kanan saat memegang mushaf ya.",
+        "Yuk dampingi anak belajar tartil bersama Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270101-0958-kt2"
     }
   ]
 }
