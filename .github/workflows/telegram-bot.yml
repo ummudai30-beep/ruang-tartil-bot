@@ -2,9 +2,10 @@ name: "0. Bot Telegram"
 
 on:
   schedule:
-    # Bot aktif ~5,5 jam per giliran. Jadwal baru tiap 5 jam, jadi giliran
-    # berikutnya menunggu di antrean dan langsung menyambung: bot aktif 24 jam.
-    - cron: "0 */5 * * *"
+    # Bot aktif ~5,5 jam per giliran. Jadwal mencoba tiap 30 menit, jadi selalu
+    # ada giliran yang menunggu di antrean (grup concurrency) dan langsung
+    # menyambung begitu giliran sebelumnya selesai: bot aktif 24 jam.
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:

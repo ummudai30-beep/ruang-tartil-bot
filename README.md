@@ -41,12 +41,12 @@ Semua berjalan sendiri setiap hari: perencana otomatis membuat **6 konten per ha
 
 | Workflow | Kapan jalan | Tugas |
 | --- | --- | --- |
-| `0. Bot Telegram` | tiap 5 jam, aktif 24 jam | Giliran bot hidup ±5,5 jam; jadwal berikutnya menunggu lalu menyambung |
+| `0. Bot Telegram` | tiap 30 menit, aktif 24 jam | Giliran bot hidup ±5,5 jam; jadwal berikutnya menunggu di antrean lalu menyambung |
 | `1. Perencana & Editor` | 6x sehari: 05.00, 08.00, 11.00, 14.00, 17.00, 19.00 WIB | Membuat 1 ide baru tiap giliran (total 5 gambar + 1 video cerita, 2 di antaranya fokus branding), lalu meminta tim render |
 | `2. Tim Render (GitHub)` | dipicu oleh workflow 1 | Membuat gambar / slide / video + cerita, mengirim pratinjau |
 | `3. Penjadwal Feed & Cerita` | tiap 15 menit | Mengunggah konten yang waktunya sudah tiba |
 
-Bot Telegram aktif **24 jam** setiap hari, termasuk akhir pekan. GitHub Actions gratis untuk repo Public, jadi tidak ada biaya. Kalau jadwal GitHub sedang sibuk, bot bisa mulai terlambat beberapa menit saja.
+Bot Telegram aktif **24 jam** setiap hari, termasuk akhir pekan. GitHub Actions gratis untuk repo Public, jadi tidak ada biaya. Karena jadwal diperiksa tiap 30 menit, selalu ada giliran yang menunggu di antrean. Bila GitHub Actions sedang sibuk dan menunda jadwal, bot bisa terlambat mulai beberapa menit.
 
 ## Persiapan (sekali saja)
 
@@ -298,7 +298,7 @@ Cara termudah lewat bot: `/jam`, `/jeda`, `/acak` (lihat bagian "Ganti profil da
 - Jeda cerita setelah feed: `STORY_DELAY_MINUTES` di file yang sama (sekarang 30 menit).
 - Geseran jam acak: `JITTER_MINUTES` di file yang sama (sekarang 12 menit).
 - Jam perencana otomatis: baris `cron` di `.github/workflows/plan.yml` (sekarang 22.00, 01.00, 04.00, 07.00, 10.00, 12.00 UTC = 05.00, 08.00, 11.00, 14.00, 17.00, 19.00 WIB).
-- Giliran bot Telegram: baris `cron` di `.github/workflows/telegram-bot.yml` (sekarang tiap 5 jam, disambung terus).
+- Giliran bot Telegram: baris `cron` di `.github/workflows/telegram-bot.yml` (sekarang tiap 30 menit, disambung terus).
 
 GitHub terkadang menjalankan jadwal terlambat beberapa menit saat sibuk. Ini normal.
 
