@@ -477,6 +477,35 @@
       "approvedAt": "2027-01-01T00:21:26.005Z",
       "publishNow": true,
       "publishedAt": "2027-01-01T00:23:06.648Z"
+    },
+    {
+      "id": "c-20270101-0727-cga",
+      "createdAt": "2027-01-01T00:27:52.872Z",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Tips",
+      "style": "santai",
+      "title": "Membangun Kebiasaan Mengaji Anak",
+      "points": [
+        "Pilih waktu tetap setiap hari agar anak terbiasa belajar secara rutin.",
+        "Mulai dengan durasi singkat sepuluh menit saja demi menjaga fokus anak.",
+        "Berikan pujian hangat setelah anak selesai belajar agar semakin semangat."
+      ],
+      "caption": "Halo Ayah dan Bunda, membiasakan si kecil mengaji memang butuh strategi khusus di rumah. Melalui kelas tartil online untuk anak TK hingga SMP di Ruang Tartil, belajar bisa terasa lebih menyenangkan dan ringan, lho. Kira-kira, waktu favorit si kecil mengaji jam berapa nih?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, dampingi anak mengaji dengan sabar setiap hari bersama Ruang Tartil.",
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
