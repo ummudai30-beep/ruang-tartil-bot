@@ -868,9 +868,15 @@
         "feed": "public/posts/c-20270101-uji-arab.png",
         "story": "public/stories/c-20270101-uji-arab.png"
       },
-      "renderedAt": "2027-01-01T07:22:36.709Z",
-      "media": null,
-      "storagePaths": [],
+      "renderedAt": "2027-01-01T08:06:59.430Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-uji-arab/c-20270101-uji-arab.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-uji-arab/c-20270101-uji-arab.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-uji-arab/c-20270101-uji-arab.png"
+      ],
       "schedule": {
         "feed": "2027-01-01T07:27:36.369Z",
         "story": "2027-01-01T07:27:36.369Z"
