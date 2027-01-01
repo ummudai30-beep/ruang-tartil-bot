@@ -390,7 +390,7 @@
     {
       "id": "c-20270101-0237-5y8",
       "createdAt": "2026-12-31T19:37:24.506Z",
-      "status": "scheduled",
+      "status": "published",
       "mode": "single",
       "source": "ai",
       "category": "Adab",
@@ -421,11 +421,27 @@
         "feed": "2027-01-01T03:00:00.000Z",
         "story": "2027-01-01T03:30:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18125145365051400",
+          "permalink": "https://www.instagram.com/p/DhpQ-ahmtJa/",
+          "at": "2027-01-01T07:28:06.048Z"
+        },
+        "facebook": {
+          "id": "122100323097605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122100323115605882",
+          "at": "2027-01-01T07:28:12.290Z"
+        },
+        "story": {
+          "id": "17929282377527006",
+          "at": "2027-01-01T07:28:24.532Z"
+        }
+      },
       "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
       "renderedAt": "2026-12-31T19:38:03.214Z",
       "reviewRemindedAt": "2026-12-31T23:02:32.003Z",
-      "approvedAt": "2026-12-31T23:44:28.620Z"
+      "approvedAt": "2026-12-31T23:44:28.620Z",
+      "publishedAt": "2027-01-01T07:28:24.532Z"
     },
     {
       "id": "c-20270101-0720-98q",
@@ -523,7 +539,7 @@
     {
       "id": "c-20270101-0921-8vg",
       "createdAt": "2027-01-01T02:21:11.790Z",
-      "status": "scheduled",
+      "status": "published",
       "mode": "carousel",
       "source": "ai",
       "category": "Tajwid Dasar",
@@ -561,10 +577,26 @@
         "feed": "2027-01-01T05:53:00.000Z",
         "story": "2027-01-01T06:23:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "17953251993371599",
+          "permalink": "https://www.instagram.com/p/DhpRHTXmjxy/",
+          "at": "2027-01-01T07:29:17.273Z"
+        },
+        "facebook": {
+          "id": "1545557305316101_122100323955605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122100323955605882",
+          "at": "2027-01-01T07:29:27.832Z"
+        },
+        "story": {
+          "id": "17936200233430797",
+          "at": "2027-01-01T07:29:39.516Z"
+        }
+      },
       "photoCredit": "",
       "renderedAt": "2027-01-01T02:21:44.029Z",
-      "approvedAt": "2027-01-01T02:31:51.117Z"
+      "approvedAt": "2027-01-01T02:31:51.117Z",
+      "publishedAt": "2027-01-01T07:29:39.516Z"
     },
     {
       "id": "c-20270101-0958-kt2",
@@ -811,7 +843,7 @@
     {
       "id": "c-20270101-uji-arab",
       "createdAt": "2027-01-01T07:21:54.000Z",
-      "status": "scheduled",
+      "status": "published",
       "mode": "single",
       "source": "contoh",
       "category": "Huruf Hijaiyah",
@@ -844,7 +876,24 @@
         "story": "2027-01-01T07:27:36.369Z"
       },
       "approvedAt": "2027-01-01T07:27:36.369Z",
-      "publishNow": true
+      "publishNow": true,
+      "published": {
+        "feed": {
+          "id": "18159326197551358",
+          "permalink": "https://www.instagram.com/p/DhpRLeAGmSm/",
+          "at": "2027-01-01T07:29:51.266Z"
+        },
+        "facebook": {
+          "id": "122100324693605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122100324711605882",
+          "at": "2027-01-01T07:29:55.557Z"
+        },
+        "story": {
+          "id": "18095881169253109",
+          "at": "2027-01-01T07:30:06.520Z"
+        }
+      },
+      "publishedAt": "2027-01-01T07:30:06.520Z"
     }
   ]
 }
