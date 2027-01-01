@@ -3394,7 +3394,7 @@
       "id": "c-20270101-1924-0oc",
       "createdAt": "2027-01-01T12:24:25.684Z",
       "planFor": "2027-01-08",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Mad",
@@ -3435,7 +3435,10 @@
         ],
         "story": "public/stories/c-20270101-1924-0oc.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-03T05:58:00.000Z",
+        "story": "2027-01-03T06:28:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Mengenal Panjang Bacaan Mad Wajib",
@@ -3462,7 +3465,8 @@
         "items/c-20270101-1924-0oc/posts/c-20270101-1924-0oc-4-poin-3.png",
         "items/c-20270101-1924-0oc/posts/c-20270101-1924-0oc-5-penutup.png",
         "items/c-20270101-1924-0oc/stories/c-20270101-1924-0oc.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T17:56:02.638Z"
     },
     {
       "id": "c-20270101-1924-peu",
