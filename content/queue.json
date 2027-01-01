@@ -1246,7 +1246,7 @@
       "id": "c-20270101-1906-iki",
       "createdAt": "2027-01-01T12:06:54.877Z",
       "planFor": "2027-01-03",
-      "status": "review",
+      "status": "revisi",
       "mode": "single",
       "source": "ai",
       "category": "Latihan",
@@ -1288,15 +1288,11 @@
       },
       "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
       "renderedAt": "2027-01-01T12:08:31.454Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-iki/posts/c-20270101-1906-iki.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-iki/stories/c-20270101-1906-iki.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1906-iki/posts/c-20270101-1906-iki.png",
-        "items/c-20270101-1906-iki/stories/c-20270101-1906-iki.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-01T13:37:22.224Z",
+      "mediaDeletedReason": "dibatalkan",
+      "note": "Sedang direvisi editor"
     },
     {
       "id": "c-20270101-1906-9pw",
