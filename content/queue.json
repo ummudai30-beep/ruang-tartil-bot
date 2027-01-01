@@ -2827,7 +2827,7 @@
       "id": "c-20270101-1923-b8k",
       "createdAt": "2027-01-01T12:23:07.780Z",
       "planFor": "2027-01-07",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Motivasi",
@@ -2861,7 +2861,10 @@
         "feed": "public/posts/c-20270101-1923-b8k.png",
         "story": "public/stories/c-20270101-1923-b8k.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T08:51:00.000Z",
+        "story": "2027-01-04T09:21:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Pentingnya Istiqomah Dalam Membaca Al-Qur'an",
@@ -2877,7 +2880,8 @@
       "storagePaths": [
         "items/c-20270101-1923-b8k/posts/c-20270101-1923-b8k.png",
         "items/c-20270101-1923-b8k/stories/c-20270101-1923-b8k.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:07:08.719Z"
     },
     {
       "id": "c-20270101-1923-wrw",
