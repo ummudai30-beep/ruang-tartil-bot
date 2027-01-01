@@ -569,7 +569,7 @@
     {
       "id": "c-20270101-0958-kt2",
       "createdAt": "2027-01-01T02:58:14.797Z",
-      "status": "review",
+      "status": "revisi",
       "mode": "cerita",
       "source": "ai",
       "category": "Adab",
@@ -607,7 +607,8 @@
       },
       "schedule": null,
       "published": {},
-      "renderedAt": "2027-01-01T03:01:30.083Z"
+      "renderedAt": "2027-01-01T03:01:30.083Z",
+      "note": "Sedang direvisi editor"
     }
   ]
 }
