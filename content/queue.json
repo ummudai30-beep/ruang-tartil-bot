@@ -811,7 +811,7 @@
     {
       "id": "c-20270101-uji-arab",
       "createdAt": "2027-01-01T07:21:54.000Z",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "contoh",
       "category": "Huruf Hijaiyah",
@@ -838,7 +838,13 @@
       },
       "renderedAt": "2027-01-01T07:22:36.709Z",
       "media": null,
-      "storagePaths": []
+      "storagePaths": [],
+      "schedule": {
+        "feed": "2027-01-01T07:27:36.369Z",
+        "story": "2027-01-01T07:27:36.369Z"
+      },
+      "approvedAt": "2027-01-01T07:27:36.369Z",
+      "publishNow": true
     }
   ]
 }
