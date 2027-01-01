@@ -31,7 +31,12 @@ function toRel(absPath) {
 // tautan publiknya di item.media. Bila gagal, pemanggil tetap memakai tautan
 // repo seperti sebelumnya (item.media tidak diisi).
 async function uploadMedia(item, images) {
-  if (!supabase.enabled()) return;
+  const oldPaths = supabase.itemStoragePaths(item);
+  if (!supabase.enabled()) {
+    item.media = null;
+    item.storagePaths = [];
+    return;
+  }
   const jobs = [];
   const add = (key, rel, idx) => {
     if (rel) jobs.push({ key, rel, idx });
@@ -50,7 +55,9 @@ async function uploadMedia(item, images) {
     for (const job of jobs) {
       const abs = path.join(ROOT, job.rel);
       if (!fs.existsSync(abs)) continue;
-      const remote = `items/${item.id}/${path.basename(abs)}`;
+      // Pakai jalur relatif (posts/... atau stories/...) supaya gambar feed dan
+      // cerita tidak saling menimpa walau nama berkasnya sama.
+      const remote = `items/${item.id}/${job.rel.replace(/^public\//, '')}`;
       let url = uploaded.get(remote);
       if (!url) {
         url = await supabase.uploadFile(remote, abs);
@@ -67,6 +74,17 @@ async function uploadMedia(item, images) {
   item.media = media;
   item.storagePaths = [...paths];
   console.log(`Media diunggah ke Supabase (${paths.size} berkas).`);
+
+  // Bersihkan berkas lama yang tidak dipakai lagi (mis. dari render sebelumnya).
+  const stale = oldPaths.filter((p) => !paths.has(p));
+  if (stale.length) {
+    try {
+      await supabase.remove(stale);
+      console.log(`Media lama dihapus dari Supabase (${stale.length} berkas).`);
+    } catch (err) {
+      console.error(`Gagal hapus media lama: ${err.message}`);
+    }
+  }
 }
 
 async function renderSingle(item, config) {
@@ -232,8 +250,6 @@ async function renderOne(itemId) {
   item.mode = mode;
   item.images = images;
   item.renderedAt = new Date().toISOString();
-  item.media = null;
-  item.storagePaths = [];
   await uploadMedia(item, images);
 
   // Persetujuan otomatis (bila dinyalakan lewat /auto on di bot Telegram):
