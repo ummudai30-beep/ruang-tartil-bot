@@ -540,9 +540,22 @@
         "#KelasOnline"
       ],
       "storyText": "Sudah tahu cara baca hukum tajwid iqlab dengan benar?",
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20270101-0921-8vg-1-cover.png",
+        "carousel": [
+          "public/posts/c-20270101-0921-8vg-1-cover.png",
+          "public/posts/c-20270101-0921-8vg-2-poin-1.png",
+          "public/posts/c-20270101-0921-8vg-3-poin-2.png",
+          "public/posts/c-20270101-0921-8vg-4-poin-3.png",
+          "public/posts/c-20270101-0921-8vg-5-penutup.png"
+        ],
+        "story": "public/stories/c-20270101-0921-8vg.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T02:21:44.029Z"
     }
   ]
 }
