@@ -937,6 +937,30 @@
         }
       },
       "publishedAt": "2027-01-01T07:30:06.520Z"
+    },
+    {
+      "id": "c-20270101-uji-hapus",
+      "createdAt": "2027-01-01T08:30:17.331Z",
+      "status": "review",
+      "mode": "single",
+      "source": "contoh",
+      "category": "Huruf Hijaiyah",
+      "style": "santai",
+      "title": "Uji Hapus Media Otomatis",
+      "arab": "ا  ب  ت  ث  ج  ح  خ\nد  ذ  ر  ز  س  ش  ص\nض  ط  ظ  ع  غ  ف  ق\nك  ل  م  ن  و  ه  ي",
+      "arabNote": "28 huruf dasar, ditulis dari kanan ke kiri",
+      "points": [
+        "Huruf hijaiyah berjumlah 28 dan ditulis dari kanan ke kiri.",
+        "Setiap huruf punya makhraj dan sifat yang berbeda.",
+        "Kenali bentuk dan namanya dulu, lalu latih bunyinya."
+      ],
+      "caption": "Huruf hijaiyah adalah dasar membaca Al-Qur'an. Mulailah dengan mengenal bentuk dan nama setiap huruf, lalu latih bunyinya pelan-pelan dengan makhraj yang benar.",
+      "hashtags": [
+        "#RuangTartil",
+        "#HurufHijaiyah",
+        "#BelajarAlQuran"
+      ],
+      "photoCredit": ""
     }
   ]
 }
