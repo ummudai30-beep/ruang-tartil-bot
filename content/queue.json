@@ -687,9 +687,22 @@
         "Anak perlu dibimbing sabar agar bacaannya benar.",
         "Yuk daftarkan anak belajar tartil bersama kami."
       ],
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20270101-1009-8t2-1-cover.png",
+        "carousel": [
+          "public/posts/c-20270101-1009-8t2-1-cover.png",
+          "public/posts/c-20270101-1009-8t2-2-poin-1.png",
+          "public/posts/c-20270101-1009-8t2-3-poin-2.png",
+          "public/posts/c-20270101-1009-8t2-4-poin-3.png",
+          "public/posts/c-20270101-1009-8t2-5-penutup.png"
+        ],
+        "story": "public/stories/c-20270101-1009-8t2.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T03:10:35.430Z"
     }
   ]
 }
