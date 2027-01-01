@@ -1240,7 +1240,7 @@
       "storagePaths": [],
       "mediaDeletedAt": "2027-01-01T13:36:35.786Z",
       "mediaDeletedReason": "dibatalkan",
-      "note": "Sedang direvisi editor"
+      "note": "Direvisi menjadi c-20270101-2036-x3q"
     },
     {
       "id": "c-20270101-1906-iki",
@@ -3605,6 +3605,44 @@
         "items/c-20270101-1924-w69/posts/c-20270101-1924-w69.mp4",
         "items/c-20270101-1924-w69/stories/c-20270101-1924-w69.mp4"
       ]
+    },
+    {
+      "id": "c-20270101-2036-x3q",
+      "createdAt": "2027-01-01T13:36:59.078Z",
+      "planFor": "2027-01-02",
+      "status": "review",
+      "mode": "carousel",
+      "source": "ai",
+      "category": "Adab",
+      "style": "kisah",
+      "title": "Berpakaian Bebas Asal Saat Mengaji",
+      "points": [
+        "Pakaian bersih dan rapi wujud hormat terbaik pada kalam Allah.",
+        "Baju nyaman membantu anak lebih fokus selama sesi mengaji.",
+        "Kebiasaan ini tanamkan rasa cinta Al-Qur'an sejak dini."
+      ],
+      "caption": "Terkadang anak bebas pakai baju apa saja saat mengaji di rumah, padahal pakaian rapi cerminan adab terbaik pada kalam Allah. Yuk, biasakan si kecil tampil sopan dan nyaman bersama kelas tartil online untuk anak TK-SMP di Ruang Tartil! Ayah Bunda, pakaian apa yang biasa dipakai si kecil saat mengaji?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Pakaian rapi saat mengaji cermin cinta pada Al-Qur'an.",
+      "storyLines": [
+        "Terkadang anak bebas pakai baju apa saja saat mengaji.",
+        "Padahal pakaian rapi cerminan hormat pada kalam Allah.",
+        "Baju yang nyaman juga bikin anak makin fokus.",
+        "Mari biasakan adab terbaik ini sejak dini.",
+        "Yuk, belajar mengaji bersama Ruang Tartil!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270101-1906-grj"
     }
   ]
 }
