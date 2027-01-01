@@ -1023,13 +1023,28 @@
         "Bimbingan guru yang tepat membuat anak semakin rajin mengaji.",
         "Yuk, daftarkan buah hati tercinta di kelas Ruang Tartil."
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-1850-j4s.png",
+        "story": "public/stories/c-20270101-1850-j4s.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Keutamaan Membaca Al-Qur'an Sejak Dini",
         "arahan": ""
-      }
+      },
+      "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
+      "renderedAt": "2027-01-01T11:50:34.778Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1850-j4s/posts/c-20270101-1850-j4s.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1850-j4s/stories/c-20270101-1850-j4s.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-1850-j4s/posts/c-20270101-1850-j4s.png",
+        "items/c-20270101-1850-j4s/stories/c-20270101-1850-j4s.png"
+      ]
     }
   ]
 }
