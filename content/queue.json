@@ -3468,7 +3468,7 @@
       "id": "c-20270101-1924-peu",
       "createdAt": "2027-01-01T12:24:28.327Z",
       "planFor": "2027-01-09",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Tips",
@@ -3502,7 +3502,10 @@
         "feed": "public/posts/c-20270101-1924-peu.png",
         "story": "public/stories/c-20270101-1924-peu.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-03T02:54:00.000Z",
+        "story": "2027-01-03T03:24:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Tips Menjaga Hafalan Al-Qur'an Anak",
@@ -3518,7 +3521,8 @@
       "storagePaths": [
         "items/c-20270101-1924-peu/posts/c-20270101-1924-peu.png",
         "items/c-20270101-1924-peu/stories/c-20270101-1924-peu.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T17:54:29.092Z"
     },
     {
       "id": "c-20270101-1924-w69",
