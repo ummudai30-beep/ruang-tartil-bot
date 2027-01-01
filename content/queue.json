@@ -2777,7 +2777,7 @@
       "id": "c-20270101-1923-cpp",
       "createdAt": "2027-01-01T12:23:05.332Z",
       "planFor": "2027-01-07",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -2811,7 +2811,10 @@
         "feed": "public/posts/c-20270101-1923-cpp.png",
         "story": "public/stories/c-20270101-1923-cpp.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T06:00:00.000Z",
+        "story": "2027-01-04T06:30:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Wadah Belajar Al-Qur'an Terbaik Anak",
@@ -2827,7 +2830,8 @@
       "storagePaths": [
         "items/c-20270101-1923-cpp/posts/c-20270101-1923-cpp.png",
         "items/c-20270101-1923-cpp/stories/c-20270101-1923-cpp.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:02:32.755Z"
     },
     {
       "id": "c-20270101-1923-b8k",
