@@ -3639,10 +3639,43 @@
         "Mari biasakan adab terbaik ini sejak dini.",
         "Yuk, belajar mengaji bersama Ruang Tartil!"
       ],
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20270101-2036-x3q-1-cover.png",
+        "carousel": [
+          "public/posts/c-20270101-2036-x3q-1-cover.png",
+          "public/posts/c-20270101-2036-x3q-2-poin-1.png",
+          "public/posts/c-20270101-2036-x3q-3-poin-2.png",
+          "public/posts/c-20270101-2036-x3q-4-poin-3.png",
+          "public/posts/c-20270101-2036-x3q-5-penutup.png"
+        ],
+        "story": "public/stories/c-20270101-2036-x3q.png"
+      },
       "schedule": null,
       "published": {},
-      "revisionOf": "c-20270101-1906-grj"
+      "revisionOf": "c-20270101-1906-grj",
+      "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
+      "renderedAt": "2027-01-01T13:37:41.340Z",
+      "media": {
+        "mode": "carousel",
+        "carousel": [
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-1-cover.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-2-poin-1.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-3-poin-2.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-4-poin-3.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-5-penutup.png"
+        ],
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-1-cover.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-2036-x3q/stories/c-20270101-2036-x3q.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-1-cover.png",
+        "items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-2-poin-1.png",
+        "items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-3-poin-2.png",
+        "items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-4-poin-3.png",
+        "items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-5-penutup.png",
+        "items/c-20270101-2036-x3q/stories/c-20270101-2036-x3q.png"
+      ]
     }
   ]
 }
