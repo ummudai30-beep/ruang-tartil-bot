@@ -3156,7 +3156,7 @@
       "id": "c-20270101-1923-hr0",
       "createdAt": "2027-01-01T12:23:22.723Z",
       "planFor": "2027-01-08",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -3190,7 +3190,10 @@
         "feed": "public/posts/c-20270101-1923-hr0.png",
         "story": "public/stories/c-20270101-1923-hr0.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T00:02:00.000Z",
+        "story": "2027-01-04T00:32:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Mari Bergabung Bersama Keluarga Ruang Tartil",
@@ -3206,7 +3209,8 @@
       "storagePaths": [
         "items/c-20270101-1923-hr0/posts/c-20270101-1923-hr0.png",
         "items/c-20270101-1923-hr0/stories/c-20270101-1923-hr0.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:00:26.514Z"
     },
     {
       "id": "c-20270101-1924-232",
