@@ -86,6 +86,7 @@ async function main() {
       points: base.points,
       caption: base.caption,
       storyText: base.storyText,
+      storyLines: base.storyLines || [],
       hashtags: base.hashtags || [],
       arab: base.arab || '',
       arabNote: base.arabNote || '',
@@ -131,6 +132,7 @@ async function main() {
           points: edited.points,
           caption: edited.caption,
           storyText: edited.storyText,
+          storyLines: edited.storyLines || [],
         },
         {
           revisionNote: `Judul "${edited.title}" sudah dipakai konten lain. Tulis ulang dengan judul baru yang berbeda, maksimal 6 kata.`,
@@ -194,6 +196,7 @@ async function main() {
     caption: edited.caption,
     hashtags: edited.hashtags.length ? edited.hashtags : [],
     storyText: edited.storyText,
+    storyLines: edited.storyLines && edited.storyLines.length ? edited.storyLines : undefined,
     images: null,
     schedule: null,
     published: {},
