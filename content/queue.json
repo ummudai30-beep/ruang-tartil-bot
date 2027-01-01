@@ -613,7 +613,7 @@
     {
       "id": "c-20270101-1004-pfa",
       "createdAt": "2027-01-01T03:04:16.066Z",
-      "status": "review",
+      "status": "rejected",
       "mode": "cerita",
       "source": "ai",
       "category": "Adab",
@@ -652,7 +652,8 @@
       "schedule": null,
       "published": {},
       "revisionOf": "c-20270101-0958-kt2",
-      "renderedAt": "2027-01-01T03:06:36.115Z"
+      "renderedAt": "2027-01-01T03:06:36.115Z",
+      "rejectedAt": "2027-01-01T03:09:01.498Z"
     }
   ]
 }
