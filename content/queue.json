@@ -696,7 +696,7 @@
     {
       "id": "c-20270101-1009-8t2",
       "createdAt": "2027-01-01T03:09:57.914Z",
-      "status": "scheduled",
+      "status": "published",
       "mode": "carousel",
       "source": "ai",
       "category": "Mitos vs Fakta",
@@ -741,10 +741,26 @@
         "feed": "2027-01-01T08:54:00.000Z",
         "story": "2027-01-01T09:24:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18123831518109202",
+          "permalink": "https://www.instagram.com/p/DhpmyfPD5ci/",
+          "at": "2027-01-01T10:38:42.269Z"
+        },
+        "facebook": {
+          "id": "1545557305316101_122100451185605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122100451185605882",
+          "at": "2027-01-01T10:38:59.227Z"
+        },
+        "story": {
+          "id": "18125998777972105",
+          "at": "2027-01-01T10:39:11.965Z"
+        }
+      },
       "photoCredit": "",
       "renderedAt": "2027-01-01T03:10:35.430Z",
-      "approvedAt": "2027-01-01T03:44:22.320Z"
+      "approvedAt": "2027-01-01T03:44:22.320Z",
+      "publishedAt": "2027-01-01T10:39:11.965Z"
     },
     {
       "id": "c-20270101-1333-stz",
