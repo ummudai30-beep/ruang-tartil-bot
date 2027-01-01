@@ -1188,7 +1188,7 @@
       "id": "c-20270101-1906-grj",
       "createdAt": "2027-01-01T12:06:52.674Z",
       "planFor": "2027-01-02",
-      "status": "review",
+      "status": "revisi",
       "mode": "carousel",
       "source": "ai",
       "category": "Adab",
@@ -1236,26 +1236,11 @@
       },
       "photoCredit": "",
       "renderedAt": "2027-01-01T12:08:25.096Z",
-      "media": {
-        "mode": "carousel",
-        "carousel": [
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-1-cover.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-2-poin-1.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-3-poin-2.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-4-poin-3.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-5-penutup.png"
-        ],
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-1-cover.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/stories/c-20270101-1906-grj.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-1-cover.png",
-        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-2-poin-1.png",
-        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-3-poin-2.png",
-        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-4-poin-3.png",
-        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-5-penutup.png",
-        "items/c-20270101-1906-grj/stories/c-20270101-1906-grj.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-01T13:36:35.786Z",
+      "mediaDeletedReason": "dibatalkan",
+      "note": "Sedang direvisi editor"
     },
     {
       "id": "c-20270101-1906-iki",
