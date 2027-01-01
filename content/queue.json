@@ -565,6 +565,42 @@
       "photoCredit": "",
       "renderedAt": "2027-01-01T02:21:44.029Z",
       "approvedAt": "2027-01-01T02:31:51.117Z"
+    },
+    {
+      "id": "c-20270101-0958-kt2",
+      "createdAt": "2027-01-01T02:58:14.797Z",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Adab",
+      "style": "checklist",
+      "title": "Adab Memegang Mushaf Al-Qur'an",
+      "points": [
+        "✅ Cuci tangan bersih sebelum mulai membuka dan membaca lembaran mushaf.",
+        "✅ Letakkan mushaf di tempat tinggi dan bersih, jangan di lantai.",
+        "✅ Pegang Al-Qur'an dengan tangan kanan sebagai bentuk penghormatan terbaik."
+      ],
+      "caption": "Mengajarkan adab memegang mushaf sejak dini melatih anak mencintai kalam-Nya dengan tulus. Yuk, dampingi buah hati belajar tartil bersama Ruang Tartil dengan cara yang menyenangkan. Bagaimana cara Ayah dan Bunda mengenalkan adab mengaji di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk ajarkan anak adab memegang mushaf dengan baik sejak dini.",
+      "storyLines": [
+        "Halo Ayah dan Bunda di rumah.",
+        "Mari biasakan si kecil mencuci tangan sebelum ngaji.",
+        "Letakkan mushaf di tempat yang tinggi dan bersih.",
+        "Selalu gunakan tangan kanan saat memegang mushaf ya.",
+        "Yuk dampingi anak belajar tartil bersama Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
