@@ -2589,7 +2589,7 @@
       "id": "c-20270101-1922-8mi",
       "createdAt": "2027-01-01T12:22:26.238Z",
       "planFor": "2027-01-06",
-      "status": "review",
+      "status": "revisi",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -2631,15 +2631,11 @@
       },
       "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
       "renderedAt": "2027-01-01T12:39:15.129Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-8mi/posts/c-20270101-1922-8mi.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-8mi/stories/c-20270101-1922-8mi.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1922-8mi/posts/c-20270101-1922-8mi.png",
-        "items/c-20270101-1922-8mi/stories/c-20270101-1922-8mi.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-01T18:03:49.906Z",
+      "mediaDeletedReason": "dibatalkan",
+      "note": "Direvisi: ganti photo"
     },
     {
       "id": "c-20270101-1922-9h2",
