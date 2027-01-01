@@ -2883,7 +2883,7 @@
       "id": "c-20270101-1923-wrw",
       "createdAt": "2027-01-01T12:23:10.841Z",
       "planFor": "2027-01-07",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Huruf Hijaiyah",
@@ -2924,7 +2924,10 @@
         ],
         "story": "public/stories/c-20270101-1923-wrw.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T08:54:00.000Z",
+        "story": "2027-01-04T09:24:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Cara Menulis Huruf Hijaiyah Terpisah",
@@ -2951,7 +2954,8 @@
         "items/c-20270101-1923-wrw/posts/c-20270101-1923-wrw-4-poin-3.png",
         "items/c-20270101-1923-wrw/posts/c-20270101-1923-wrw-5-penutup.png",
         "items/c-20270101-1923-wrw/stories/c-20270101-1923-wrw.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:06:35.767Z"
     },
     {
       "id": "c-20270101-1923-3d4",
