@@ -2032,7 +2032,7 @@
       "id": "c-20270101-1921-sym",
       "createdAt": "2027-01-01T12:21:34.357Z",
       "planFor": "2027-01-05",
-      "status": "review",
+      "status": "revisi",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -2074,15 +2074,11 @@
       },
       "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
       "renderedAt": "2027-01-01T12:35:29.936Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-sym/posts/c-20270101-1921-sym.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-sym/stories/c-20270101-1921-sym.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1921-sym/posts/c-20270101-1921-sym.png",
-        "items/c-20270101-1921-sym/stories/c-20270101-1921-sym.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-01T13:41:05.854Z",
+      "mediaDeletedReason": "dibatalkan",
+      "note": "Sedang direvisi editor"
     },
     {
       "id": "c-20270101-1922-dxs",
