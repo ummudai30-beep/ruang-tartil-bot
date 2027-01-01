@@ -1,6 +1,6 @@
 {
   "createdAt": "2027-01-01T11:18:16.409Z",
-  "status": "draft",
+  "status": "approved",
   "themes": [
     "Fakta Singkat",
     "Tajwid Dasar",
@@ -393,5 +393,6 @@
       "topik": "Cerita Inspiratif Alumni Ruang Tartil",
       "status": "pending"
     }
-  ]
+  ],
+  "approvedAt": "2027-01-01T11:44:53.191Z"
 }
