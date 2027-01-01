@@ -64,6 +64,7 @@ jobs:
           MODE: ${{ inputs.mode }}
           REVISION_NOTE: ${{ inputs.note }}
           COUNT: ${{ inputs.count }}
+          EVENT_NAME: ${{ github.event_name }}
         run: node scripts/plan.js
 
       - name: Simpan konten ke repo

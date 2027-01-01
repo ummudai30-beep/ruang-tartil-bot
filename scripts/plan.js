@@ -313,6 +313,13 @@ async function main() {
     const pending = plan.slots.filter((s) => s.status === 'pending').length;
     console.log(`Rencana mingguan disetujui: ${pending} slot menunggu dibuat.`);
   }
+  // Rencana yang disetujui sudah dibuat semua (render massal). Giliran otomatis
+  // berhenti dulu dan tidak membuat konten di luar rencana sampai ada rencana baru.
+  const fromSchedule = String(process.env.EVENT_NAME || '') === 'schedule';
+  if (fromSchedule && !revisionOf && planActive && !plan.slots.some((s) => s.status === 'pending')) {
+    console.log('Semua slot rencana mingguan sudah dibuat. Giliran otomatis menunggu rencana baru.');
+    return;
+  }
 
   const silent = count > 1;
   const ids = [];
@@ -364,7 +371,7 @@ async function main() {
     } catch (err) {
       console.error(`GAGAL membuat konten ke-${n + 1}: ${err.message}`);
       failed.push(err.message);
-      break;
+      continue;
     }
   }
 

@@ -733,7 +733,7 @@
       if (state.busy) return;
       var mode = $('f-mode').value;
       var dirtyNote = focusDirty() ? ' Perubahan yang belum disimpan tidak ikut dipakai.' : '';
-      var planNote = state.week && state.week.status === 'approved' ? ' Konten akan mengikuti slot rencana mingguan berikutnya.' : '';
+      var planNote = state.week && state.week.status === 'approved' ? ' Konten akan mengikuti slot rencana mingguan berikutnya bila masih ada.' : '';
       if (!confirm('Buat 1 konten baru sekarang? Perencana & editor akan memakai fokus yang sudah disimpan.' + planNote + dirtyNote)) return;
       try {
         await dispatch('plan.yml', { mode: mode, revision_of: '', note: '' });
@@ -761,10 +761,12 @@
     $('week-approve').addEventListener('click', async function () {
       if (state.busy) return;
       if (!state.week || !state.week.slots) { toast('Belum ada rencana mingguan.', true); return; }
-      if (!confirm('Setujui rencana mingguan ini? Tim perencana akan membuat konten sesuai rencana secara bertahap.')) return;
+      var sisa = state.week.slots.filter(function (s) { return s.status === 'pending'; }).length;
+      if (!sisa) { toast('Semua slot rencana ini sudah dibuat.', true); return; }
+      if (!confirm('Setujui rencana mingguan ini? ' + sisa + ' konten langsung dibuat sekarang (render massal), tidak menunggu jadwal harian.')) return;
       try {
         await webAction('approve_week');
-        toast('Rencana mingguan disetujui. Konten mulai dibuat sesuai rencana.');
+        toast('Rencana mingguan disetujui. ' + sisa + ' konten mulai dibuat sekaligus.');
         state.busy = true;
         setTimeout(function () { state.busy = false; refresh(); }, 10000);
         setTimeout(refresh, 22000);

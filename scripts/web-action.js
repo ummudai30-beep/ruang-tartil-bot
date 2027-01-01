@@ -98,10 +98,24 @@ async function main() {
     plan.status = 'approved';
     plan.approvedAt = now.toISOString();
     weekPlan.saveWeekPlan(plan);
-    console.log(`Rencana mingguan disetujui (${plan.slots.filter((s) => s.status === 'pending').length} slot menunggu diproduksi).`);
+    const pending = plan.slots.filter((s) => s.status === 'pending').length;
+    console.log(`Rencana mingguan disetujui: ${pending} slot akan dibuat sekaligus.`);
+    if (pending > 0) {
+      // Render massal: semua slot yang belum dibuat langsung dikerjakan sekarang,
+      // tidak menunggu jadwal otomatis harian.
+      workflows.push({
+        file: 'plan.yml',
+        inputs: {
+          mode: '',
+          revision_of: '',
+          note: '',
+          count: String(Math.min(pending, 60)),
+        },
+      });
+    }
     await telegram.notify(
-      '✅ Rencana mingguan disetujui. Tim perencana membuat konten sesuai rencana secara bertahap. ' +
-        'Tiap konten tetap menunggu keputusan akhir Anda di panel.'
+      `✅ Rencana mingguan disetujui. ${pending} konten rencana langsung dibuat sekarang (render massal). ` +
+        'Pratinjau menyusul di panel. Tiap konten tetap menunggu keputusan akhir Anda.'
     );
   } else if (action === 'reject_week') {
     const plan = weekPlan.loadWeekPlan();
