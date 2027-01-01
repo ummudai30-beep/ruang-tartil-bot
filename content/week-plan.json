@@ -1,0 +1,397 @@
+{
+  "createdAt": "2027-01-01T11:18:16.409Z",
+  "status": "draft",
+  "themes": [
+    "Fakta Singkat",
+    "Tajwid Dasar",
+    "Makhraj",
+    "Adab",
+    "Latihan",
+    "Waqaf",
+    "Mad",
+    "Tips",
+    "Motivasi",
+    "Huruf Hijaiyah",
+    "Ayat Pilihan"
+  ],
+  "slots": [
+    {
+      "id": "w-2027-01-01-1",
+      "date": "2027-01-01",
+      "time": "07:00",
+      "mode": "single",
+      "category": "Fakta Singkat",
+      "topik": "Keutamaan Membaca Al-Qur'an Sejak Dini",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-01-2",
+      "date": "2027-01-01",
+      "time": "10:00",
+      "mode": "carousel",
+      "category": "Tajwid Dasar",
+      "topik": "Mengenal Hukum Bacaan Nun Sukun",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-01-3",
+      "date": "2027-01-01",
+      "time": "13:00",
+      "mode": "single",
+      "category": "Branding",
+      "topik": "Belajar Tartil Menyenangkan di Ruang Tartil",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-01-4",
+      "date": "2027-01-01",
+      "time": "16:00",
+      "mode": "carousel",
+      "category": "Adab",
+      "topik": "Adab Berpakaian Rapih Saat Mengaji",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-01-5",
+      "date": "2027-01-01",
+      "time": "19:00",
+      "mode": "single",
+      "category": "Latihan",
+      "topik": "Latihan Singkat Membaca Huruf Sambung",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-01-6",
+      "date": "2027-01-01",
+      "time": "21:00",
+      "mode": "cerita",
+      "category": "Branding",
+      "topik": "Cerita Seru Belajar Bersama Guru Sabar",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-02-1",
+      "date": "2027-01-02",
+      "time": "07:00",
+      "mode": "cerita",
+      "category": "Mad",
+      "topik": "Panjang Pendek Bacaan Mad Tabi'i",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-02-2",
+      "date": "2027-01-02",
+      "time": "10:00",
+      "mode": "single",
+      "category": "Tips",
+      "topik": "Cara Mengatasi Anak Malas Mengaji",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-02-3",
+      "date": "2027-01-02",
+      "time": "13:00",
+      "mode": "carousel",
+      "category": "Branding",
+      "topik": "Kenapa Memilih Bimbingan Belajar Ruang Tartil",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-02-4",
+      "date": "2027-01-02",
+      "time": "16:00",
+      "mode": "single",
+      "category": "Huruf Hijaiyah",
+      "topik": "Tips Melafalkan Huruf Ba Dengan Benar",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-02-5",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "mode": "carousel",
+      "category": "Ayat Pilihan",
+      "topik": "Menghayati Ayat Pendek Penuh Makna",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-02-6",
+      "date": "2027-01-02",
+      "time": "21:00",
+      "mode": "single",
+      "category": "Branding",
+      "topik": "Daftar Sekarang Kelas Ngaji Anak",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-03-1",
+      "date": "2027-01-03",
+      "time": "07:00",
+      "mode": "single",
+      "category": "Tajwid Dasar",
+      "topik": "Memahami Hukum Bacaan Idgham Bighunnah",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-03-2",
+      "date": "2027-01-03",
+      "time": "10:00",
+      "mode": "cerita",
+      "category": "Makhraj",
+      "topik": "Kisah Asyik Menemukan Makhraj Huruf",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-03-3",
+      "date": "2027-01-03",
+      "time": "13:00",
+      "mode": "carousel",
+      "category": "Branding",
+      "topik": "Metode Interaktif Belajar Al-Qur'an Online",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-03-4",
+      "date": "2027-01-03",
+      "time": "16:00",
+      "mode": "single",
+      "category": "Latihan",
+      "topik": "Latihan Menjaga Panjang Pendek Bacaan",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-03-5",
+      "date": "2027-01-03",
+      "time": "19:00",
+      "mode": "carousel",
+      "category": "Waqaf",
+      "topik": "Tanda Waqaf Lazim Dan Artinya",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-03-6",
+      "date": "2027-01-03",
+      "time": "21:00",
+      "mode": "single",
+      "category": "Branding",
+      "topik": "Ruang Tartil Solusi Ngaji Anak",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-04-1",
+      "date": "2027-01-04",
+      "time": "07:00",
+      "mode": "single",
+      "category": "Tips",
+      "topik": "Tips Memilih Waktu Belajar Anak",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-04-2",
+      "date": "2027-01-04",
+      "time": "10:00",
+      "mode": "carousel",
+      "category": "Motivasi",
+      "topik": "Semangat Menghafal Al-Qur'an Setiap Hari",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-04-3",
+      "date": "2027-01-04",
+      "time": "13:00",
+      "mode": "cerita",
+      "category": "Branding",
+      "topik": "Pengalaman Seru Belajar di Ruang Tartil",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-04-4",
+      "date": "2027-01-04",
+      "time": "16:00",
+      "mode": "single",
+      "category": "Ayat Pilihan",
+      "topik": "Ayat Pilihan Tentang Kasih Sayang",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-04-5",
+      "date": "2027-01-04",
+      "time": "19:00",
+      "mode": "carousel",
+      "category": "Fakta Singkat",
+      "topik": "Fakta Unik Sejarah Penulisan Mushaf",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-04-6",
+      "date": "2027-01-04",
+      "time": "21:00",
+      "mode": "single",
+      "category": "Branding",
+      "topik": "Ayah Bunda Yuk Bimbing Anak Ngaji",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-05-1",
+      "date": "2027-01-05",
+      "time": "07:00",
+      "mode": "single",
+      "category": "Makhraj",
+      "topik": "Mengenal Tempat Keluar Huruf Lidah",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-05-2",
+      "date": "2027-01-05",
+      "time": "10:00",
+      "mode": "carousel",
+      "category": "Adab",
+      "topik": "Adab Mendengarkan Orang Membaca Al-Qur'an",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-05-3",
+      "date": "2027-01-05",
+      "time": "13:00",
+      "mode": "single",
+      "category": "Branding",
+      "topik": "Komunitas Belajar Al-Qur'an Ramah Anak",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-05-4",
+      "date": "2027-01-05",
+      "time": "16:00",
+      "mode": "cerita",
+      "category": "Waqaf",
+      "topik": "Kisah Berhenti Saat Membaca Ayat Panjang",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-05-5",
+      "date": "2027-01-05",
+      "time": "19:00",
+      "mode": "carousel",
+      "category": "Mad",
+      "topik": "Mengenal Jenis Mad Farqi Sederhana",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-05-6",
+      "date": "2027-01-05",
+      "time": "21:00",
+      "mode": "single",
+      "category": "Branding",
+      "topik": "Wadah Belajar Al-Qur'an Terbaik Anak",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-06-1",
+      "date": "2027-01-06",
+      "time": "07:00",
+      "mode": "single",
+      "category": "Motivasi",
+      "topik": "Pentingnya Istiqomah Dalam Membaca Al-Qur'an",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-06-2",
+      "date": "2027-01-06",
+      "time": "10:00",
+      "mode": "carousel",
+      "category": "Huruf Hijaiyah",
+      "topik": "Cara Menulis Huruf Hijaiyah Terpisah",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-06-3",
+      "date": "2027-01-06",
+      "time": "13:00",
+      "mode": "single",
+      "category": "Branding",
+      "topik": "Guru Berpengalaman Siap Membimbing Anak",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-06-4",
+      "date": "2027-01-06",
+      "time": "16:00",
+      "mode": "carousel",
+      "category": "Fakta Singkat",
+      "topik": "Fakta Menarik Tradisi Khatam Al-Qur'an",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-06-5",
+      "date": "2027-01-06",
+      "time": "19:00",
+      "mode": "cerita",
+      "category": "Tajwid Dasar",
+      "topik": "Kisah Sukses Anak Lancar Membaca",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-06-6",
+      "date": "2027-01-06",
+      "time": "21:00",
+      "mode": "single",
+      "category": "Branding",
+      "topik": "Mari Bergabung Bersama Keluarga Ruang Tartil",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-07-1",
+      "date": "2027-01-07",
+      "time": "07:00",
+      "mode": "single",
+      "category": "Adab",
+      "topik": "Adab Sebelum Memulai Membaca Al-Qur'an",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-07-2",
+      "date": "2027-01-07",
+      "time": "10:00",
+      "mode": "carousel",
+      "category": "Latihan",
+      "topik": "Latihan Lancar Membaca Tanpa Terbata",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-07-3",
+      "date": "2027-01-07",
+      "time": "13:00",
+      "mode": "single",
+      "category": "Branding",
+      "topik": "Bimbingan Intensif Privat Maupun Kelompok",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-07-4",
+      "date": "2027-01-07",
+      "time": "16:00",
+      "mode": "carousel",
+      "category": "Mad",
+      "topik": "Mengenal Panjang Bacaan Mad Wajib",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-07-5",
+      "date": "2027-01-07",
+      "time": "19:00",
+      "mode": "single",
+      "category": "Tips",
+      "topik": "Tips Menjaga Hafalan Al-Qur'an Anak",
+      "status": "pending"
+    },
+    {
+      "id": "w-2027-01-07-6",
+      "date": "2027-01-07",
+      "time": "21:00",
+      "mode": "cerita",
+      "category": "Branding",
+      "topik": "Cerita Inspiratif Alumni Ruang Tartil",
+      "status": "pending"
+    }
+  ]
+}
