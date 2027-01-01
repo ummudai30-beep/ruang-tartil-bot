@@ -414,7 +414,7 @@
     {
       "id": "c-20270101-0720-98q",
       "createdAt": "2027-01-01T00:20:17.437Z",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Tips",
@@ -441,10 +441,15 @@
         "feed": "public/posts/c-20270101-0720-98q.png",
         "story": "public/stories/c-20270101-0720-98q.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-01T00:21:26.005Z",
+        "story": "2027-01-01T00:21:26.005Z"
+      },
       "published": {},
       "photoCredit": "",
-      "renderedAt": "2027-01-01T00:20:49.590Z"
+      "renderedAt": "2027-01-01T00:20:49.590Z",
+      "approvedAt": "2027-01-01T00:21:26.005Z",
+      "publishNow": true
     }
   ]
 }
