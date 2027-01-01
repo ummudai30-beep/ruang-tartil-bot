@@ -31,7 +31,7 @@ Semua berjalan sendiri setiap hari: perencana otomatis membuat **6 konten per ha
 | `docs/` | Panel web: lihat antrean, atur fokus, setujui/revisi/tolak (GitHub Pages) |
 | `scripts/web-action.js` | Menjalankan aksi dari panel web (setujui, revisi, tolak, atur fokus, dll.) |
 | `scripts/cleanup-media.js` | Menghapus media Supabase yang dibatalkan atau lebih dari 7 hari |
-| `scripts/plan.js` | Menjalankan perencana + editor, menyimpan ke antrean |
+| `scripts/plan.js` | Menjalankan perencana + editor, menyimpan ke antrean (bisa banyak konten sekaligus lewat `COUNT`) |
 | `scripts/render.js` | Membuat bahan postingan untuk 1 konten sesuai mode |
 | `scripts/notify-review.js` | Mengirim pratinjau ke Telegram |
 | `scripts/publish-due.js` | Mengunggah feed/cerita yang sudah jatuh tempo |
@@ -46,8 +46,8 @@ Semua berjalan sendiri setiap hari: perencana otomatis membuat **6 konten per ha
 | Workflow | Kapan jalan | Tugas |
 | --- | --- | --- |
 | `0. Bot Telegram` | tiap 30 menit, aktif 24 jam | Giliran bot hidup ±5,5 jam; jadwal berikutnya menunggu di antrean lalu menyambung |
-| `1. Perencana & Editor` | 6x sehari: 05.00, 08.00, 11.00, 14.00, 17.00, 19.00 WIB | Membuat 1 ide baru tiap giliran (total 5 gambar + 1 video cerita, 2 di antaranya fokus branding), lalu meminta tim render |
-| `2. Tim Render (GitHub)` | dipicu oleh workflow 1 | Membuat gambar / slide / video + cerita, mengirim pratinjau |
+| `1. Perencana & Editor` | 6x sehari: 05.00, 08.00, 11.00, 14.00, 17.00, 19.00 WIB | Membuat 1 ide baru tiap giliran (total 5 gambar + 1 video cerita, 2 di antaranya fokus branding), lalu meminta tim render. Bisa juga membuat banyak konten sekaligus lewat input `count` (dipakai tombol render massal di panel web) |
+| `2. Tim Render (GitHub)` | dipicu oleh workflow 1 atau panel web | Membuat gambar / slide / video + cerita, mengirim pratinjau. Bisa merender banyak konten sekaligus (`item_ids`) dan berjalan kapan saja (24 jam) |
 | `3. Penjadwal Feed & Cerita` | tiap 15 menit | Mengunggah konten yang waktunya sudah tiba + membersihkan media Supabase |
 | `4. Aksi Web` | dipicu panel web | Menyetujui, menerbitkan, merevisi, menolak, mengulang, atau menyimpan fokus dari panel web |
 
@@ -119,7 +119,9 @@ Aktifkan sekali di GitHub: **Settings → Pages → Build and deployment → Sou
 - **Lihat rencana & proses**: daftar konten yang sedang dibuat/dirender, menunggu persetujuan, terjadwal, sudah terbit, dan gagal/dibatalkan. Tiap kartu menampilkan tema/kategori, gaya tulisan, tema slide carousel, mode, jadwal, caption, dan tautan media Supabase.
 - **Arahkan konten**: isi **Topik fokus** dan **Arahan / catatan diskusi** (mis. "untuk orang tua anak TK, nada hangat, tekankan contoh sehari-hari"). Perencana & editor AI memakai arahan itu; mode pustaka memilih item yang cocok dengan kata kunci fokus. Tersimpan di `content/settings.json` field `focus`.
 - **Diskusi saat revisi**: tombol **✏️ Revisi / beri arahan** mengirim catatan Anda ke editor (`REVISION_NOTE` di workflow perencana).
+- **Render Massal (bisa kapan saja)**: render berjalan 24 jam kapan saja; hanya penerbitan yang mengikuti jadwal. Di menu **Render Massal**, isi jumlah konten (1–60) atau tekan **Isi semua slot 1 minggu** untuk merender sebanyak slot feed kosong 7 hari ke depan dengan pola harian (5 gambar + 1 video cerita). Hasilnya masuk **Menunggu Persetujuan** (atau langsung **Terjadwal** bila persetujuan otomatis aktif).
 - **Kontrol**: Setujui & jadwalkan, Terbitkan sekarang, Revisi, Tolak/Batalkan (media Supabase ikut dihapus), Jadwalkan ulang konten gagal, ubah mode dan persetujuan otomatis, serta tombol **Buat 1 konten sekarang**.
+- **Tampilan sidebar**: menu samping membagi panel menjadi Ringkasan, Arahkan Konten, Render Massal, Menunggu Persetujuan, Terjadwal, Sudah Terbit, Gagal & Dibatalkan, dan Token. Di layar HP menu pindah ke atas.
 - **Token**: panel meminta fine-grained token GitHub (izin **Contents: Read and write** dan **Actions: Read and write** untuk repo ini). Token hanya disimpan di browser (localStorage), tidak masuk repo. Tanpa token, panel hanya bisa melihat.
 - Semua tombol memicu workflow GitHub (`4. Aksi Web`, `1. Perencana & Editor`, atau `3. Penjadwal`), jadi proses tetap berjalan di GitHub Actions. Halaman menyegarkan data otomatis tiap 30 detik.
 

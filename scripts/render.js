@@ -194,10 +194,7 @@ async function renderPhotoCarousel(item, config) {
   return { mode: 'carousel', feed: slides[0], carousel: slides, story: toRel(storyAbs) };
 }
 
-async function main() {
-  const itemId = (process.env.ITEM_ID || process.argv[2] || '').trim();
-  if (!itemId) throw new Error('ITEM_ID kosong.');
-
+async function renderOne(itemId) {
   const posts = loadPosts();
   const queue = loadQueue();
   const item = queue.items.find((i) => i.id === itemId);
@@ -269,6 +266,29 @@ async function main() {
 
   saveQueue(queue);
   console.log(`Selesai render ${itemId}`);
+}
+
+// Render bisa menerima satu ID atau beberapa ID dipisah koma (render massal
+// untuk beberapa hari ke depan). Satu konten gagal tidak menghentikan yang lain.
+async function main() {
+  const raw = (process.env.ITEM_IDS || process.env.ITEM_ID || process.argv[2] || '').trim();
+  const ids = [...new Set(raw.split(',').map((s) => s.trim()).filter(Boolean))];
+  if (!ids.length) throw new Error('ITEM_ID kosong.');
+  if (ids.length > 1) console.log(`Render massal: ${ids.length} konten`);
+
+  const failed = [];
+  for (const id of ids) {
+    try {
+      await renderOne(id);
+    } catch (err) {
+      console.error(`GAGAL render ${id}: ${err.message}`);
+      failed.push(id);
+    }
+  }
+  if (failed.length) {
+    if (failed.length === ids.length) throw new Error(`Semua render gagal: ${failed.join(', ')}`);
+    console.log(`Render selesai sebagian (${ids.length - failed.length}/${ids.length}). Gagal: ${failed.join(', ')}`);
+  }
 }
 
 main().catch((err) => {

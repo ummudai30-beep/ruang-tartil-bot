@@ -4,8 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       item_id:
-        description: "ID konten di content/queue.json"
-        required: true
+        description: "ID konten di content/queue.json (boleh kosong bila item_ids diisi)"
+        required: false
+        default: ""
+        type: string
+      item_ids:
+        description: "Beberapa ID konten dipisah koma untuk render massal (mis. c-1,c-2)"
+        required: false
+        default: ""
         type: string
       voices:
         description: "Contoh suara Gemini (pisahkan koma, mis. Charon,Puck,Iapetus,Kore). Kosongkan untuk render biasa."
@@ -59,6 +65,7 @@ jobs:
       - name: Buat bahan postingan (gambar / carousel / video)
         env:
           ITEM_ID: ${{ inputs.item_id }}
+          ITEM_IDS: ${{ inputs.item_ids || inputs.item_id }}
           # Narasi mode cerita: Gemini TTS pakai kunci Gemini yang sama dengan Tim AI.
           # Kunci dari bot tersimpan terenkripsi dengan TELEGRAM_BOT_TOKEN.
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -82,6 +89,7 @@ jobs:
         env:
           VOICES: ${{ inputs.voices }}
           ITEM_ID: ${{ inputs.item_id }}
+          ITEM_IDS: ${{ inputs.item_ids || inputs.item_id }}
         run: |
           git config user.name "ruang-tartil-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -91,6 +99,8 @@ jobs:
           else
             if [ -n "$VOICES" ]; then
               git commit -m "contoh suara: $VOICES"
+            elif [ "$(printf '%s' "$ITEM_IDS" | tr -cd ',' | wc -c)" -gt 0 ]; then
+              git commit -m "render massal: $ITEM_IDS"
             else
               git commit -m "render: $ITEM_ID"
             fi
@@ -103,8 +113,14 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ITEM_ID: ${{ inputs.item_id }}
-        run: node scripts/notify-review.js
+          ITEM_IDS: ${{ inputs.item_ids || inputs.item_id }}
+        run: |
+          IFS=',' read -ra IDS <<< "$ITEM_IDS"
+          for id in "${IDS[@]}"; do
+            id="$(printf '%s' "$id" | tr -d '[:space:]')"
+            [ -z "$id" ] && continue
+            ITEM_ID="$id" node scripts/notify-review.js || echo "Lewati pratinjau $id"
+          done
 
       - name: Kabari Telegram bila gagal
         if: failure()
@@ -113,5 +129,5 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WORKFLOW_NAME: ${{ github.workflow }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          JOB_NOTE: "Tim render gagal membuat bahan untuk konten ${{ inputs.item_id }}."
+          JOB_NOTE: "Tim render gagal membuat bahan untuk konten ${{ inputs.item_ids || inputs.item_id }}."
         run: node scripts/notify-failure.js

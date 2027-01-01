@@ -28,7 +28,18 @@
   };
   var DEFAULT_SLOTS = [420, 600, 780, 960, 1140, 1260];
 
-  var state = { queue: { items: [] }, settings: {}, busy: false };
+  var VIEWS = {
+    ringkasan: ['Ringkasan', 'Gambaran cepat antrean konten dan jadwal.'],
+    arahan: ['Arahkan Konten', 'Tentukan topik dan arahan untuk konten berikutnya.'],
+    render: ['Render Massal', 'Render postingan kapan saja untuk beberapa hari ke depan.'],
+    review: ['Menunggu Persetujuan', 'Konten yang sedang dibuat atau siap disetujui.'],
+    scheduled: ['Terjadwal', 'Konten yang sudah masuk jadwal terbit.'],
+    published: ['Sudah Terbit', 'Postingan yang sudah tayang.'],
+    other: ['Gagal & Dibatalkan', 'Konten yang gagal terbit atau dibatalkan.'],
+    token: ['Token GitHub', 'Atur izin kontrol panel di browser ini.'],
+  };
+
+  var state = { queue: { items: [] }, settings: {}, busy: false, batchTouched: false };
 
   function $(id) { return document.getElementById(id); }
   function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
@@ -282,9 +293,69 @@
       html += '<div class="brief-box"><b>🎯 Fokus konten berikutnya:</b> ' +
         esc([focus.topik ? 'Topik: ' + focus.topik : '', focus.arahan ? 'Arahan: ' + focus.arahan : ''].filter(Boolean).join(' · ')) + '</div>';
     } else {
-      html += '<div class="meta">Belum ada fokus khusus. Isi bagian "Arahkan konten berikutnya" bila ingin mengarahkan topik/isi.</div>';
+      html += '<div class="meta">Belum ada fokus khusus. Isi bagian "Arahkan Konten" bila ingin mengarahkan topik/isi.</div>';
     }
     $('plan-info').innerHTML = html;
+    if ($('render-slots')) {
+      $('render-slots').innerHTML = nextSlots(settings, 12).map(function (t) {
+        return '<span class="slot">📸 ' + esc(fmtWib(t)) + '</span>';
+      }).join('');
+    }
+    renderBatchInfo();
+  }
+
+  // Hitung slot feed 7 hari ke depan dan berapa yang masih kosong.
+  function weekCapacity() {
+    var settings = state.settings || {};
+    var items = state.queue.items || [];
+    var slots = (settings.schedule && Array.isArray(settings.schedule.feedSlots) && settings.schedule.feedSlots.length)
+      ? settings.schedule.feedSlots : DEFAULT_SLOTS;
+    var now = Date.now();
+    var wib = new Date(now + 7 * 3600 * 1000);
+    wib.setUTCHours(0, 0, 0, 0);
+    var midnight = wib.getTime() - 7 * 3600 * 1000;
+    var total = 0;
+    for (var d = 0; d < 7; d++) {
+      for (var i = 0; i < slots.length; i++) {
+        if (midnight + d * 86400000 + slots[i] * 60000 > now) total++;
+      }
+    }
+    var end = now + 7 * 86400000;
+    var scheduled = items.filter(function (it) {
+      if (it.status !== 'scheduled' || !it.schedule || !it.schedule.feed) return false;
+      var t = new Date(it.schedule.feed).getTime();
+      return t >= now && t <= end;
+    }).length;
+    var review = items.filter(function (it) { return it.status === 'review'; }).length;
+    var used = Math.min(total, scheduled + review);
+    return { total: total, scheduled: scheduled, review: review, free: Math.max(0, total - used) };
+  }
+
+  function renderBatchInfo() {
+    var el = $('batch-info');
+    if (!el) return;
+    var c = weekCapacity();
+    el.innerHTML =
+      '<div class="batch-stat"><div class="label">Slot feed 7 hari</div><div class="value">' + c.total + '</div></div>' +
+      '<div class="batch-stat"><div class="label">Sudah terjadwal</div><div class="value">' + c.scheduled + '</div></div>' +
+      '<div class="batch-stat"><div class="label">Menunggu persetujuan</div><div class="value">' + c.review + '</div></div>' +
+      '<div class="batch-stat free"><div class="label">Slot masih kosong</div><div class="value">' + c.free + '</div></div>';
+    var input = $('batch-count');
+    if (input && !state.batchTouched) {
+      input.value = c.free > 0 ? Math.min(c.free, 60) : 1;
+    }
+  }
+
+  async function runBatch(count, pattern, note) {
+    if (!getToken()) throw new Error('Simpan token GitHub dulu untuk mengirim perintah.');
+    var n = Math.max(1, Math.min(60, parseInt(count, 10) || 1));
+    if (n > 60) n = 60;
+    await dispatch('plan.yml', {
+      mode: pattern === 'auto' ? '' : pattern,
+      revision_of: '',
+      note: note || '',
+      count: String(n),
+    });
   }
 
   function fillFocusForm() {
@@ -309,10 +380,10 @@
       .sort(function (a, b) { return new Date(b.createdAt || 0) - new Date(a.createdAt || 0); })
       .slice(0, 15);
 
-    $('count-review').textContent = review.length + ' konten';
-    $('count-scheduled').textContent = scheduled.length + ' konten';
-    $('count-published').textContent = (state.queue.items || []).filter(function (i) { return i.status === 'published'; }).length + ' konten';
-    $('count-other').textContent = other.length + ' konten';
+    $('count-review').textContent = review.length;
+    $('count-scheduled').textContent = scheduled.length;
+    $('count-published').textContent = (state.queue.items || []).filter(function (i) { return i.status === 'published'; }).length;
+    $('count-other').textContent = other.length;
 
     fillList('list-review', review, 'Tidak ada konten yang sedang diproses atau menunggu persetujuan.');
     fillList('list-scheduled', scheduled, 'Belum ada konten terjadwal.');
@@ -347,6 +418,22 @@
       ? 'Token tersimpan di browser ini. Tombol kontrol aktif.'
       : 'Belum ada token: panel dalam mode lihat saja.';
     $('token-toggle').hidden = false;
+    if ($('side-token')) {
+      $('side-token').textContent = has ? 'Kontrol aktif' : 'Mode lihat saja';
+    }
+  }
+
+  function showView(name) {
+    if (!VIEWS[name]) name = 'ringkasan';
+    var views = document.querySelectorAll('.view');
+    for (var i = 0; i < views.length; i++) views[i].hidden = views[i].getAttribute('data-view') !== name;
+    var navs = document.querySelectorAll('[data-nav]');
+    for (var j = 0; j < navs.length; j++) {
+      navs[j].classList.toggle('active', navs[j].getAttribute('data-nav') === name && navs[j].classList.contains('nav-item'));
+    }
+    $('page-title').textContent = VIEWS[name][0];
+    $('page-sub').textContent = VIEWS[name][1];
+    if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
   }
 
   async function handleAction(action, itemId) {
@@ -384,6 +471,49 @@
   function bind() {
     $('refresh').addEventListener('click', function () {
       if (!state.busy) refresh();
+    });
+
+    document.querySelectorAll('[data-nav]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        showView(el.getAttribute('data-nav'));
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      showView(location.hash.replace('#', ''));
+    });
+
+    if ($('batch-count')) {
+      $('batch-count').addEventListener('input', function () { state.batchTouched = true; });
+    }
+    $('batch-run').addEventListener('click', async function () {
+      if (state.busy) return;
+      var n = parseInt($('batch-count').value, 10) || 1;
+      n = Math.max(1, Math.min(60, n));
+      var pattern = $('batch-pattern').value;
+      if (!confirm('Render ' + n + ' konten sekarang? Konten akan masuk daftar Menunggu Persetujuan (atau langsung terjadwal bila persetujuan otomatis aktif).')) return;
+      try {
+        await runBatch(n, pattern, $('batch-note').value.trim());
+        toast('Permintaan render ' + n + ' konten dikirim. Konten muncul bertahap dalam beberapa menit.');
+        state.busy = true;
+        setTimeout(function () { state.busy = false; refresh(); }, 20000);
+        setTimeout(refresh, 45000);
+        setTimeout(refresh, 90000);
+      } catch (err) { toast(err.message, true); }
+    });
+    $('batch-week').addEventListener('click', async function () {
+      if (state.busy) return;
+      var c = weekCapacity();
+      if (!c.free) { toast('Semua slot 7 hari ke depan sudah terisi (terjadwal + menunggu persetujuan).', true); return; }
+      var n = Math.min(c.free, 60);
+      if (!confirm('Isi semua slot kosong 1 minggu ke depan: render ' + n + ' konten sekarang?')) return;
+      try {
+        await runBatch(n, 'auto', $('batch-note').value.trim());
+        toast('Permintaan render ' + n + ' konten dikirim. Proses berjalan di GitHub Actions.');
+        state.busy = true;
+        setTimeout(function () { state.busy = false; refresh(); }, 20000);
+        setTimeout(refresh, 45000);
+        setTimeout(refresh, 90000);
+      } catch (err) { toast(err.message, true); }
     });
 
     $('token-toggle').addEventListener('click', function () {
@@ -448,6 +578,7 @@
 
   bind();
   showTokenState();
+  showView(location.hash.replace('#', '') || 'ringkasan');
   refresh();
   setInterval(function () {
     if (!document.hidden && !state.busy) refresh();

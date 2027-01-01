@@ -76,11 +76,19 @@ async function main() {
     settingsChanged = true;
     console.log('Pengaturan disimpan.');
   } else if (action === 'plan') {
+    const countRaw = parseInt(payload.count, 10);
+    const count = Number.isInteger(countRaw) && countRaw > 0 ? Math.min(countRaw, 60) : 1;
+    const mode = payload.autoMode ? '' : normalizeMode(payload.mode || settings.mode);
     workflows.push({
       file: 'plan.yml',
-      inputs: { mode: normalizeMode(payload.mode || settings.mode), revision_of: '', note: tidy(payload.note, 400) },
+      inputs: {
+        mode,
+        revision_of: '',
+        note: tidy(payload.note, 400),
+        count: String(count),
+      },
     });
-    console.log('Permintaan konten baru diteruskan ke tim perencana.');
+    console.log(`Permintaan ${count} konten baru diteruskan ke tim perencana.`);
   } else if (action === 'approve') {
     if (!item) throw new Error('ID konten kosong.');
     if (item.status !== 'review') throw new Error(`Status sekarang: ${item.status}. Hanya konten menunggu persetujuan yang bisa disetujui.`);

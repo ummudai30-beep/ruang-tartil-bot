@@ -7,111 +7,212 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-in">
-      <div>
-        <h1>Panel Konten Ruang Tartil</h1>
-        <p class="sub">Semua proses tetap berjalan di GitHub Actions. Panel ini hanya untuk mengatur, memantau, dan mengarahkan konten.</p>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">RT</div>
+        <div>
+          <div class="brand-name">Ruang Tartil</div>
+          <div class="brand-sub">Panel Konten</div>
+        </div>
       </div>
-      <div class="top-actions">
-        <span id="sync" class="sync">memuat...</span>
-        <button id="refresh" class="btn ghost" type="button">Muat ulang</button>
+
+      <nav class="nav" aria-label="Menu panel">
+        <div class="nav-group">Utama</div>
+        <button class="nav-item active" type="button" data-nav="ringkasan"><span class="ico">◧</span><span>Ringkasan</span></button>
+        <button class="nav-item" type="button" data-nav="arahan"><span class="ico">◎</span><span>Arahkan Konten</span></button>
+        <button class="nav-item" type="button" data-nav="render"><span class="ico">⚡</span><span>Render Massal</span></button>
+
+        <div class="nav-group">Antrean Konten</div>
+        <button class="nav-item" type="button" data-nav="review"><span class="ico">✎</span><span>Menunggu Persetujuan</span><span class="pill" id="count-review">0</span></button>
+        <button class="nav-item" type="button" data-nav="scheduled"><span class="ico">◷</span><span>Terjadwal</span><span class="pill" id="count-scheduled">0</span></button>
+        <button class="nav-item" type="button" data-nav="published"><span class="ico">✓</span><span>Sudah Terbit</span><span class="pill ok" id="count-published">0</span></button>
+        <button class="nav-item" type="button" data-nav="other"><span class="ico">!</span><span>Gagal &amp; Dibatalkan</span><span class="pill bad" id="count-other">0</span></button>
+      </nav>
+
+      <div class="side-foot">
+        <div class="side-token" id="side-token">Mode lihat saja</div>
+        <div class="side-actions">
+          <button id="refresh" class="btn ghost small" type="button">Muat ulang</button>
+          <button class="btn ghost small" type="button" data-nav="token">Token</button>
+        </div>
       </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Ringkasan</h1>
+          <p class="sub" id="page-sub">Semua proses tetap berjalan di GitHub Actions. Panel ini untuk mengatur, memantau, dan mengarahkan konten.</p>
+        </div>
+        <div class="top-actions">
+          <span id="sync" class="sync">memuat...</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Ringkasan -->
+        <section class="view" data-view="ringkasan">
+          <div id="summary" class="grid-4"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Rencana otomatis &amp; tema</h2>
+              <span class="badge">jadwal harian</span>
+            </div>
+            <p class="muted">Jadwal harian: 5 konten gambar (single/carousel bergantian) + 1 video cerita, 2 di antaranya fokus branding. Tema (kategori) dan gaya tulisan tiap konten baru terlihat di kartu konten.</p>
+            <div id="plan-info"></div>
+            <div class="row quick-row">
+              <button class="btn small" type="button" data-nav="render">⚡ Render untuk 1 minggu ke depan</button>
+              <button class="btn small ghost" type="button" data-nav="arahan">◎ Atur arah konten</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Arahkan konten -->
+        <section class="view" data-view="arahan" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Arahkan konten berikutnya</h2>
+              <span class="badge">diskusi &amp; fokus</span>
+            </div>
+            <p class="muted">Tulis topik dan arahan sendiri. Perencana &amp; editor AI (atau pemilih pustaka) akan mengikuti arahan ini, bukan hanya olah pikir AI. Arahan ini juga menjadi bahan diskusi saat menekan <b>Revisi</b>.</p>
+            <div class="form-grid">
+              <label>Mode postingan
+                <select id="f-mode">
+                  <option value="single">Single — 1 gambar feed + cerita</option>
+                  <option value="carousel">Carousel — beberapa slide</option>
+                  <option value="motion">Motion — video pendek tanpa suara</option>
+                  <option value="cerita">Cerita — video bernarasi suara</option>
+                </select>
+              </label>
+              <label class="check-line">
+                <input id="f-auto" type="checkbox"> Persetujuan otomatis (langsung jadwalkan setelah render)
+              </label>
+              <label class="full">Topik fokus <span class="muted">(mis. "hukum nun sukun", "adab membaca Al-Qur'an")</span>
+                <input id="f-topik" type="text" maxlength="120" placeholder="Tulis topik yang ingin dibahas">
+              </label>
+              <label class="full">Arahan / catatan diskusi
+                <textarea id="f-arahan" rows="3" maxlength="800" placeholder="Mis. untuk orang tua anak TK, nada hangat, tekankan contoh sehari-hari, hindari istilah rumit..."></textarea>
+              </label>
+              <label class="check-line full">
+                <input id="f-aktif" type="checkbox"> Pakai fokus ini untuk konten berikutnya
+              </label>
+            </div>
+            <div class="row">
+              <button id="save-settings" class="btn" type="button">Simpan pengaturan &amp; fokus</button>
+              <button id="create-now" class="btn accent" type="button">Buat 1 konten sekarang</button>
+            </div>
+            <p class="muted">Tombol "Buat 1 konten sekarang" memakai mode di atas. Untuk membuat banyak sekaligus, buka <b>Render Massal</b>.</p>
+          </div>
+        </section>
+
+        <!-- Render massal -->
+        <section class="view" data-view="render" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Render postingan ke depan</h2>
+              <span class="badge ok">bisa kapan saja</span>
+            </div>
+            <p class="muted">Render berjalan 24 jam kapan saja; hanya penerbitan yang mengikuti jadwal. Konten hasil render masuk <b>Menunggu Persetujuan</b>, atau langsung <b>Terjadwal</b> bila persetujuan otomatis aktif. Anda bisa merender untuk 1 minggu ke depan atau sebanyak yang Anda mau.</p>
+            <div id="batch-info" class="batch-info"></div>
+            <div class="form-grid">
+              <label>Jumlah konten yang mau dirender
+                <input id="batch-count" type="number" min="1" max="60" value="6">
+              </label>
+              <label>Pola konten
+                <select id="batch-pattern">
+                  <option value="auto">Otomatis — 5 gambar + 1 video per hari</option>
+                  <option value="single">Single (gambar)</option>
+                  <option value="carousel">Carousel</option>
+                  <option value="motion">Motion (video pendek)</option>
+                  <option value="cerita">Cerita (video bernarasi)</option>
+                </select>
+              </label>
+              <label class="full">Catatan tambahan untuk batch ini <span class="muted">(opsional)</span>
+                <input id="batch-note" type="text" maxlength="400" placeholder="Mis. fokus minggu ini: adab membaca Al-Qur'an">
+              </label>
+            </div>
+            <div class="row">
+              <button id="batch-run" class="btn accent" type="button">⚡ Render sekarang</button>
+              <button id="batch-week" class="btn" type="button">Isi semua slot 1 minggu</button>
+            </div>
+            <p class="muted">Tombol "Isi semua slot 1 minggu" menghitung slot feed kosong 7 hari ke depan, lalu merender sebanyak slot itu. Proses berjalan di GitHub Actions; tiap konten muncul di daftar dalam beberapa menit.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Slot feed mendatang</h2></div>
+            <p class="muted">Jam feed mengikuti pengaturan jadwal. Konten yang disetujui akan mengisi slot kosong berikutnya.</p>
+            <div id="render-slots" class="plan-slots"></div>
+          </div>
+        </section>
+
+        <!-- Menunggu persetujuan -->
+        <section class="view" data-view="review" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Sedang diproses &amp; menunggu persetujuan</h2>
+              <span class="badge">antrean</span>
+            </div>
+            <p class="muted">Konten yang baru dirender atau sedang dibuat tampil di sini. Setujui untuk menjadwalkan, revisi untuk memberi arahan, atau tolak untuk membatalkan.</p>
+            <div id="list-review" class="cards"></div>
+          </div>
+        </section>
+
+        <!-- Terjadwal -->
+        <section class="view" data-view="scheduled" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Terjadwal</h2>
+              <span class="badge">siap terbit</span>
+            </div>
+            <p class="muted">Konten yang sudah masuk jadwal. Penjadwal di GitHub menerbitkan sesuai jamnya.</p>
+            <div id="list-scheduled" class="cards"></div>
+          </div>
+        </section>
+
+        <!-- Sudah terbit -->
+        <section class="view" data-view="published" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Sudah terbit</h2>
+              <span class="badge ok">tayang</span>
+            </div>
+            <p class="muted">Media di Supabase disimpan maksimal 7 hari setelah terbit. Tautan di bawah otomatis hilang setelah dibersihkan.</p>
+            <div id="list-published" class="cards"></div>
+          </div>
+        </section>
+
+        <!-- Gagal & dibatalkan -->
+        <section class="view" data-view="other" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2>Gagal &amp; dibatalkan</h2>
+              <span class="badge bad">perlu dicek</span>
+            </div>
+            <p class="muted">Konten yang gagal terbit atau dibatalkan. Konten gagal bisa dijadwalkan ulang setelah masalahnya diperbaiki.</p>
+            <div id="list-other" class="cards"></div>
+          </div>
+        </section>
+
+        <!-- Token -->
+        <section class="view" data-view="token" hidden>
+          <div id="token-card" class="card">
+            <div class="card-head">
+              <h2>Token GitHub (untuk kontrol)</h2>
+              <button id="token-toggle" class="btn ghost small" type="button">Ubah token</button>
+            </div>
+            <p class="muted">Tanpa token, panel hanya bisa melihat data. Untuk menyetujui, menolak, merevisi, atau mengubah fokus, simpan <b>fine-grained token</b> GitHub yang punya izin <b>Contents: Read and write</b> dan <b>Actions: Read and write</b> untuk repo ini. Token disimpan di browser ini saja, tidak pernah masuk ke repo.</p>
+            <div id="token-form" class="row">
+              <input id="token-input" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+              <button id="token-save" class="btn" type="button">Simpan token</button>
+              <button id="token-clear" class="btn ghost" type="button">Hapus token</button>
+            </div>
+            <p id="token-status" class="muted"></p>
+          </div>
+        </section>
+      </main>
     </div>
-  </header>
-
-  <main class="wrap">
-    <section id="token-card" class="card">
-      <div class="card-head">
-        <h2>Token GitHub (untuk kontrol)</h2>
-        <button id="token-toggle" class="btn ghost small" type="button">Ubah token</button>
-      </div>
-      <p class="muted">Tanpa token, panel hanya bisa melihat data. Untuk menyetujui, menolak, merevisi, atau mengubah fokus, simpan <b>fine-grained token</b> GitHub yang punya izin <b>Contents: Read and write</b> dan <b>Actions: Read and write</b> untuk repo ini. Token disimpan di browser ini saja, tidak pernah masuk ke repo.</p>
-      <div id="token-form" class="row">
-        <input id="token-input" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
-        <button id="token-save" class="btn" type="button">Simpan token</button>
-        <button id="token-clear" class="btn ghost" type="button">Hapus token</button>
-      </div>
-      <p id="token-status" class="muted"></p>
-    </section>
-
-    <section id="summary" class="grid-4"></section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Arahkan konten berikutnya</h2>
-        <span class="badge">diskusi &amp; fokus</span>
-      </div>
-      <p class="muted">Tulis topik dan arahan sendiri. Perencana &amp; editor AI (atau pemilih pustaka) akan mengikuti arahan ini, bukan hanya olah pikir AI. Arahan ini juga menjadi bahan diskusi saat menekan <b>Revisi</b>.</p>
-      <div class="form-grid">
-        <label>Mode postingan
-          <select id="f-mode">
-            <option value="single">Single — 1 gambar feed + cerita</option>
-            <option value="carousel">Carousel — beberapa slide</option>
-            <option value="motion">Motion — video pendek tanpa suara</option>
-            <option value="cerita">Cerita — video bernarasi suara</option>
-          </select>
-        </label>
-        <label class="check-line">
-          <input id="f-auto" type="checkbox"> Persetujuan otomatis (langsung jadwalkan setelah render)
-        </label>
-        <label class="full">Topik fokus <span class="muted">(mis. "hukum nun sukun", "adab membaca Al-Qur'an")</span>
-          <input id="f-topik" type="text" maxlength="120" placeholder="Tulis topik yang ingin dibahas">
-        </label>
-        <label class="full">Arahan / catatan diskusi
-          <textarea id="f-arahan" rows="3" maxlength="800" placeholder="Mis. untuk orang tua anak TK, nada hangat, tekankan contoh sehari-hari, hindari istilah rumit..."></textarea>
-        </label>
-        <label class="check-line full">
-          <input id="f-aktif" type="checkbox"> Pakai fokus ini untuk konten berikutnya
-        </label>
-      </div>
-      <div class="row">
-        <button id="save-settings" class="btn" type="button">Simpan pengaturan &amp; fokus</button>
-        <button id="create-now" class="btn accent" type="button">Buat 1 konten sekarang</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Rencana otomatis &amp; tema</h2>
-      </div>
-      <p class="muted">Jadwal harian: 5 konten gambar (single/carousel bergantian) + 1 video cerita, 2 di antaranya fokus branding. Tema (kategori) dan gaya tulisan tiap konten baru terlihat di kartu di bawah.</p>
-      <div id="plan-info"></div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Sedang diproses &amp; menunggu persetujuan</h2>
-        <span id="count-review" class="badge"></span>
-      </div>
-      <div id="list-review" class="cards"></div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Terjadwal</h2>
-        <span id="count-scheduled" class="badge"></span>
-      </div>
-      <div id="list-scheduled" class="cards"></div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Sudah terbit</h2>
-        <span id="count-published" class="badge"></span>
-      </div>
-      <p class="muted">Media di Supabase disimpan maksimal 7 hari setelah terbit. Tautan di bawah otomatis hilang setelah dibersihkan.</p>
-      <div id="list-published" class="cards"></div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Gagal &amp; dibatalkan</h2>
-        <span id="count-other" class="badge"></span>
-      </div>
-      <div id="list-other" class="cards"></div>
-    </section>
-  </main>
+  </div>
 
   <div id="toast" class="toast" hidden></div>
   <script src="app.js"></script>

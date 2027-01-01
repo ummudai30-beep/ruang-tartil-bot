@@ -22,6 +22,10 @@ on:
         description: "Catatan/arahan revisi dari panel web (opsional)"
         type: string
         default: ""
+      count:
+        description: "Jumlah konten yang dibuat sekaligus (1–60, kosongkan = 1)"
+        type: string
+        default: "1"
 
 permissions:
   contents: write
@@ -59,6 +63,7 @@ jobs:
           REVISION_OF: ${{ inputs.revision_of }}
           MODE: ${{ inputs.mode }}
           REVISION_NOTE: ${{ inputs.note }}
+          COUNT: ${{ inputs.count }}
         run: node scripts/plan.js
 
       - name: Simpan konten ke repo
@@ -79,8 +84,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ITEM_ID="$(node -p "require('./meta.json').itemId")"
-          gh workflow run render.yml --ref "${{ github.ref_name }}" -f item_id="$ITEM_ID"
+          ITEM_IDS="$(node -p "(require('./meta.json').itemIds || [require('./meta.json').itemId]).join(',')")"
+          echo "Render untuk: $ITEM_IDS"
+          gh workflow run render.yml --ref "${{ github.ref_name }}" -f item_ids="$ITEM_IDS"
 
       - name: Kabari Telegram bila gagal
         if: failure()
