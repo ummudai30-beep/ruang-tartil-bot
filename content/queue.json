@@ -1408,7 +1408,7 @@
       "storagePaths": [],
       "mediaDeletedAt": "2027-01-01T13:38:07.830Z",
       "mediaDeletedReason": "dibatalkan",
-      "note": "Sedang direvisi editor"
+      "note": "Direvisi menjadi c-20270101-2038-ag8"
     },
     {
       "id": "c-20270101-1907-z3b",
@@ -3651,6 +3651,44 @@
         "items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-5-penutup.png",
         "items/c-20270101-2036-x3q/stories/c-20270101-2036-x3q.png"
       ]
+    },
+    {
+      "id": "c-20270101-2038-ag8",
+      "createdAt": "2027-01-01T13:38:41.581Z",
+      "planFor": "2027-01-03",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Mad",
+      "style": "mitos",
+      "title": "Panjang Bacaan Mad Tabi'i",
+      "points": [
+        "Banyak yang keliru mengira mad tabi'i boleh dibaca sepanjang suka hati.",
+        "Padahal, mad tabi'i wajib dibaca konsisten dua harakat atau satu alif.",
+        "Di Ruang Tartil, anak dibimbing mengukur panjang bacaan dengan tepat."
+      ],
+      "caption": "Banyak yang mengira panjang mad tabi'i bebas asal enak didengar, padahal ada aturannya, lho. Yuk, latih buah hati membaca Al-Qur'an dengan benar bersama kelas tartil online untuk anak TK–SMP di Ruang Tartil. Bagaimana bacaan mad tabi'i si kecil di rumah sudah pas belum?",
+      "hashtags": [
+        "#RuangTartil",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline",
+        "#AnakNgaji"
+      ],
+      "storyText": "Yuk, pastikan anak membaca mad tabi'i dengan panjang dua harakat yang pas.",
+      "storyLines": [
+        "Banyak yang mengira mad tabi'i boleh dibaca sesuka hati.",
+        "Padahal aturannya harus dibaca tepat dua harakat.",
+        "Kalau kepanjangan atau kurang, iramanya jadi kurang pas.",
+        "Guru sabar kami siap membimbing anak melatihnya.",
+        "Yuk, ajak buah hati bergabung di Ruang Tartil!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270101-1906-zdg"
     }
   ]
 }
