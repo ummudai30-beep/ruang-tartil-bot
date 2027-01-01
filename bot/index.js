@@ -122,12 +122,62 @@ function cleanWhatsapp(raw) {
 
 const isOwner = (chatId) => !OWNER || String(chatId) === OWNER;
 
+// Versi dasar antrean yang dibaca bot, dipakai untuk menggabung perubahan
+// dengan versi repo terbaru saat menyimpan (lihat lib/github.js).
+const queueBase = new WeakMap();
+
 async function loadQueue() {
-  return (await gh.getJsonFile('content/queue.json')).json;
+  const json = (await gh.getJsonFile('content/queue.json')).json;
+  if (json && typeof json === 'object') {
+    queueBase.set(json, JSON.parse(JSON.stringify(json)));
+  }
+  return json;
 }
 
 async function saveQueue(queue, message) {
-  await gh.putJsonFile('content/queue.json', queue, message);
+  const base = queueBase.get(queue);
+  try {
+    if (base === undefined) {
+      // Antrean tidak dibaca lewat loadQueue: pakai cara lama tanpa gabung.
+      await gh.putJsonFile('content/queue.json', queue, message);
+      return;
+    }
+    const merged = await gh.putMergedJsonFile('content/queue.json', base, queue, message);
+    // Simpan hasil gabungan sebagai dasar bila objek yang sama disimpan lagi.
+    if (merged && typeof merged === 'object') {
+      commitMerged(queue, merged);
+      queueBase.set(queue, JSON.parse(JSON.stringify(queue)));
+    }
+  } catch (err) {
+    await backupQueue(queue, message, err);
+    throw new Error(`Antrean gagal disimpan ke repo (${err.message}). Cadangan antrean sudah dikirim ke chat pemilik.`);
+  }
+}
+
+// Salin isi hasil gabungan ke objek antrean di memori supaya pemanggil melihat data terbaru.
+function commitMerged(target, merged) {
+  for (const k of Object.keys(target)) {
+    if (!(k in merged)) delete target[k];
+  }
+  Object.assign(target, merged);
+}
+
+// Bila penyimpanan gagal, kirim antrean sebagai berkas ke chat pemilik supaya
+// konten tidak hilang.
+async function backupQueue(queue, message) {
+  const chatId = OWNER || telegram.CHAT_ID();
+  if (!chatId) return;
+  try {
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    await telegram.sendDocumentText(
+      chatId,
+      `cadangan-antrean-${stamp}.json`,
+      JSON.stringify(queue, null, 2) + '\n',
+      `Cadangan content/queue.json saat gagal menyimpan (${message}). Simpan berkas ini; konten tidak hilang.`
+    );
+  } catch (e) {
+    console.error('cadangan antrean:', e.message);
+  }
 }
 
 async function loadSettingsFile() {
