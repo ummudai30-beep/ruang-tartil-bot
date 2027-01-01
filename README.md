@@ -261,6 +261,7 @@ Sebelum konten baru disimpan, tim perencana membandingkan judul hasil editor den
 - **Token Instagram (Meta) hampir kedaluwarsa.** Token Meta berlaku sekitar 60 hari. Tanggal mulai pakai dicatat otomatis saat konten pertama berhasil terbit (tersimpan di `content/settings.json`, field `meta.tokenSince`). Bila sisa perkiraan 15 hari atau kurang, penjadwal mengirim pengingat ke Telegram sekali sehari. Setelah memasang token baru di Secrets repo (`IG_ACCESS_TOKEN`, dan `FB_PAGE_TOKEN` bila dipakai), kirim `/token baru` di bot. Status bisa dicek dengan `/token`.
 - **Konten menunggu persetujuan.** Bila ada konten berstatus menunggu persetujuan (`review`) lebih dari 2 jam dan slot feed berikutnya kurang dari 1 jam lagi, bot mengirim pengingat berisi judul dan ID konten. Pengingat dikirim sekali untuk tiap konten.
 - **Workflow gagal.** Bila workflow "1. Perencana & Editor" atau "2. Tim Render (GitHub)" gagal, bot mengirim pesan ⚠️ berisi tautan log di GitHub Actions.
+- **Laporan mingguan.** Penjadwal mengirim laporan ringkas ke Telegram sekali seminggu, pada putaran pertama tiap minggu (Senin–Minggu WIB). Isinya: jumlah konten terbit, gagal terbit, dan menunggu persetujuan; tema yang terpakai dalam 7 hari terakhir; serta sisa umur token Instagram. Penanda minggu terakhir disimpan di `content/settings.json` field `meta.weeklyReportWeek`. Bila Telegram sedang gagal, laporan dicoba lagi di putaran penjadwal berikutnya (tiap 15 menit).
 
 ## Batas percobaan konten gagal terbit
 
