@@ -20,6 +20,7 @@ const {
   nextFeedSlot,
 } = require('../lib/common');
 const { tokenStatus, recordTokenStart, TOKEN_LIFETIME_DAYS, TOKEN_WARN_DAYS } = require('../lib/meta-token');
+const supabase = require('../lib/supabase');
 const {
   aiConfig,
   encryptKeys,
@@ -933,6 +934,21 @@ async function queuePhotos(chatId, photos, caption) {
   );
 }
 
+// Hapus media Supabase milik konten yang ditolak atau direvisi (dibatalkan).
+// Bila gagal, skrip pembersih di penjadwal akan mencoba lagi.
+async function dropItemMedia(item) {
+  if (!item.media && !(item.storagePaths || []).length) return;
+  if (!supabase.enabled()) return;
+  try {
+    const n = await supabase.deleteItemMedia(item);
+    item.mediaDeletedAt = new Date().toISOString();
+    item.mediaDeletedReason = 'dibatalkan';
+    console.log(`Media ${item.id} dihapus dari Supabase: ${n} berkas`);
+  } catch (err) {
+    console.error('hapus media:', err.message);
+  }
+}
+
 async function handleCallback(cb) {
   const chatId = cb.message?.chat?.id;
   if (!isOwner(chatId)) return;
@@ -1017,6 +1033,7 @@ async function handleCallback(cb) {
       item.schedule = null;
       delete item.autoApproved;
     }
+    await dropItemMedia(item);
     item.status = 'revisi';
     item.note = 'Sedang direvisi editor';
     await saveQueue(queue, `revisi: ${item.id}`);
@@ -1037,6 +1054,7 @@ async function handleCallback(cb) {
       item.schedule = null;
       delete item.autoApproved;
     }
+    await dropItemMedia(item);
     item.status = 'rejected';
     item.rejectedAt = new Date().toISOString();
     await saveQueue(queue, `tolak: ${item.id}`);

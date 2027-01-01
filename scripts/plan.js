@@ -12,6 +12,7 @@ const {
   formatWib,
   loadSettings,
   normalizeMode,
+  normalizeFocus,
   findDuplicateTitle,
   uniqueTitle,
 } = require('../lib/common');
@@ -72,6 +73,13 @@ async function main() {
   const recentTitles = queue.items.slice(-10).map((i) => i.title);
   const usedLibraryIds = queue.items.map((i) => i.libraryId).filter(Boolean);
 
+  // Fokus/arahan konten dari panel web (settings.focus), dan catatan revisi
+  // dari tombol Revisi di web (REVISION_NOTE).
+  const settings = loadSettings();
+  const focus = normalizeFocus(settings);
+  const focusAktif = focus.aktif ? focus : null;
+  const revisionNote = String(process.env.REVISION_NOTE || '').trim().slice(0, 500);
+
   // Gaya penulisan bergiliran tiap konten agar caption tidak monoton.
   const style = pickStyle(queue);
 
@@ -92,7 +100,7 @@ async function main() {
       arabNote: base.arabNote || '',
     };
   } else {
-    draft = await asPlanner({ recentTitles, usedLibraryIds, style, branding });
+    draft = await asPlanner({ recentTitles, usedLibraryIds, style, branding, focus: focusAktif });
   }
   // Mode pustaka: susun ulang caption sesuai gaya. Mode AI: gaya diminta ke AI.
   if (draft.source === 'pustaka' && !base) {
@@ -112,9 +120,11 @@ async function main() {
   );
 
   // 2. Editor
+  const defaultRevNote = 'Ini revisi. Buat lebih menarik dan lebih jelas, tetap akurat.';
   let edited = await asEditor(draft, {
-    revisionNote: base ? 'Ini revisi. Buat lebih menarik dan lebih jelas, tetap akurat.' : '',
+    revisionNote: base ? [defaultRevNote, revisionNote].filter(Boolean).join(' ') : '',
     style,
+    focus: focusAktif,
   });
 
   // Pemeriksa judul ganda: judul yang sudah dipakai konten lain (selain yang
@@ -137,6 +147,7 @@ async function main() {
         {
           revisionNote: `Judul "${edited.title}" sudah dipakai konten lain. Tulis ulang dengan judul baru yang berbeda, maksimal 6 kata.`,
           style,
+          focus: focusAktif,
         }
       );
       dup = findDuplicateTitle(queue, edited.title);
@@ -153,8 +164,9 @@ async function main() {
         draft = libraryDraft(alt);
         draft.caption = applyLibraryStyle(draft, style.id);
         edited = await asEditor(draft, {
-          revisionNote: base ? 'Ini revisi. Buat lebih menarik dan lebih jelas, tetap akurat.' : '',
+          revisionNote: base ? [defaultRevNote, revisionNote].filter(Boolean).join(' ') : '',
           style,
+          focus: focusAktif,
         });
         dup = findDuplicateTitle(queue, edited.title);
         console.log(`Judul ganda: "${oldTitle}" dipakai konten lain. Item pustaka diganti ke ${alt.id}: "${draft.title}".`);
@@ -177,7 +189,6 @@ async function main() {
   console.log(`[Editor/${mode}] selesai: ${edited.title}`);
 
   // 3. Simpan ke antrean
-  const settings = loadSettings();
   const id = newItemId();
   const chosenMode = base && base.mode ? base.mode : normalizeMode(requestedMode || autoMode || settings.mode);
   const item = {
@@ -201,6 +212,7 @@ async function main() {
     schedule: null,
     published: {},
     revisionOf: base ? base.id : undefined,
+    ...(focusAktif ? { brief: { topik: focusAktif.topik, arahan: focusAktif.arahan } } : {}),
   };
   if (base) {
     base.status = 'revisi';

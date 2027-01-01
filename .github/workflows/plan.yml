@@ -18,6 +18,10 @@ on:
         description: "Mode konten baru: single / carousel / motion / cerita (kosongkan untuk pola otomatis)"
         type: string
         default: ""
+      note:
+        description: "Catatan/arahan revisi dari panel web (opsional)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -54,6 +58,7 @@ jobs:
           AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
           REVISION_OF: ${{ inputs.revision_of }}
           MODE: ${{ inputs.mode }}
+          REVISION_NOTE: ${{ inputs.note }}
         run: node scripts/plan.js
 
       - name: Simpan konten ke repo

@@ -1,0 +1,68 @@
+name: "4. Aksi Web"
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Aksi: approve / now / revise / reject / retry / set_settings / plan"
+        required: true
+        type: string
+      item_id:
+        description: "ID konten (bila diperlukan)"
+        required: false
+        default: ""
+        type: string
+      payload:
+        description: "Data tambahan dalam format JSON"
+        required: false
+        default: "{}"
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: web-action
+  cancel-in-progress: false
+
+jobs:
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Jalankan aksi dari panel web
+        env:
+          ACTION: ${{ inputs.action }}
+          ITEM_ID: ${{ inputs.item_id }}
+          PAYLOAD: ${{ inputs.payload }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_BUCKET: ${{ secrets.SUPABASE_BUCKET }}
+        run: node scripts/web-action.js
+
+      - name: Simpan perubahan ke repo
+        run: |
+          git config user.name "ruang-tartil-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/queue.json content/settings.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan data."
+          else
+            git commit -m "web: ${{ inputs.action }} ${{ inputs.item_id }}"
+            git pull --rebase --autostash
+            git push
+          fi
+
+      - name: Picu workflow lanjutan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/web-action-dispatch.js

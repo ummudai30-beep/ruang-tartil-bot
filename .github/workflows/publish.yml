@@ -36,6 +36,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node scripts/publish-due.js
 
+      - name: Bersihkan media Supabase (dibatalkan / lebih dari 7 hari)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_BUCKET: ${{ secrets.SUPABASE_BUCKET }}
+        run: node scripts/cleanup-media.js
+
       - name: Simpan status ke repo
         run: |
           git config user.name "ruang-tartil-bot"

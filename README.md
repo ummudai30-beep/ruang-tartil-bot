@@ -1,6 +1,6 @@
 # Mesin Konten Otomatis Instagram Ruang Tartil
 
-Semua berjalan otomatis di GitHub. Anda mengendalikannya lewat Telegram.
+Semua berjalan otomatis di GitHub. Anda mengendalikannya lewat **panel web** atau bot Telegram.
 
 Alurnya:
 
@@ -26,7 +26,11 @@ Semua berjalan sendiri setiap hari: perencana otomatis membuat **6 konten per ha
 | `lib/motion.js` | Membuat video pendek MP4 untuk reel dan cerita (mode motion) |
 | `lib/motion-story.js` | Membuat video motion cerita bernarasi suara (mode cerita) |
 | `lib/photo.js` | Mengolah foto kiriman pengguna menjadi feed (1080×1080) dan cerita (1080×1920) |
+| `lib/supabase.js` | Penyimpanan media di Supabase Storage (unggah, hapus, tautan publik) |
 | `lib/telegram.js`, `lib/github.js`, `lib/common.js` | Pembantu Telegram, GitHub, dan data |
+| `docs/` | Panel web: lihat antrean, atur fokus, setujui/revisi/tolak (GitHub Pages) |
+| `scripts/web-action.js` | Menjalankan aksi dari panel web (setujui, revisi, tolak, atur fokus, dll.) |
+| `scripts/cleanup-media.js` | Menghapus media Supabase yang dibatalkan atau lebih dari 7 hari |
 | `scripts/plan.js` | Menjalankan perencana + editor, menyimpan ke antrean |
 | `scripts/render.js` | Membuat bahan postingan untuk 1 konten sesuai mode |
 | `scripts/notify-review.js` | Mengirim pratinjau ke Telegram |
@@ -44,7 +48,8 @@ Semua berjalan sendiri setiap hari: perencana otomatis membuat **6 konten per ha
 | `0. Bot Telegram` | tiap 30 menit, aktif 24 jam | Giliran bot hidup ±5,5 jam; jadwal berikutnya menunggu di antrean lalu menyambung |
 | `1. Perencana & Editor` | 6x sehari: 05.00, 08.00, 11.00, 14.00, 17.00, 19.00 WIB | Membuat 1 ide baru tiap giliran (total 5 gambar + 1 video cerita, 2 di antaranya fokus branding), lalu meminta tim render |
 | `2. Tim Render (GitHub)` | dipicu oleh workflow 1 | Membuat gambar / slide / video + cerita, mengirim pratinjau |
-| `3. Penjadwal Feed & Cerita` | tiap 15 menit | Mengunggah konten yang waktunya sudah tiba |
+| `3. Penjadwal Feed & Cerita` | tiap 15 menit | Mengunggah konten yang waktunya sudah tiba + membersihkan media Supabase |
+| `4. Aksi Web` | dipicu panel web | Menyetujui, menerbitkan, merevisi, menolak, mengulang, atau menyimpan fokus dari panel web |
 
 Bot Telegram aktif **24 jam** setiap hari, termasuk akhir pekan. GitHub Actions gratis untuk repo Public, jadi tidak ada biaya. Karena jadwal diperiksa tiap 30 menit, selalu ada giliran yang menunggu di antrean. Bila GitHub Actions sedang sibuk dan menunda jadwal, bot bisa terlambat mulai beberapa menit.
 
@@ -103,8 +108,34 @@ Untuk Gemini di Secrets repo:
 | `AI_API_KEY_3` | tidak | API key cadangan 2 |
 | `AI_MODEL` | tidak | Nama model / endpoint ID |
 | `AI_BASE_URL` | tidak | Alamat API AI, default BytePlus ModelArk |
+| `SUPABASE_URL` | disarankan | URL proyek Supabase (mis. `https://xxxx.supabase.co`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | disarankan | Service role key Supabase (kunci rahasia, hanya di Secrets) |
+| `SUPABASE_BUCKET` | tidak | Nama bucket, bawaan `konten` (dibuat otomatis, publik) |
 
-### Gaya tulisan bergiliran
+### Panel web (kontrol konten)
+
+Buka **https://ummudai30-beep.github.io/ruang-tartil-bot/** untuk melihat dan mengontrol konten tanpa membuka GitHub.
+
+- **Lihat rencana & proses**: daftar konten yang sedang dibuat/dirender, menunggu persetujuan, terjadwal, sudah terbit, dan gagal/dibatalkan. Tiap kartu menampilkan tema/kategori, gaya tulisan, tema slide carousel, mode, jadwal, caption, dan tautan media Supabase.
+- **Arahkan konten**: isi **Topik fokus** dan **Arahan / catatan diskusi** (mis. "untuk orang tua anak TK, nada hangat, tekankan contoh sehari-hari"). Perencana & editor AI memakai arahan itu; mode pustaka memilih item yang cocok dengan kata kunci fokus. Tersimpan di `content/settings.json` field `focus`.
+- **Diskusi saat revisi**: tombol **✏️ Revisi / beri arahan** mengirim catatan Anda ke editor (`REVISION_NOTE` di workflow perencana).
+- **Kontrol**: Setujui & jadwalkan, Terbitkan sekarang, Revisi, Tolak/Batalkan (media Supabase ikut dihapus), Jadwalkan ulang konten gagal, ubah mode dan persetujuan otomatis, serta tombol **Buat 1 konten sekarang**.
+- **Token**: panel meminta fine-grained token GitHub (izin **Contents: Read and write** dan **Actions: Read and write** untuk repo ini). Token hanya disimpan di browser (localStorage), tidak masuk repo. Tanpa token, panel hanya bisa melihat.
+- Semua tombol memicu workflow GitHub (`4. Aksi Web`, `1. Perencana & Editor`, atau `3. Penjadwal`), jadi proses tetap berjalan di GitHub Actions. Halaman menyegarkan data otomatis tiap 30 detik.
+
+## Penyimpanan media di Supabase (hemat memori HP)
+
+Bila `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` diisi di Secrets repo:
+
+- Tim render mengunggah semua hasil (feed, slide carousel, cerita, video) ke bucket publik Supabase (`konten`, dibuat otomatis) di folder `items/<id-konten>/`. Tautan publiknya disimpan di `item.media` pada `content/queue.json`.
+- **Pratinjau Telegram hanya mengirim tautan**, bukan gambar/video, jadi memori HP tidak penuh. Instagram dan Facebook juga mengambil media dari tautan Supabase.
+- **Kedaluwarsa 7 hari**: media yang sudah terbit atau sudah diunggah disimpan maksimal 7 hari, lalu dihapus otomatis oleh `scripts/cleanup-media.js` yang berjalan di workflow penjadwal.
+- **Dibatalkan langsung dihapus**: konten yang ditolak/dibatalkan atau direvisi (dari bot maupun panel web) media Supabase-nya dihapus saat itu juga; pembersih berkala menjadi cadangan.
+- Bila Secrets Supabase belum diisi, sistem tetap memakai tautan repo publik seperti sebelumnya (tanpa unggah ke Supabase) dan pratinjau Telegram memakai file lokal.
+
+Cara menyiapkan Supabase (sekali saja): buat proyek gratis di [supabase.com](https://supabase.com/dashboard), lalu buka **Project Settings → API**: salin **Project URL** ke `SUPABASE_URL` dan **service_role** key ke `SUPABASE_SERVICE_ROLE_KEY` di GitHub **Settings → Secrets and variables → Actions**. Bucket publik dibuat otomatis saat render pertama.
+
+## Gaya tulisan bergiliran
 
 Postingan feed dengan foto memakai 6 tata letak yang bergiliran mengikuti gaya tulisan, sehingga tampilan feed tidak monoton: **Panel** (foto penuh di atas, kartu judul putih menumpuk di tepi foto, satu panel putih untuk semua poin), **Bingkai** (foto dalam bingkai membulat, judul rata kiri, daftar bernomor), **Kutipan** (foto penuh dengan gradasi gelap, judul besar putih, satu poin inti), **Papan Navy** (latar biru tua penuh, foto berbingkai putih, teks putih), **Lengkung** (panggung biru tua berbentuk lengkung dengan foto di dalamnya, daftar poin berbentuk pil putih, footer dalam kartu biru), dan **Polaroid** (latar krem hangat, foto dalam bingkai polaroid miring dengan selotip oranye, footer tanpa pita). Tata letak hanya berganti bila foto latar tersedia; tanpa foto, feed memakai tampilan lama.
 

@@ -1,8 +1,35 @@
 // Kirim pratinjau konten (single / carousel / motion) ke Telegram dengan tombol persetujuan.
+// Bila media sudah tersimpan di Supabase, Telegram hanya menerima tautan (bukan
+// gambar/video) supaya memori HP tidak penuh. Bila belum ada, pratinjau memakai
+// file lokal seperti sebelumnya.
 const path = require('path');
 const { ROOT, loadQueue, loadPosts, composeCaption, normalizeMode, MODES, loadSchedule, formatWib } = require('../lib/common');
-const { styleLabel } = require('../lib/style');
+const { styleLabel, carouselThemeFor } = require('../lib/style');
 const telegram = require('../lib/telegram');
+
+const THEME_LABEL = { terang: 'Terang', navy: 'Navy', hijau: 'Hijau', foto: 'Foto' };
+
+// Daftar tautan media Supabase untuk pratinjau.
+function mediaLinks(item, mode, slides) {
+  const m = item.media;
+  if (!m) return [];
+  const lines = [];
+  if (mode === 'cerita') {
+    if (m.feedVideo) lines.push(`🎬 Video (reel feed & cerita): ${m.feedVideo}`);
+  } else if (mode === 'motion') {
+    if (m.feedVideo) lines.push(`🎬 Video reel feed: ${m.feedVideo}`);
+    if (m.storyVideo) lines.push(`🎬 Video cerita: ${m.storyVideo}`);
+  } else if (mode === 'carousel' && slides.length > 1) {
+    slides.forEach((_, i) => {
+      if (m.carousel?.[i]) lines.push(`🖼️ Slide ${i + 1}${i === 0 ? ' (sampul)' : ''}: ${m.carousel[i]}`);
+    });
+    if (m.story) lines.push(`📱 Cerita: ${m.story}`);
+  } else {
+    if (m.feed) lines.push(`🖼️ Feed: ${m.feed}`);
+    if (m.story) lines.push(`📱 Cerita: ${m.story}`);
+  }
+  return lines;
+}
 
 async function main() {
   const itemId = (process.env.ITEM_ID || process.argv[2] || '').trim();
@@ -44,14 +71,34 @@ async function main() {
         ]
       : [];
 
-  const caption = [
+  const themeLine =
+    mode === 'carousel' ? [`🎞️ Tema carousel: ${THEME_LABEL[carouselThemeFor(item.style)] || '-'}`] : [];
+
+  const storyDelay = loadSchedule().storyDelta;
+  const storyNote =
+    storyDelay > 0
+      ? `📱 Cerita terbit ${storyDelay} menit setelah postingan feed terbit.`
+      : '📱 Cerita terbit bersamaan dengan postingan feed.';
+
+  const header = [
     `🎨 Tim render selesai! Pratinjau postingan (${modeLabel}):`,
     '',
     `📂 Kategori: ${item.category}`,
     `📝 Judul: ${item.title}`,
     ...(item.style ? [`🖋️ Gaya tulisan: ${styleLabel(item.style)}`] : []),
+    ...themeLine,
     '',
     ...item.points.map((p, i) => `${i + 1}. ${p}`),
+  ].join('\n');
+
+  const links = mediaLinks(item, mode, slides);
+  const linkBlock = links.length
+    ? ['', '🔗 Media di Supabase (tautan saja, tersimpan 7 hari):', ...links, '', storyNote].join('\n')
+    : '';
+
+  const caption = [
+    header,
+    ...(linkBlock ? [linkBlock] : []),
     '',
     'Caption:',
     composeCaption(item, posts),
@@ -85,12 +132,19 @@ async function main() {
         ],
       };
 
-  const storyDelay = loadSchedule().storyDelta;
+  // Bila media ada di Supabase: kirim SATU pesan berisi tautan (tanpa gambar/video).
+  if (links.length) {
+    const trimmed = caption.length > 4096 ? caption.slice(0, 4093) + '...' : caption;
+    await telegram.sendMessage(chatId, trimmed, { reply_markup: replyMarkup });
+    console.log(`Pratinjau berbentuk tautan (${links.length} media) dikirim ke Telegram.`);
+    return;
+  }
+
   const storyCaption = [
     '📱 Pratinjau cerita (story) — 1080x1920:',
     item.storyText || item.title,
     '',
-    storyDelay > 0 ? `Cerita terbit ${storyDelay} menit setelah postingan feed terbit.` : 'Cerita terbit bersamaan dengan postingan feed.',
+    storyNote,
   ].join('\n');
 
   if (mode === 'cerita') {

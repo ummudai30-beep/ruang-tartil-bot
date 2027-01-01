@@ -21,9 +21,52 @@ const { renderMotionCerita } = require('../lib/motion-story');
 const { renderPhotoPost, renderPhotoSlide, renderPhotoStory } = require('../lib/photo');
 const { fetchPhoto } = require('../lib/stock');
 const { carouselThemeFor } = require('../lib/style');
+const supabase = require('../lib/supabase');
 
 function toRel(absPath) {
   return path.relative(ROOT, absPath).split(path.sep).join('/');
+}
+
+// Unggah hasil render ke Supabase Storage (bila sudah diatur), lalu simpan
+// tautan publiknya di item.media. Bila gagal, pemanggil tetap memakai tautan
+// repo seperti sebelumnya (item.media tidak diisi).
+async function uploadMedia(item, images) {
+  if (!supabase.enabled()) return;
+  const jobs = [];
+  const add = (key, rel, idx) => {
+    if (rel) jobs.push({ key, rel, idx });
+  };
+  add('feed', images.feed);
+  if (Array.isArray(images.carousel)) images.carousel.forEach((rel, i) => add('carousel', rel, i));
+  add('story', images.story);
+  add('feedVideo', images.feedVideo);
+  add('storyVideo', images.storyVideo);
+
+  const media = { mode: images.mode };
+  if (Array.isArray(images.carousel)) media.carousel = [];
+  const uploaded = new Map();
+  const paths = new Set();
+  try {
+    for (const job of jobs) {
+      const abs = path.join(ROOT, job.rel);
+      if (!fs.existsSync(abs)) continue;
+      const remote = `items/${item.id}/${path.basename(abs)}`;
+      let url = uploaded.get(remote);
+      if (!url) {
+        url = await supabase.uploadFile(remote, abs);
+        uploaded.set(remote, url);
+        paths.add(remote);
+      }
+      if (job.key === 'carousel') media.carousel[job.idx] = url;
+      else media[job.key] = url;
+    }
+  } catch (err) {
+    console.error(`Supabase upload gagal: ${err.message}. Media memakai tautan repo.`);
+    return;
+  }
+  item.media = media;
+  item.storagePaths = [...paths];
+  console.log(`Media diunggah ke Supabase (${paths.size} berkas).`);
 }
 
 async function renderSingle(item, config) {
@@ -192,6 +235,9 @@ async function main() {
   item.mode = mode;
   item.images = images;
   item.renderedAt = new Date().toISOString();
+  item.media = null;
+  item.storagePaths = [];
+  await uploadMedia(item, images);
 
   // Persetujuan otomatis (bila dinyalakan lewat /auto on di bot Telegram):
   // konten baru yang masih menunggu persetujuan langsung dijadwalkan, selama

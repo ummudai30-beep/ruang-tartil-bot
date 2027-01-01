@@ -24,6 +24,17 @@ const fbToken = process.env.FB_PAGE_TOKEN || '';
 const apiBase = `https://graph.facebook.com/${process.env.IG_API_VERSION || 'v21.0'}`;
 const imageBase = (process.env.IMAGE_BASE_URL || '').replace(/\/+$/, '');
 
+// Tautan media: utamakan Supabase (item.media) bila ada, bila tidak memakai
+// file di repo publik seperti sebelumnya.
+function mediaUrl(item, key, index = 0) {
+  const m = item.media || {};
+  const fromMedia = key === 'carousel' ? (Array.isArray(m.carousel) ? m.carousel[index] : '') : m[key];
+  if (typeof fromMedia === 'string' && /^https?:\/\//.test(fromMedia)) return fromMedia;
+  const imgs = item.images || {};
+  if (key === 'carousel') return `${imageBase}/${(imgs.carousel || [])[index] || ''}`;
+  return `${imageBase}/${imgs[key] || ''}`;
+}
+
 // Halaman Facebook opsional: aktif bila FB_PAGE_ID dan FB_PAGE_TOKEN diisi.
 const fbEnabled = () => Boolean(fbPageId && fbToken);
 
@@ -179,12 +190,12 @@ async function publishToFacebook({ mode, item, caption }) {
   try {
     let result;
     if (mode === 'carousel' && (item.images.carousel || []).length > 1) {
-      const urls = item.images.carousel.map((p) => `${imageBase}/${p}`);
+      const urls = item.images.carousel.map((_, i) => mediaUrl(item, 'carousel', i));
       result = await fbPublishMultiPhoto({ imageUrls: urls, caption });
     } else if ((mode === 'motion' || mode === 'cerita') && item.images.feedVideo) {
-      result = await fbPublishVideo({ videoUrl: `${imageBase}/${item.images.feedVideo}`, caption });
+      result = await fbPublishVideo({ videoUrl: mediaUrl(item, 'feedVideo'), caption });
     } else {
-      result = await fbPublishPhoto({ imageUrl: `${imageBase}/${item.images.feed}`, caption });
+      result = await fbPublishPhoto({ imageUrl: mediaUrl(item, 'feed'), caption });
     }
     return { id: result.id, permalink: result.permalink, at: new Date().toISOString() };
   } catch (err) {
@@ -244,20 +255,20 @@ async function main() {
       let label = '📸 Feed terbit';
       if (mode === 'carousel' && (item.images.carousel || []).length > 1) {
         result = await publishCarousel({
-          imageUrls: item.images.carousel.map((p) => `${imageBase}/${p}`),
+          imageUrls: item.images.carousel.map((_, i) => mediaUrl(item, 'carousel', i)),
           caption,
         });
         label = `📸 Carousel feed terbit (${item.images.carousel.length} slide)`;
       } else if ((mode === 'motion' || mode === 'cerita') && item.images.feedVideo) {
         result = await publishVideo({
-          videoUrl: `${imageBase}/${item.images.feedVideo}`,
+          videoUrl: mediaUrl(item, 'feedVideo'),
           caption,
           isStory: false,
         });
         label = '🎬 Video reel feed terbit';
       } else {
         result = await publishImage({
-          imageUrl: `${imageBase}/${item.images.feed}`,
+          imageUrl: mediaUrl(item, 'feed'),
           caption,
           isStory: false,
         });
@@ -286,14 +297,14 @@ async function main() {
       let label = '📱 Cerita terbit';
       if ((mode === 'motion' || mode === 'cerita') && item.images.storyVideo) {
         result = await publishVideo({
-          videoUrl: `${imageBase}/${item.images.storyVideo}`,
+          videoUrl: mediaUrl(item, 'storyVideo'),
           caption: '',
           isStory: true,
         });
         label = '🎬 Video cerita terbit';
       } else {
         result = await publishImage({
-          imageUrl: `${imageBase}/${item.images.story}`,
+          imageUrl: mediaUrl(item, 'story'),
           caption: '',
           isStory: true,
         });
