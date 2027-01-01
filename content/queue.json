@@ -3019,7 +3019,7 @@
       "id": "c-20270101-1923-ym4",
       "createdAt": "2027-01-01T12:23:16.360Z",
       "planFor": "2027-01-07",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Fakta Singkat",
@@ -3060,7 +3060,10 @@
         ],
         "story": "public/stories/c-20270101-1923-ym4.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T00:03:00.000Z",
+        "story": "2027-01-04T00:33:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Fakta Menarik Tradisi Khatam Al-Qur'an",
@@ -3087,7 +3090,8 @@
         "items/c-20270101-1923-ym4/posts/c-20270101-1923-ym4-4-poin-3.png",
         "items/c-20270101-1923-ym4/posts/c-20270101-1923-ym4-5-penutup.png",
         "items/c-20270101-1923-ym4/stories/c-20270101-1923-ym4.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:00:47.851Z"
     },
     {
       "id": "c-20270101-1923-b7s",
