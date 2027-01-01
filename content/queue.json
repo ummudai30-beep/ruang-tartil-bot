@@ -1600,7 +1600,7 @@
       "id": "c-20270101-1907-vu6",
       "createdAt": "2027-01-01T12:07:09.024Z",
       "planFor": "2027-01-04",
-      "status": "review",
+      "status": "revisi",
       "mode": "carousel",
       "source": "ai",
       "category": "Ayat Pilihan",
@@ -1649,26 +1649,11 @@
       },
       "photoCredit": "",
       "renderedAt": "2027-01-01T12:14:46.377Z",
-      "media": {
-        "mode": "carousel",
-        "carousel": [
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-1-cover.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-2-poin-1.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-3-poin-2.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-4-poin-3.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-5-penutup.png"
-        ],
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-1-cover.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/stories/c-20270101-1907-vu6.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-1-cover.png",
-        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-2-poin-1.png",
-        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-3-poin-2.png",
-        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-4-poin-3.png",
-        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-5-penutup.png",
-        "items/c-20270101-1907-vu6/stories/c-20270101-1907-vu6.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-01T13:38:21.512Z",
+      "mediaDeletedReason": "dibatalkan",
+      "note": "Sedang direvisi editor"
     },
     {
       "id": "c-20270101-1921-444",
