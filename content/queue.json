@@ -1083,13 +1083,46 @@
         "Ketiga, yuk latih bacaan ini bersama Ruang Tartil.",
         "Daftarkan buah hati sekarang untuk belajar lebih terarah."
       ],
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20270101-1906-ok0-1-cover.png",
+        "carousel": [
+          "public/posts/c-20270101-1906-ok0-1-cover.png",
+          "public/posts/c-20270101-1906-ok0-2-poin-1.png",
+          "public/posts/c-20270101-1906-ok0-3-poin-2.png",
+          "public/posts/c-20270101-1906-ok0-4-poin-3.png",
+          "public/posts/c-20270101-1906-ok0-5-penutup.png"
+        ],
+        "story": "public/stories/c-20270101-1906-ok0.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Mengenal Hukum Bacaan Nun Sukun",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T12:07:58.080Z",
+      "media": {
+        "mode": "carousel",
+        "carousel": [
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-1-cover.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-2-poin-1.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-3-poin-2.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-4-poin-3.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-5-penutup.png"
+        ],
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-1-cover.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/stories/c-20270101-1906-ok0.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-1-cover.png",
+        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-2-poin-1.png",
+        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-3-poin-2.png",
+        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-4-poin-3.png",
+        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-5-penutup.png",
+        "items/c-20270101-1906-ok0/stories/c-20270101-1906-ok0.png"
+      ]
     },
     {
       "id": "c-20270101-1906-6qd",
@@ -1124,13 +1157,28 @@
         "Ruang Tartil siap menemani proses belajar mereka.",
         "Yuk daftar kelas online kami sekarang juga."
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-1906-6qd.png",
+        "story": "public/stories/c-20270101-1906-6qd.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Belajar Tartil Menyenangkan di Ruang Tartil",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T12:08:18.384Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-6qd/posts/c-20270101-1906-6qd.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-6qd/stories/c-20270101-1906-6qd.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-1906-6qd/posts/c-20270101-1906-6qd.png",
+        "items/c-20270101-1906-6qd/stories/c-20270101-1906-6qd.png"
+      ]
     },
     {
       "id": "c-20270101-1906-grj",
@@ -1164,13 +1212,46 @@
         "Baju yang nyaman juga bikin anak makin fokus mengaji.",
         "Mari biasakan adab terbaik ini sejak dini bersama Ruang Tartil."
       ],
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20270101-1906-grj-1-cover.png",
+        "carousel": [
+          "public/posts/c-20270101-1906-grj-1-cover.png",
+          "public/posts/c-20270101-1906-grj-2-poin-1.png",
+          "public/posts/c-20270101-1906-grj-3-poin-2.png",
+          "public/posts/c-20270101-1906-grj-4-poin-3.png",
+          "public/posts/c-20270101-1906-grj-5-penutup.png"
+        ],
+        "story": "public/stories/c-20270101-1906-grj.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Adab Berpakaian Rapih Saat Mengaji",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T12:08:25.096Z",
+      "media": {
+        "mode": "carousel",
+        "carousel": [
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-1-cover.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-2-poin-1.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-3-poin-2.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-4-poin-3.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-5-penutup.png"
+        ],
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/posts/c-20270101-1906-grj-1-cover.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-grj/stories/c-20270101-1906-grj.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-1-cover.png",
+        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-2-poin-1.png",
+        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-3-poin-2.png",
+        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-4-poin-3.png",
+        "items/c-20270101-1906-grj/posts/c-20270101-1906-grj-5-penutup.png",
+        "items/c-20270101-1906-grj/stories/c-20270101-1906-grj.png"
+      ]
     },
     {
       "id": "c-20270101-1906-iki",
@@ -1205,13 +1286,28 @@
         "Ingat huruf yang tidak bisa disambung ke depan ya.",
         "Dampingi buah hati belajar ngaji bersama Ruang Tartil."
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-1906-iki.png",
+        "story": "public/stories/c-20270101-1906-iki.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Latihan Singkat Membaca Huruf Sambung",
         "arahan": ""
-      }
+      },
+      "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
+      "renderedAt": "2027-01-01T12:08:31.454Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-iki/posts/c-20270101-1906-iki.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-iki/stories/c-20270101-1906-iki.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-1906-iki/posts/c-20270101-1906-iki.png",
+        "items/c-20270101-1906-iki/stories/c-20270101-1906-iki.png"
+      ]
     },
     {
       "id": "c-20270101-1906-9pw",
@@ -1246,13 +1342,31 @@
         "Belajar membaca Al-Qur'an jadi pengalaman seru setiap harinya.",
         "Yuk, daftarkan si kecil di kelas Ruang Tartil sekarang!"
       ],
-      "images": null,
+      "images": {
+        "mode": "cerita",
+        "feed": "public/posts/c-20270101-1906-9pw.mp4",
+        "feedVideo": "public/posts/c-20270101-1906-9pw.mp4",
+        "story": "public/stories/c-20270101-1906-9pw.mp4",
+        "storyVideo": "public/stories/c-20270101-1906-9pw.mp4"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Cerita Seru Belajar Bersama Guru Sabar",
         "arahan": ""
-      }
+      },
+      "renderedAt": "2027-01-01T12:11:12.243Z",
+      "media": {
+        "mode": "cerita",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-9pw/posts/c-20270101-1906-9pw.mp4",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-9pw/stories/c-20270101-1906-9pw.mp4",
+        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-9pw/posts/c-20270101-1906-9pw.mp4",
+        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-9pw/stories/c-20270101-1906-9pw.mp4"
+      },
+      "storagePaths": [
+        "items/c-20270101-1906-9pw/posts/c-20270101-1906-9pw.mp4",
+        "items/c-20270101-1906-9pw/stories/c-20270101-1906-9pw.mp4"
+      ]
     },
     {
       "id": "c-20270101-1906-zdg",
@@ -1287,13 +1401,31 @@
         "Guru sabar kami siap membimbing anak melatihnya.",
         "Yuk, ajak buah hati bergabung di Ruang Tartil!"
       ],
-      "images": null,
+      "images": {
+        "mode": "cerita",
+        "feed": "public/posts/c-20270101-1906-zdg.mp4",
+        "feedVideo": "public/posts/c-20270101-1906-zdg.mp4",
+        "story": "public/stories/c-20270101-1906-zdg.mp4",
+        "storyVideo": "public/stories/c-20270101-1906-zdg.mp4"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Panjang Pendek Bacaan Mad Tabi'i",
         "arahan": ""
-      }
+      },
+      "renderedAt": "2027-01-01T12:14:34.531Z",
+      "media": {
+        "mode": "cerita",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-zdg/posts/c-20270101-1906-zdg.mp4",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-zdg/stories/c-20270101-1906-zdg.mp4",
+        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-zdg/posts/c-20270101-1906-zdg.mp4",
+        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-zdg/stories/c-20270101-1906-zdg.mp4"
+      },
+      "storagePaths": [
+        "items/c-20270101-1906-zdg/posts/c-20270101-1906-zdg.mp4",
+        "items/c-20270101-1906-zdg/stories/c-20270101-1906-zdg.mp4"
+      ]
     },
     {
       "id": "c-20270101-1907-z3b",
@@ -1328,13 +1460,28 @@
         "Ditemani guru yang sabar bikin anak makin semangat belajar.",
         "Yuk, daftarkan buah hati di kelas online Ruang Tartil!"
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-1907-z3b.png",
+        "story": "public/stories/c-20270101-1907-z3b.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Cara Mengatasi Anak Malas Mengaji",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T12:14:37.851Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-z3b/posts/c-20270101-1907-z3b.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-z3b/stories/c-20270101-1907-z3b.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-1907-z3b/posts/c-20270101-1907-z3b.png",
+        "items/c-20270101-1907-z3b/stories/c-20270101-1907-z3b.png"
+      ]
     },
     {
       "id": "c-20270101-1907-45e",
@@ -1369,13 +1516,46 @@
         "Suasana kelas hangat membuat anak semakin percaya diri mengaji.",
         "Yuk, daftarkan buah hati tercinta untuk belajar bersama Ruang Tartil."
       ],
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20270101-1907-45e-1-cover.png",
+        "carousel": [
+          "public/posts/c-20270101-1907-45e-1-cover.png",
+          "public/posts/c-20270101-1907-45e-2-poin-1.png",
+          "public/posts/c-20270101-1907-45e-3-poin-2.png",
+          "public/posts/c-20270101-1907-45e-4-poin-3.png",
+          "public/posts/c-20270101-1907-45e-5-penutup.png"
+        ],
+        "story": "public/stories/c-20270101-1907-45e.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Kenapa Memilih Bimbingan Belajar Ruang Tartil",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T12:14:40.688Z",
+      "media": {
+        "mode": "carousel",
+        "carousel": [
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-45e/posts/c-20270101-1907-45e-1-cover.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-45e/posts/c-20270101-1907-45e-2-poin-1.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-45e/posts/c-20270101-1907-45e-3-poin-2.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-45e/posts/c-20270101-1907-45e-4-poin-3.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-45e/posts/c-20270101-1907-45e-5-penutup.png"
+        ],
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-45e/posts/c-20270101-1907-45e-1-cover.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-45e/stories/c-20270101-1907-45e.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-1907-45e/posts/c-20270101-1907-45e-1-cover.png",
+        "items/c-20270101-1907-45e/posts/c-20270101-1907-45e-2-poin-1.png",
+        "items/c-20270101-1907-45e/posts/c-20270101-1907-45e-3-poin-2.png",
+        "items/c-20270101-1907-45e/posts/c-20270101-1907-45e-4-poin-3.png",
+        "items/c-20270101-1907-45e/posts/c-20270101-1907-45e-5-penutup.png",
+        "items/c-20270101-1907-45e/stories/c-20270101-1907-45e.png"
+      ]
     },
     {
       "id": "c-20270101-1907-b16",
@@ -1410,13 +1590,28 @@
         "Jangan dipantulkan terlalu kuat seperti huruf qalqalah.",
         "Yuk bimbing si kecil bersama Ruang Tartil!"
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-1907-b16.png",
+        "story": "public/stories/c-20270101-1907-b16.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Tips Melafalkan Huruf Ba Dengan Benar",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T12:14:44.334Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-b16/posts/c-20270101-1907-b16.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-b16/stories/c-20270101-1907-b16.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-1907-b16/posts/c-20270101-1907-b16.png",
+        "items/c-20270101-1907-b16/stories/c-20270101-1907-b16.png"
+      ]
     },
     {
       "id": "c-20270101-1907-vu6",
@@ -1451,13 +1646,46 @@
         "Mari dampingi buah hati mengenal makna Al-Qur'an di rumah.",
         "Yuk, dampingi anak di Ruang Tartil agar ngaji lebih bermakna."
       ],
-      "images": null,
+      "images": {
+        "mode": "carousel",
+        "feed": "public/posts/c-20270101-1907-vu6-1-cover.png",
+        "carousel": [
+          "public/posts/c-20270101-1907-vu6-1-cover.png",
+          "public/posts/c-20270101-1907-vu6-2-poin-1.png",
+          "public/posts/c-20270101-1907-vu6-3-poin-2.png",
+          "public/posts/c-20270101-1907-vu6-4-poin-3.png",
+          "public/posts/c-20270101-1907-vu6-5-penutup.png"
+        ],
+        "story": "public/stories/c-20270101-1907-vu6.png"
+      },
       "schedule": null,
       "published": {},
       "brief": {
         "topik": "Menghayati Ayat Pendek Penuh Makna",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "renderedAt": "2027-01-01T12:14:46.377Z",
+      "media": {
+        "mode": "carousel",
+        "carousel": [
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-1-cover.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-2-poin-1.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-3-poin-2.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-4-poin-3.png",
+          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-5-penutup.png"
+        ],
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-1-cover.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-vu6/stories/c-20270101-1907-vu6.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-1-cover.png",
+        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-2-poin-1.png",
+        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-3-poin-2.png",
+        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-4-poin-3.png",
+        "items/c-20270101-1907-vu6/posts/c-20270101-1907-vu6-5-penutup.png",
+        "items/c-20270101-1907-vu6/stories/c-20270101-1907-vu6.png"
+      ]
     }
   ]
 }
