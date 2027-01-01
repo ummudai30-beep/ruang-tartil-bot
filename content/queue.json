@@ -1298,7 +1298,7 @@
       "id": "c-20270101-1906-9pw",
       "createdAt": "2027-01-01T12:06:57.051Z",
       "planFor": "2027-01-03",
-      "status": "review",
+      "status": "scheduled",
       "mode": "cerita",
       "source": "ai",
       "category": "Branding",
@@ -1334,7 +1334,10 @@
         "story": "public/stories/c-20270101-1906-9pw.mp4",
         "storyVideo": "public/stories/c-20270101-1906-9pw.mp4"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-02T00:12:00.000Z",
+        "story": "2027-01-02T00:42:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Cerita Seru Belajar Bersama Guru Sabar",
@@ -1351,7 +1354,8 @@
       "storagePaths": [
         "items/c-20270101-1906-9pw/posts/c-20270101-1906-9pw.mp4",
         "items/c-20270101-1906-9pw/stories/c-20270101-1906-9pw.mp4"
-      ]
+      ],
+      "approvedAt": "2027-01-01T13:37:45.692Z"
     },
     {
       "id": "c-20270101-1906-zdg",
