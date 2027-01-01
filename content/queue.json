@@ -2692,7 +2692,7 @@
       "storagePaths": [],
       "mediaDeletedAt": "2027-01-01T18:03:23.708Z",
       "mediaDeletedReason": "dibatalkan",
-      "note": "Sedang direvisi editor"
+      "note": "Direvisi menjadi c-20270102-0104-0hb"
     },
     {
       "id": "c-20270101-1923-c3t",
@@ -3875,6 +3875,44 @@
       "mediaDeletedAt": "2027-01-01T17:56:27.354Z",
       "mediaDeletedReason": "dibatalkan",
       "rejectedAt": "2027-01-01T17:56:26.519Z"
+    },
+    {
+      "id": "c-20270102-0104-0hb",
+      "createdAt": "2027-01-01T18:04:01.178Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "cerita",
+      "source": "ai",
+      "category": "Waqaf",
+      "style": "nasihat",
+      "title": "Cara Berhenti Saat Ayat Panjang",
+      "points": [
+        "Anak sering kehabisan napas karena membaca ayat panjang tanpa jeda tepat.",
+        "Ajarkan anak mengenali tanda waqaf agar napas tetap terjaga.",
+        "Di Ruang Tartil, anak dibimbing memahami tempat berhenti yang benar."
+      ],
+      "caption": "Membaca ayat yang panjang memang sering membuat anak kehabisan napas di tengah jalan. Melalui kelas tartil online di Ruang Tartil, buah hati Anda akan dibimbing mengenali tempat berhenti yang tepat dengan sabar. Bagaimana cara anak Anda biasanya mengatasi ayat yang panjang saat mengaji?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Bingung cari tempat berhenti di ayat panjang? Yuk belajar bersama kami.",
+      "storyLines": [
+        "Pernah dengar anak kehabisan napas saat mengaji?",
+        "Ayat panjang memang butuh trik khusus untuk berhenti.",
+        "Kenalkan tanda waqaf agar bacaan tetap nyaman.",
+        "Guru kami siap membimbing anak secara telaten.",
+        "Yuk dampingi anak belajar bersama Ruang Tartil."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270101-1922-9h2"
     }
   ]
 }
