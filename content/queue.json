@@ -503,9 +503,16 @@
         "#KelasOnline"
       ],
       "storyText": "Yuk, dampingi anak mengaji dengan sabar setiap hari bersama Ruang Tartil.",
-      "images": null,
+      "images": {
+        "mode": "cerita",
+        "feed": "public/posts/c-20270101-0727-cga.mp4",
+        "feedVideo": "public/posts/c-20270101-0727-cga.mp4",
+        "story": "public/stories/c-20270101-0727-cga.mp4",
+        "storyVideo": "public/stories/c-20270101-0727-cga.mp4"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "renderedAt": "2027-01-01T00:31:03.211Z"
     }
   ]
 }
