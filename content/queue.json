@@ -2511,7 +2511,7 @@
       "id": "c-20270101-1922-jfc",
       "createdAt": "2027-01-01T12:22:23.186Z",
       "planFor": "2027-01-06",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Adab",
@@ -2552,7 +2552,10 @@
         ],
         "story": "public/stories/c-20270101-1922-jfc.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T12:06:00.000Z",
+        "story": "2027-01-04T12:36:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Adab Mendengarkan Orang Membaca Al-Qur'an",
@@ -2579,7 +2582,8 @@
         "items/c-20270101-1922-jfc/posts/c-20270101-1922-jfc-4-poin-3.png",
         "items/c-20270101-1922-jfc/posts/c-20270101-1922-jfc-5-penutup.png",
         "items/c-20270101-1922-jfc/stories/c-20270101-1922-jfc.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:07:42.786Z"
     },
     {
       "id": "c-20270101-1922-8mi",
@@ -3909,10 +3913,28 @@
         "Guru kami siap membimbing anak secara telaten.",
         "Yuk dampingi anak belajar bersama Ruang Tartil."
       ],
-      "images": null,
+      "images": {
+        "mode": "cerita",
+        "feed": "public/posts/c-20270102-0104-0hb.mp4",
+        "feedVideo": "public/posts/c-20270102-0104-0hb.mp4",
+        "story": "public/stories/c-20270102-0104-0hb.mp4",
+        "storyVideo": "public/stories/c-20270102-0104-0hb.mp4"
+      },
       "schedule": null,
       "published": {},
-      "revisionOf": "c-20270101-1922-9h2"
+      "revisionOf": "c-20270101-1922-9h2",
+      "renderedAt": "2027-01-01T18:07:31.885Z",
+      "media": {
+        "mode": "cerita",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4",
+        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
+        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4"
+      },
+      "storagePaths": [
+        "items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
+        "items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4"
+      ]
     },
     {
       "id": "c-20270102-0104-mkn",
