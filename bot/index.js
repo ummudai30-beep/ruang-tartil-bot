@@ -122,39 +122,20 @@ function cleanWhatsapp(raw) {
 
 const isOwner = (chatId) => !OWNER || String(chatId) === OWNER;
 
-// Versi dasar antrean yang dibaca bot, dipakai untuk menggabung perubahan
-// dengan versi repo terbaru saat menyimpan (lihat lib/github.js).
-const queueBase = new WeakMap();
+// Versi dasar berkas JSON yang dibaca bot (antrean dan pengaturan), dipakai untuk
+// menggabung perubahan dengan versi repo terbaru saat menyimpan (lihat lib/github.js).
+const fileBase = new WeakMap();
+const QUEUE_FILE = 'content/queue.json';
+const SETTINGS_FILE = 'content/settings.json';
 
-async function loadQueue() {
-  const json = (await gh.getJsonFile('content/queue.json')).json;
+function rememberBase(json) {
   if (json && typeof json === 'object') {
-    queueBase.set(json, JSON.parse(JSON.stringify(json)));
+    fileBase.set(json, JSON.parse(JSON.stringify(json)));
   }
   return json;
 }
 
-async function saveQueue(queue, message) {
-  const base = queueBase.get(queue);
-  try {
-    if (base === undefined) {
-      // Antrean tidak dibaca lewat loadQueue: pakai cara lama tanpa gabung.
-      await gh.putJsonFile('content/queue.json', queue, message);
-      return;
-    }
-    const merged = await gh.putMergedJsonFile('content/queue.json', base, queue, message);
-    // Simpan hasil gabungan sebagai dasar bila objek yang sama disimpan lagi.
-    if (merged && typeof merged === 'object') {
-      commitMerged(queue, merged);
-      queueBase.set(queue, JSON.parse(JSON.stringify(queue)));
-    }
-  } catch (err) {
-    await backupQueue(queue, message, err);
-    throw new Error(`Antrean gagal disimpan ke repo (${err.message}). Cadangan antrean sudah dikirim ke chat pemilik.`);
-  }
-}
-
-// Salin isi hasil gabungan ke objek antrean di memori supaya pemanggil melihat data terbaru.
+// Salin isi hasil gabungan ke objek di memori supaya pemanggil melihat data terbaru.
 function commitMerged(target, merged) {
   for (const k of Object.keys(target)) {
     if (!(k in merged)) delete target[k];
@@ -162,31 +143,64 @@ function commitMerged(target, merged) {
   Object.assign(target, merged);
 }
 
-// Bila penyimpanan gagal, kirim antrean sebagai berkas ke chat pemilik supaya
-// konten tidak hilang.
-async function backupQueue(queue, message) {
+// Simpan berkas JSON dengan pengaman gabung. Bila tetap gagal, kirim isinya ke
+// chat pemilik sebagai berkas cadangan supaya tidak ada perubahan yang hilang.
+async function saveJsonFile(filePath, label, obj, message) {
+  const base = fileBase.get(obj);
+  try {
+    if (base === undefined) {
+      // Tidak dibaca lewat pembaca berkas: pakai cara lama tanpa gabung.
+      await gh.putJsonFile(filePath, obj, message);
+      return;
+    }
+    const merged = await gh.putMergedJsonFile(filePath, base, obj, message);
+    if (merged && typeof merged === 'object') {
+      commitMerged(obj, merged);
+      fileBase.set(obj, JSON.parse(JSON.stringify(obj)));
+    }
+  } catch (err) {
+    await backupJson(filePath, label, obj, message);
+    throw new Error(`${label} gagal disimpan ke repo (${err.message}). Cadangan sudah dikirim ke chat pemilik.`);
+  }
+}
+
+async function backupJson(filePath, label, obj, message) {
   const chatId = OWNER || telegram.CHAT_ID();
   if (!chatId) return;
   try {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const name = filePath.split('/').pop();
     await telegram.sendDocumentText(
       chatId,
-      `cadangan-antrean-${stamp}.json`,
-      JSON.stringify(queue, null, 2) + '\n',
-      `Cadangan content/queue.json saat gagal menyimpan (${message}). Simpan berkas ini; konten tidak hilang.`
+      `cadangan-${name.replace(/\.json$/, '')}-${stamp}.json`,
+      JSON.stringify(obj, null, 2) + '\n',
+      `Cadangan ${filePath} saat gagal menyimpan (${message}). Simpan berkas ini; ${label.toLowerCase()} tidak hilang.`
     );
   } catch (e) {
-    console.error('cadangan antrean:', e.message);
+    console.error('cadangan berkas:', e.message);
   }
+}
+
+async function loadQueue() {
+  const json = (await gh.getJsonFile(QUEUE_FILE)).json;
+  return rememberBase(json);
+}
+
+async function saveQueue(queue, message) {
+  await saveJsonFile(QUEUE_FILE, 'Antrean', queue, message);
 }
 
 async function loadSettingsFile() {
   try {
-    const { json } = await gh.getJsonFile('content/settings.json');
-    return json || { mode: 'single' };
+    const { json } = await gh.getJsonFile(SETTINGS_FILE);
+    return rememberBase(json) || { mode: 'single' };
   } catch {
     return { mode: 'single' };
   }
+}
+
+async function saveSettings(settings, message) {
+  await saveJsonFile(SETTINGS_FILE, 'Pengaturan', settings, message);
 }
 
 async function loadMode() {
@@ -196,7 +210,7 @@ async function loadMode() {
 async function saveMode(mode) {
   const settings = await loadSettingsFile();
   settings.mode = mode;
-  await gh.putJsonFile('content/settings.json', settings, `mode: ${mode}`);
+  await saveSettings(settings, `mode: ${mode}`);
 }
 
 function maskKey(key) {
@@ -262,7 +276,7 @@ async function handleApiCommand(chatId, text, messageId) {
       model: ai.provider === 'gemini' && ai.model ? ai.model : GEMINI.model,
       keysEnc: encryptKeys(keys, secret),
     };
-    await gh.putJsonFile('content/settings.json', settings, 'api: atur kunci Gemini dari bot');
+    await saveSettings(settings, 'api: atur kunci Gemini dari bot');
     // Hapus pesan berisi kunci dari chat bila memungkinkan.
     if (messageId) {
       try {
@@ -292,7 +306,7 @@ async function handleApiCommand(chatId, text, messageId) {
       return;
     }
     settings.ai = { ...ai, model };
-    await gh.putJsonFile('content/settings.json', settings, `api: model ${model}`);
+    await saveSettings(settings, `api: model ${model}`);
     await telegram.sendMessage(chatId, `✅ Model AI diganti ke: ${model}`);
     return;
   }
@@ -301,7 +315,7 @@ async function handleApiCommand(chatId, text, messageId) {
     if (settings.ai) {
       delete settings.ai.keysEnc;
       if (!Object.keys(settings.ai).length) delete settings.ai;
-      await gh.putJsonFile('content/settings.json', settings, 'api: hapus kunci AI dari bot');
+      await saveSettings(settings, 'api: hapus kunci AI dari bot');
     }
     await telegram.sendMessage(
       chatId,
@@ -357,7 +371,7 @@ async function handleProfileCommand(chatId, text, cmd = '') {
       return;
     }
     settings.profile = { ...profile, whatsapp: waNew };
-    await gh.putJsonFile('content/settings.json', settings, `profil: wa ${waNew}`);
+    await saveSettings(settings, `profil: wa ${waNew}`);
     await telegram.sendMessage(chatId, `✅ Nomor WhatsApp diganti ke: ${waNew}\nhttps://wa.me/${waNew}`);
     return;
   }
@@ -378,7 +392,7 @@ async function handleProfileCommand(chatId, text, cmd = '') {
     settings.profile.whatsapp = waNew;
     msg += `\n✅ Nomor WhatsApp diganti ke: ${waNew}`;
   }
-  await gh.putJsonFile('content/settings.json', settings, `profil: ${newHandle}`);
+  await saveSettings(settings, `profil: ${newHandle}`);
   await telegram.sendMessage(chatId, `${msg}\n\nBerlaku untuk konten baru berikutnya.`);
 }
 
@@ -425,7 +439,7 @@ async function handleScheduleCommand(chatId, cmd, text) {
     }
     const next = normalizeSchedule({ ...current, feedSlots: slots });
     settings.schedule = next;
-    await gh.putJsonFile('content/settings.json', settings, `jadwal: ${next.feedSlots.map(formatMinutes).join(',')}`);
+    await saveSettings(settings, `jadwal: ${next.feedSlots.map(formatMinutes).join(',')}`);
     await telegram.sendMessage(chatId, `✅ Jadwal feed disimpan.\n${scheduleSummary(next)}\n\nJika antrean berisi lebih banyak konten dari jumlah jam, sisanya masuk ke hari berikutnya.`);
     return;
   }
@@ -441,7 +455,7 @@ async function handleScheduleCommand(chatId, cmd, text) {
     }
     const next = normalizeSchedule({ ...current, storyDelayMinutes: n });
     settings.schedule = next;
-    await gh.putJsonFile('content/settings.json', settings, `jadwal: jeda cerita ${n} menit`);
+    await saveSettings(settings, `jadwal: jeda cerita ${n} menit`);
     await telegram.sendMessage(chatId, `✅ Jeda cerita disimpan.\n${scheduleSummary(next)}`);
     return;
   }
@@ -459,7 +473,7 @@ async function handleScheduleCommand(chatId, cmd, text) {
     }
     const next = normalizeSchedule({ ...current, jitterMinutes: n });
     settings.schedule = next;
-    await gh.putJsonFile('content/settings.json', settings, `jadwal: acak +-${n} menit`);
+    await saveSettings(settings, `jadwal: acak +-${n} menit`);
     await telegram.sendMessage(chatId, `✅ Jam acak disimpan.\n${scheduleSummary(next)}`);
     return;
   }
@@ -505,7 +519,7 @@ async function handleAutoCommand(chatId, text) {
 
   if (['on', 'nyala', 'aktif', '1', 'ya'].includes(arg)) {
     settings.autoApprove = true;
-    await gh.putJsonFile('content/settings.json', settings, 'auto: persetujuan otomatis aktif');
+    await saveSettings(settings, 'auto: persetujuan otomatis aktif');
     await telegram.sendMessage(
       chatId,
       [
@@ -521,7 +535,7 @@ async function handleAutoCommand(chatId, text) {
 
   if (['off', 'mati', 'nonaktif', '0', 'tidak'].includes(arg)) {
     settings.autoApprove = false;
-    await gh.putJsonFile('content/settings.json', settings, 'auto: persetujuan otomatis mati');
+    await saveSettings(settings, 'auto: persetujuan otomatis mati');
     await telegram.sendMessage(
       chatId,
       '❌ Persetujuan otomatis MATI.\nSetiap konten baru menunggu tombol Setujui di Telegram.'
@@ -539,7 +553,7 @@ async function handleAutoCommand(chatId, text) {
       return;
     }
     settings.autoLimit = { ...limit, dailyMax: n };
-    await gh.putJsonFile('content/settings.json', settings, `auto: batas harian ${n} konten`);
+    await saveSettings(settings, `auto: batas harian ${n} konten`);
     await telegram.sendMessage(
       chatId,
       `✅ Batas harian persetujuan otomatis disimpan: ${n} konten per hari.\n` +
@@ -552,7 +566,7 @@ async function handleAutoCommand(chatId, text) {
     const a = String(parts[2] || '').toLowerCase();
     if (['off', 'mati', 'nonaktif'].includes(a) || (a === '0' && !parts[3])) {
       settings.autoLimit = { ...limit, quietStart: 0, quietEnd: 0 };
-      await gh.putJsonFile('content/settings.json', settings, 'auto: jam tenang mati');
+      await saveSettings(settings, 'auto: jam tenang mati');
       await telegram.sendMessage(chatId, '✅ Jam tenang dimatikan. Persetujuan otomatis bisa berjalan kapan saja.');
       return;
     }
@@ -571,7 +585,7 @@ async function handleAutoCommand(chatId, text) {
       return;
     }
     settings.autoLimit = { ...limit, quietStart: start, quietEnd: end };
-    await gh.putJsonFile('content/settings.json', settings, `auto: jam tenang ${formatMinutes(start)}-${formatMinutes(end)}`);
+    await saveSettings(settings, `auto: jam tenang ${formatMinutes(start)}-${formatMinutes(end)}`);
     await telegram.sendMessage(
       chatId,
       `✅ Jam tenang disimpan: ${formatMinutes(start)}–${formatMinutes(end)} WIB.\n` +
@@ -597,7 +611,7 @@ async function handleTokenCommand(chatId, text) {
   const arg = String(text.trim().split(/\s+/)[1] || '').toLowerCase();
   if (['baru', 'ganti', 'perbarui', 'reset'].includes(arg)) {
     recordTokenStart(settings, new Date());
-    await gh.putJsonFile('content/settings.json', settings, 'token: catat token Meta baru');
+    await saveSettings(settings, 'token: catat token Meta baru');
     await telegram.sendMessage(
       chatId,
       [
