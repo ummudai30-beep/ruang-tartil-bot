@@ -808,9 +808,18 @@
         "topik": "",
         "arahan": "uji render massal"
       },
-      "renderedAt": "2027-01-01T06:35:44.366Z",
-      "media": null,
-      "storagePaths": []
+      "renderedAt": "2027-01-01T08:17:23.192Z",
+      "media": {
+        "mode": "cerita",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1333-stz/posts/c-20270101-1333-stz.mp4",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1333-stz/stories/c-20270101-1333-stz.mp4",
+        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1333-stz/posts/c-20270101-1333-stz.mp4",
+        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1333-stz/stories/c-20270101-1333-stz.mp4"
+      },
+      "storagePaths": [
+        "items/c-20270101-1333-stz/posts/c-20270101-1333-stz.mp4",
+        "items/c-20270101-1333-stz/stories/c-20270101-1333-stz.mp4"
+      ]
     },
     {
       "id": "c-20270101-1333-ytk",
