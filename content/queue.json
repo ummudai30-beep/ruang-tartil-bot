@@ -658,7 +658,7 @@
     {
       "id": "c-20270101-1009-8t2",
       "createdAt": "2027-01-01T03:09:57.914Z",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Mitos vs Fakta",
@@ -699,10 +699,14 @@
         ],
         "story": "public/stories/c-20270101-1009-8t2.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-01T08:54:00.000Z",
+        "story": "2027-01-01T09:24:00.000Z"
+      },
       "published": {},
       "photoCredit": "",
-      "renderedAt": "2027-01-01T03:10:35.430Z"
+      "renderedAt": "2027-01-01T03:10:35.430Z",
+      "approvedAt": "2027-01-01T03:44:22.320Z"
     }
   ]
 }
