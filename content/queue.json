@@ -3583,7 +3583,7 @@
       "id": "c-20270101-2036-x3q",
       "createdAt": "2027-01-01T13:36:59.078Z",
       "planFor": "2027-01-02",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Adab",
@@ -3624,7 +3624,10 @@
         ],
         "story": "public/stories/c-20270101-2036-x3q.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-02T14:08:00.000Z",
+        "story": "2027-01-02T14:38:00.000Z"
+      },
       "published": {},
       "revisionOf": "c-20270101-1906-grj",
       "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
@@ -3648,7 +3651,8 @@
         "items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-4-poin-3.png",
         "items/c-20270101-2036-x3q/posts/c-20270101-2036-x3q-5-penutup.png",
         "items/c-20270101-2036-x3q/stories/c-20270101-2036-x3q.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T17:53:13.567Z"
     },
     {
       "id": "c-20270101-2038-ag8",
