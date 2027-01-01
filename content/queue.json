@@ -1361,7 +1361,7 @@
       "id": "c-20270101-1906-zdg",
       "createdAt": "2027-01-01T12:06:59.146Z",
       "planFor": "2027-01-03",
-      "status": "review",
+      "status": "revisi",
       "mode": "cerita",
       "source": "ai",
       "category": "Mad",
@@ -1404,17 +1404,11 @@
         "arahan": ""
       },
       "renderedAt": "2027-01-01T12:14:34.531Z",
-      "media": {
-        "mode": "cerita",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-zdg/posts/c-20270101-1906-zdg.mp4",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-zdg/stories/c-20270101-1906-zdg.mp4",
-        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-zdg/posts/c-20270101-1906-zdg.mp4",
-        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-zdg/stories/c-20270101-1906-zdg.mp4"
-      },
-      "storagePaths": [
-        "items/c-20270101-1906-zdg/posts/c-20270101-1906-zdg.mp4",
-        "items/c-20270101-1906-zdg/stories/c-20270101-1906-zdg.mp4"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-01T13:38:07.830Z",
+      "mediaDeletedReason": "dibatalkan",
+      "note": "Sedang direvisi editor"
     },
     {
       "id": "c-20270101-1907-z3b",
