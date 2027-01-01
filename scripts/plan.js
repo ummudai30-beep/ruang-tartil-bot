@@ -16,11 +16,12 @@ const {
   normalizeFocus,
   normalizeThemes,
   randomMode,
+  dayThemes,
   findDuplicateTitle,
   uniqueTitle,
 } = require('../lib/common');
-const { asPlanner, asEditor, aiEnabled, pickLibraryItem, libraryDraft } = require('../lib/ai');
-const { pickStyle, applyLibraryStyle } = require('../lib/style');
+const { asPlanner, asEditor, aiEnabled, pickLibraryItem, libraryDraft, arabCategories } = require('../lib/ai');
+const { pickStyle, compositionKey, applyLibraryStyle } = require('../lib/style');
 const telegram = require('../lib/telegram');
 const weekPlan = require('../lib/week-plan');
 
@@ -44,11 +45,13 @@ function isVideoMode(mode) {
   return mode === 'cerita' || mode === 'motion';
 }
 
-function autoForDay(queue, dayKey, settings) {
+function autoForDay(queue, dayKey, settings, posts) {
   const dayItems = queue.items.filter(
     (i) => i.source !== 'foto' && !i.revisionOf && (i.planFor || wibDate(i.createdAt)) === dayKey
   );
   if (dayItems.length >= AUTO_PER_DAY) return null;
+  // Tema satu hari: tiap konten berbeda tema (6 tema dipakai semua).
+  const themesToday = dayThemes(settings || {}, posts || { items: [] }, dayKey, AUTO_PER_DAY);
   const random = String((settings && settings.mode) || '') === 'acak';
   const dayNum = Math.floor(Date.parse(`${dayKey}T00:00:00Z`) / 86400000);
   const videoPos = ((dayNum % AUTO_PER_DAY) + AUTO_PER_DAY) % AUTO_PER_DAY;
@@ -65,7 +68,8 @@ function autoForDay(queue, dayKey, settings) {
   // Bila video hari itu sudah dibuat, ganti dengan gambar.
   const videosToday = dayItems.filter((i) => isVideoMode(normalizeMode(i.mode))).length;
   if (isVideoMode(mode) && videosToday >= VIDEO_PER_DAY) mode = random ? (Math.random() < 0.5 ? 'single' : 'carousel') : 'single';
-  return { mode, index: idx, branding: idx === 2 || idx === 5, dayKey };
+  const category = themesToday[idx] || '';
+  return { mode, index: idx, branding: category === 'Branding', dayKey, category };
 }
 
 async function planOne(opts) {
@@ -99,8 +103,26 @@ async function planOne(opts) {
   const recentTitles = queue.items.slice(-10).map((i) => i.title);
   const usedLibraryIds = queue.items.map((i) => i.libraryId).filter(Boolean);
 
-  // Gaya penulisan bergiliran tiap konten agar caption tidak monoton.
-  const style = pickStyle(queue);
+  const id = newItemId();
+  const rawMode = base && base.mode ? base.mode : planSlot ? planSlot.mode : requestedMode || (auto ? auto.mode : '') || settings.mode;
+  const chosenMode =
+    base && base.mode
+      ? base.mode
+      : normalizeMode(normalizeModeChoice(rawMode) === 'acak' ? randomMode() : rawMode);
+  const forcedCategory = planSlot && planSlot.category ? planSlot.category : auto && auto.category ? auto.category : '';
+
+  // Gaya penulisan bergiliran tiap konten agar caption tidak monoton. Konten
+  // dalam satu hari tidak boleh memakai komposisi gambar yang sama.
+  const arabCats = arabCategories(posts);
+  const arabPredicted = Boolean((base && base.arab) || (forcedCategory && arabCats.includes(forcedCategory)));
+  const usedKeys = queue.items
+    .filter((i) => i.source !== 'foto' && !i.revisionOf && (i.planFor || wibDate(i.createdAt)) === dayKey)
+    .map((i) => compositionKey(i.style, { mode: normalizeMode(i.mode), arab: Boolean(i.arab) }))
+    .filter(Boolean);
+  const style = pickStyle(queue, {
+    usedKeys,
+    compositionKey: (sid) => compositionKey(sid, { mode: chosenMode, arab: arabPredicted }),
+  });
 
   // 1. Perencana
   let draft;
@@ -131,7 +153,7 @@ async function planOne(opts) {
       branding,
       focus: efektif,
       themes: allowedThemes,
-      forcedCategory: planSlot ? planSlot.category : '',
+      forcedCategory,
     });
   }
   // Mode pustaka: susun ulang caption sesuai gaya. Mode AI: gaya diminta ke AI.
@@ -227,12 +249,6 @@ async function planOne(opts) {
   console.log(`[Editor/${mode}] selesai: ${edited.title}`);
 
   // 3. Simpan ke antrean
-  const id = newItemId();
-  const rawMode = base && base.mode ? base.mode : planSlot ? planSlot.mode : requestedMode || (auto ? auto.mode : '') || settings.mode;
-  const chosenMode =
-    base && base.mode
-      ? base.mode
-      : normalizeMode(normalizeModeChoice(rawMode) === 'acak' ? randomMode() : rawMode);
   const item = {
     id,
     createdAt: new Date().toISOString(),
@@ -337,7 +353,7 @@ async function main() {
     if (!requestedMode && !revisionOf) {
       for (let guard = 0; guard < 90; guard++) {
         const key = wibDate(new Date(Date.now() + dayOffset * 86400000));
-        auto = autoForDay(queue, key, settings);
+        auto = autoForDay(queue, key, settings, posts);
         if (auto) break;
         dayOffset += 1;
       }

@@ -13,6 +13,7 @@ const {
   autoApproveCheck,
   computeSchedule,
   formatWib,
+  wibDateKey,
 } = require('../lib/common');
 const { renderFeed, renderStory } = require('../lib/render');
 const { renderCarouselSlides, renderClosingSlide } = require('../lib/carousel');
@@ -87,12 +88,29 @@ async function uploadMedia(item, images) {
   }
 }
 
-async function renderSingle(item, config) {
+// Nama foto yang sudah dipakai konten lain di hari yang sama, supaya tiap
+// postingan dalam satu hari memakai gambar yang berbeda.
+function dayPhotoExcludes(queue, item) {
+  const day = item.planFor || wibDateKey(item.createdAt || new Date());
+  return [
+    ...new Set(
+      (queue.items || [])
+        .filter((i) => i.id !== item.id && (i.planFor || wibDateKey(i.createdAt || new Date())) === day)
+        .map((i) => i.photoFile)
+        .filter(Boolean)
+    ),
+  ];
+}
+
+async function renderSingle(item, config, photoOptions = {}) {
   const feedAbs = path.join(ROOT, 'public', 'posts', `${item.id}.png`);
   const storyAbs = path.join(ROOT, 'public', 'stories', `${item.id}.png`);
 
-  const { image: photo, credit } = item.arab ? { image: null, credit: '' } : await fetchPhoto(item);
+  const { image: photo, credit, file } = item.arab
+    ? { image: null, credit: '', file: '' }
+    : await fetchPhoto(item, photoOptions);
   item.photoCredit = credit || '';
+  item.photoFile = file || '';
   await renderFeed(item, config, feedAbs, { photo });
   console.log(`Feed  : ${toRel(feedAbs)}${item.arab ? ' (tata letak Arab)' : photo ? ' (foto latar)' : ''}`);
 
@@ -102,12 +120,15 @@ async function renderSingle(item, config) {
   return { mode: 'single', feed: toRel(feedAbs), story: toRel(storyAbs) };
 }
 
-async function renderCarousel(item, config) {
+async function renderCarousel(item, config, photoOptions = {}) {
   // Tema terang tidak memakai foto sama sekali, jadi tidak perlu mengambil foto
   // atau menulis baris kredit di caption.
   const pakaiFoto = carouselThemeFor(item.style) !== 'terang';
-  const { image: photo, credit } = pakaiFoto ? await fetchPhoto(item) : { image: null, credit: '' };
+  const { image: photo, credit, file } = pakaiFoto
+    ? await fetchPhoto(item, photoOptions)
+    : { image: null, credit: '', file: '' };
   item.photoCredit = credit || '';
+  item.photoFile = file || '';
   const slidesAbs = await renderCarouselSlides(
     item,
     config,
@@ -239,13 +260,17 @@ async function renderOne(itemId) {
           : `Mode render: ${mode}`
   );
 
+  const photoOptions = { exclude: dayPhotoExcludes(queue, item) };
+  // Hanya mode single/carousel yang memakai foto bawaan. Mode lain tidak,
+  // jadi nama foto lamanya dilepas agar tidak menahan foto untuk konten lain.
+  if (isPhotoCarousel || isPhoto || mode === 'motion' || mode === 'cerita') item.photoFile = '';
   let images;
   if (isPhotoCarousel) images = await renderPhotoCarousel(item, posts.config);
   else if (isPhoto) images = await renderPhoto(item);
-  else if (mode === 'carousel') images = await renderCarousel(item, posts.config);
+  else if (mode === 'carousel') images = await renderCarousel(item, posts.config, photoOptions);
   else if (mode === 'motion') images = await renderMotion(item, posts.config);
   else if (mode === 'cerita') images = await renderCerita(item, posts.config);
-  else images = await renderSingle(item, posts.config);
+  else images = await renderSingle(item, posts.config, photoOptions);
 
   item.mode = mode;
   item.images = images;
