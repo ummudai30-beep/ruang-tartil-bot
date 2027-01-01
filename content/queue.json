@@ -994,7 +994,7 @@
       "id": "c-20270101-1850-j4s",
       "createdAt": "2027-01-01T11:50:05.402Z",
       "planFor": "2027-01-02",
-      "status": "scheduled",
+      "status": "published",
       "mode": "single",
       "source": "ai",
       "category": "Fakta Singkat",
@@ -1032,7 +1032,22 @@
         "feed": "2027-01-01T11:59:00.000Z",
         "story": "2027-01-01T12:29:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18098590811213369",
+          "permalink": "https://www.instagram.com/p/DhqdG3-jew7/",
+          "at": "2027-01-01T18:33:19.059Z"
+        },
+        "facebook": {
+          "id": "122100830535605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122100830553605882",
+          "at": "2027-01-01T18:33:26.134Z"
+        },
+        "story": {
+          "id": "17961986508347473",
+          "at": "2027-01-01T18:33:39.122Z"
+        }
+      },
       "brief": {
         "topik": "Keutamaan Membaca Al-Qur'an Sejak Dini",
         "arahan": ""
@@ -1048,7 +1063,8 @@
         "items/c-20270101-1850-j4s/posts/c-20270101-1850-j4s.png",
         "items/c-20270101-1850-j4s/stories/c-20270101-1850-j4s.png"
       ],
-      "approvedAt": "2027-01-01T11:53:13.258Z"
+      "approvedAt": "2027-01-01T11:53:13.258Z",
+      "publishedAt": "2027-01-01T18:33:39.122Z"
     },
     {
       "id": "c-20270101-1906-ok0",
@@ -1128,7 +1144,7 @@
       "id": "c-20270101-1906-6qd",
       "createdAt": "2027-01-01T12:06:50.515Z",
       "planFor": "2027-01-02",
-      "status": "scheduled",
+      "status": "published",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -1166,7 +1182,22 @@
         "feed": "2027-01-01T14:04:00.000Z",
         "story": "2027-01-01T14:34:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18077928887610338",
+          "permalink": "https://www.instagram.com/p/DhqdK4njVKf/",
+          "at": "2027-01-01T18:33:51.755Z"
+        },
+        "facebook": {
+          "id": "122100830739605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122100830763605882",
+          "at": "2027-01-01T18:33:56.050Z"
+        },
+        "story": {
+          "id": "18096022670264947",
+          "at": "2027-01-01T18:34:08.318Z"
+        }
+      },
       "brief": {
         "topik": "Belajar Tartil Menyenangkan di Ruang Tartil",
         "arahan": ""
@@ -1182,7 +1213,8 @@
         "items/c-20270101-1906-6qd/posts/c-20270101-1906-6qd.png",
         "items/c-20270101-1906-6qd/stories/c-20270101-1906-6qd.png"
       ],
-      "approvedAt": "2027-01-01T13:36:21.764Z"
+      "approvedAt": "2027-01-01T13:36:21.764Z",
+      "publishedAt": "2027-01-01T18:34:08.318Z"
     },
     {
       "id": "c-20270101-1906-grj",
