@@ -2635,7 +2635,7 @@
       "storagePaths": [],
       "mediaDeletedAt": "2027-01-01T18:03:49.906Z",
       "mediaDeletedReason": "dibatalkan",
-      "note": "Direvisi: ganti photo"
+      "note": "Direvisi menjadi c-20270102-0104-mkn"
     },
     {
       "id": "c-20270101-1922-9h2",
@@ -3871,6 +3871,44 @@
       "mediaDeletedAt": "2027-01-01T17:56:27.354Z",
       "mediaDeletedReason": "dibatalkan",
       "rejectedAt": "2027-01-01T17:56:26.519Z"
+    },
+    {
+      "id": "c-20270102-0104-mkn",
+      "createdAt": "2027-01-01T18:04:33.998Z",
+      "planFor": "2027-01-06",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Branding",
+      "style": "nasihat",
+      "title": "Tempat Ngaji Seru untuk Buah Hati",
+      "points": [
+        "Suasana belajar online yang ramah, hangat, dan menyenangkan bagi anak.",
+        "Didampingi guru sabar dan telaten membimbing bacaan dengan benar.",
+        "Belajar bersama teman sebaya membuat anak makin semangat."
+      ],
+      "caption": "Mendampingi anak belajar Al-Qur'an kini terasa lebih hangat di kelas tartil online Ruang Tartil untuk anak TK-SMP. Suasana yang asyik membuat mereka tumbuh mencintai kalam-Nya sejak dini. Yuk, Ayah Bunda, temani langkah kecilnya bersama kami hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Temani buah hati tercinta belajar Al-Qur'an dengan suasana yang hangat.",
+      "storyLines": [
+        "Mencari tempat mengaji yang ramah untuk buah hati?",
+        "Ruang Tartil hadir membawa suasana belajar yang menyenangkan.",
+        "Anak belajar bersama teman sebaya dengan guru yang sabar.",
+        "Mereka dibimbing membaca Al-Qur'an dengan tartil dan benar.",
+        "Yuk, Ayah Bunda daftarkan si kecil sekarang juga!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270101-1922-8mi"
     }
   ]
 }
