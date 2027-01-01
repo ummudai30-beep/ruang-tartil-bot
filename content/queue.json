@@ -3905,10 +3905,28 @@
         "Guru kami siap membimbing anak secara telaten.",
         "Yuk dampingi anak belajar bersama Ruang Tartil."
       ],
-      "images": null,
+      "images": {
+        "mode": "cerita",
+        "feed": "public/posts/c-20270102-0104-0hb.mp4",
+        "feedVideo": "public/posts/c-20270102-0104-0hb.mp4",
+        "story": "public/stories/c-20270102-0104-0hb.mp4",
+        "storyVideo": "public/stories/c-20270102-0104-0hb.mp4"
+      },
       "schedule": null,
       "published": {},
-      "revisionOf": "c-20270101-1922-9h2"
+      "revisionOf": "c-20270101-1922-9h2",
+      "renderedAt": "2027-01-01T18:07:31.885Z",
+      "media": {
+        "mode": "cerita",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4",
+        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
+        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4"
+      },
+      "storagePaths": [
+        "items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
+        "items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4"
+      ]
     }
   ]
 }
