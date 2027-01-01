@@ -3093,7 +3093,7 @@
       "id": "c-20270101-1923-b7s",
       "createdAt": "2027-01-01T12:23:20.154Z",
       "planFor": "2027-01-08",
-      "status": "review",
+      "status": "scheduled",
       "mode": "cerita",
       "source": "ai",
       "category": "Tajwid Dasar",
@@ -3129,7 +3129,10 @@
         "story": "public/stories/c-20270101-1923-b7s.mp4",
         "storyVideo": "public/stories/c-20270101-1923-b7s.mp4"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-03T13:53:00.000Z",
+        "story": "2027-01-03T14:23:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Kisah Sukses Anak Lancar Membaca",
@@ -3146,7 +3149,8 @@
       "storagePaths": [
         "items/c-20270101-1923-b7s/posts/c-20270101-1923-b7s.mp4",
         "items/c-20270101-1923-b7s/stories/c-20270101-1923-b7s.mp4"
-      ]
+      ],
+      "approvedAt": "2027-01-01T17:58:05.332Z"
     },
     {
       "id": "c-20270101-1923-hr0",
