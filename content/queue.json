@@ -410,6 +410,35 @@
       "renderedAt": "2026-12-31T19:38:03.214Z",
       "reviewRemindedAt": "2026-12-31T23:02:32.003Z",
       "approvedAt": "2026-12-31T23:44:28.620Z"
+    },
+    {
+      "id": "c-20270101-0720-98q",
+      "createdAt": "2027-01-01T00:20:17.437Z",
+      "status": "review",
+      "mode": "single",
+      "source": "ai",
+      "category": "Tips",
+      "style": "sorot",
+      "title": "Dampingi Anak Membaca Al-Qur'an",
+      "points": [
+        "Temani anak duduk bersama dengan tenang saat waktu mengaji tiba setiap hari.",
+        "Dengarkan bacaan anak dengan sabar dan berikan senyuman saat mereka berusaha.",
+        "Ajak anak belajar bersama guru yang ramah di kelas Ruang Tartil."
+      ],
+      "caption": "Mendampingi buah hati mengaji adalah momen emas untuk mendekatkan mereka pada cinta Al-Qur'an. Yuk, hadirkan suasana belajar yang hangat dan menyenangkan bersama kelas tartil online untuk anak TK–SMP di Ruang Tartil. Bagaimana cara Ayah dan Bunda memotivasi si kecil hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, luangkan waktu sebentar untuk menemani anak mengaji hari ini.",
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
