@@ -2515,7 +2515,7 @@
       "id": "c-20270101-1922-jfc",
       "createdAt": "2027-01-01T12:22:23.186Z",
       "planFor": "2027-01-06",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Adab",
@@ -2556,7 +2556,10 @@
         ],
         "story": "public/stories/c-20270101-1922-jfc.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T12:06:00.000Z",
+        "story": "2027-01-04T12:36:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Adab Mendengarkan Orang Membaca Al-Qur'an",
@@ -2583,7 +2586,8 @@
         "items/c-20270101-1922-jfc/posts/c-20270101-1922-jfc-4-poin-3.png",
         "items/c-20270101-1922-jfc/posts/c-20270101-1922-jfc-5-penutup.png",
         "items/c-20270101-1922-jfc/stories/c-20270101-1922-jfc.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T18:07:42.786Z"
     },
     {
       "id": "c-20270101-1922-8mi",
