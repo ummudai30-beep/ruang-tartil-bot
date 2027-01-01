@@ -481,7 +481,7 @@
     {
       "id": "c-20270101-0727-cga",
       "createdAt": "2027-01-01T00:27:52.872Z",
-      "status": "review",
+      "status": "rejected",
       "mode": "cerita",
       "source": "ai",
       "category": "Tips",
@@ -512,7 +512,8 @@
       },
       "schedule": null,
       "published": {},
-      "renderedAt": "2027-01-01T00:31:03.211Z"
+      "renderedAt": "2027-01-01T00:31:03.211Z",
+      "rejectedAt": "2027-01-01T00:42:00.638Z"
     }
   ]
 }
