@@ -960,7 +960,22 @@
         "#HurufHijaiyah",
         "#BelajarAlQuran"
       ],
-      "photoCredit": ""
+      "photoCredit": "",
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270101-uji-hapus.png",
+        "story": "public/stories/c-20270101-uji-hapus.png"
+      },
+      "renderedAt": "2027-01-01T08:31:03.439Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-uji-hapus/posts/c-20270101-uji-hapus.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-uji-hapus/stories/c-20270101-uji-hapus.png"
+      },
+      "storagePaths": [
+        "items/c-20270101-uji-hapus/posts/c-20270101-uji-hapus.png",
+        "items/c-20270101-uji-hapus/stories/c-20270101-uji-hapus.png"
+      ]
     }
   ]
 }
