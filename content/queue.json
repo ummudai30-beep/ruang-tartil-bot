@@ -244,27 +244,11 @@
       "renderedAt": "2027-01-01T08:12:52.308Z",
       "reviewRemindedAt": "2026-12-31T23:02:32.003Z",
       "photoCredit": "",
-      "media": {
-        "mode": "carousel",
-        "carousel": [
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-1-cover.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-2-poin-1.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-3-poin-2.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-4-poin-3.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-5-penutup.png"
-        ],
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-1-cover.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20261231-1605-h0z/stories/c-20261231-1605-h0z.png"
-      },
-      "storagePaths": [
-        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-1-cover.png",
-        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-2-poin-1.png",
-        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-3-poin-2.png",
-        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-4-poin-3.png",
-        "items/c-20261231-1605-h0z/posts/c-20261231-1605-h0z-5-penutup.png",
-        "items/c-20261231-1605-h0z/stories/c-20261231-1605-h0z.png"
-      ],
-      "rejectedAt": "2027-01-01T08:15:03.179Z"
+      "media": null,
+      "storagePaths": [],
+      "rejectedAt": "2027-01-01T08:15:03.179Z",
+      "mediaDeletedAt": "2027-01-01T08:30:36.174Z",
+      "mediaDeletedReason": "dibatalkan"
     },
     {
       "id": "c-20261231-1859-ul1",
@@ -766,7 +750,7 @@
       "id": "c-20270101-1333-stz",
       "createdAt": "2027-01-01T06:33:44.613Z",
       "planFor": "2027-01-02",
-      "status": "scheduled",
+      "status": "published",
       "mode": "cerita",
       "source": "ai",
       "category": "Tips",
@@ -806,7 +790,22 @@
         "feed": "2027-01-01T08:27:11.993Z",
         "story": "2027-01-01T08:27:11.993Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18112487240342020",
+          "permalink": "https://www.instagram.com/reel/DhpX6KQB2Sg/",
+          "at": "2027-01-01T08:28:58.983Z"
+        },
+        "facebook": {
+          "id": "2387383641800906",
+          "permalink": "/reel/2387383641800906/",
+          "at": "2027-01-01T08:29:03.612Z"
+        },
+        "story": {
+          "id": "18194698540418764",
+          "at": "2027-01-01T08:30:34.503Z"
+        }
+      },
       "brief": {
         "topik": "",
         "arahan": "uji render massal"
@@ -824,7 +823,8 @@
         "items/c-20270101-1333-stz/stories/c-20270101-1333-stz.mp4"
       ],
       "approvedAt": "2027-01-01T08:27:11.993Z",
-      "publishNow": true
+      "publishNow": true,
+      "publishedAt": "2027-01-01T08:30:34.503Z"
     },
     {
       "id": "c-20270101-1333-ytk",
