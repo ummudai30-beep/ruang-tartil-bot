@@ -766,7 +766,7 @@
       "id": "c-20270101-1333-stz",
       "createdAt": "2027-01-01T06:33:44.613Z",
       "planFor": "2027-01-02",
-      "status": "review",
+      "status": "scheduled",
       "mode": "cerita",
       "source": "ai",
       "category": "Tips",
@@ -802,7 +802,10 @@
         "story": "public/stories/c-20270101-1333-stz.mp4",
         "storyVideo": "public/stories/c-20270101-1333-stz.mp4"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-01T08:27:11.993Z",
+        "story": "2027-01-01T08:27:11.993Z"
+      },
       "published": {},
       "brief": {
         "topik": "",
@@ -819,7 +822,9 @@
       "storagePaths": [
         "items/c-20270101-1333-stz/posts/c-20270101-1333-stz.mp4",
         "items/c-20270101-1333-stz/stories/c-20270101-1333-stz.mp4"
-      ]
+      ],
+      "approvedAt": "2027-01-01T08:27:11.993Z",
+      "publishNow": true
     },
     {
       "id": "c-20270101-1333-ytk",
