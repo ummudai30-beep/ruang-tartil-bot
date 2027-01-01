@@ -3730,7 +3730,7 @@
       "id": "c-20270101-2041-t5o",
       "createdAt": "2027-01-01T13:41:28.085Z",
       "planFor": "2027-01-05",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -3764,7 +3764,10 @@
         "feed": "public/posts/c-20270101-2041-t5o.png",
         "story": "public/stories/c-20270101-2041-t5o.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-02T11:56:00.000Z",
+        "story": "2027-01-02T12:26:00.000Z"
+      },
       "published": {},
       "revisionOf": "c-20270101-1921-sym",
       "photoCredit": "",
@@ -3777,7 +3780,8 @@
       "storagePaths": [
         "items/c-20270101-2041-t5o/posts/c-20270101-2041-t5o.png",
         "items/c-20270101-2041-t5o/stories/c-20270101-2041-t5o.png"
-      ]
+      ],
+      "approvedAt": "2027-01-01T16:24:48.318Z"
     }
   ]
 }
