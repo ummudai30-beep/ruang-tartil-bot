@@ -3804,7 +3804,7 @@
       "id": "c-20270102-0052-m05",
       "createdAt": "2027-01-01T17:52:22.389Z",
       "planFor": "2027-01-04",
-      "status": "review",
+      "status": "rejected",
       "mode": "cerita",
       "source": "ai",
       "category": "Makhraj",
@@ -3844,17 +3844,11 @@
       "published": {},
       "revisionOf": "c-20270101-2040-ruw",
       "renderedAt": "2027-01-01T17:55:20.095Z",
-      "media": {
-        "mode": "cerita",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0052-m05/posts/c-20270102-0052-m05.mp4",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0052-m05/stories/c-20270102-0052-m05.mp4",
-        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0052-m05/posts/c-20270102-0052-m05.mp4",
-        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0052-m05/stories/c-20270102-0052-m05.mp4"
-      },
-      "storagePaths": [
-        "items/c-20270102-0052-m05/posts/c-20270102-0052-m05.mp4",
-        "items/c-20270102-0052-m05/stories/c-20270102-0052-m05.mp4"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-01T17:56:27.354Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-01T17:56:26.519Z"
     }
   ]
 }
