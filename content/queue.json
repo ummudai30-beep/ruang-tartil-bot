@@ -4013,6 +4013,44 @@
       "mediaDeletedAt": "2027-01-02T01:33:02.337Z",
       "mediaDeletedReason": "dibatalkan",
       "rejectedAt": "2027-01-02T01:33:01.474Z"
+    },
+    {
+      "id": "c-20270102-0923-6xq",
+      "createdAt": "2027-01-02T02:23:43.649Z",
+      "planFor": "2027-01-02",
+      "status": "review",
+      "mode": "carousel",
+      "tampilan": "senja",
+      "source": "ai",
+      "category": "Adab",
+      "style": "santai",
+      "title": "Panduan Mudah Adab Mushaf Anak",
+      "points": [
+        "Pastikan anak berwudu sebelum menyentuh mushaf Al-Qur'an.",
+        "Bimbing anak memegang mushaf dengan tangan kanan.",
+        "Letakkan mushaf di tempat bersih dan tidak di lantai."
+      ],
+      "caption": "Hai Ayah Bunda, membiasakan adab sejak kecil bikin anak makin cinta Al-Qur'an. Yuk, dampingi proses belajar mereka bersama kelas tartil online untuk anak TK-SMP di Ruang Tartil! Bagaimana cara favorit Ayah Bunda mengenalkan adab mengaji di rumah?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk ajarkan anak adab memegang Al-Qur'an sejak dini agar berkah.",
+      "storyLines": [
+        "Hai Ayah Bunda, yuk biasakan anak berwudu sebelum mengaji.",
+        "Ajarkan mereka selalu memegang mushaf dengan tangan kanan ya.",
+        "Ingatkan juga untuk meletakkan mushaf di tempat yang bersih.",
+        "Yuk dampingi buah hati belajar bersama Ruang Tartil.",
+        "Semoga kecintaan mereka pada Al-Qur'an terus tumbuh ya."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
