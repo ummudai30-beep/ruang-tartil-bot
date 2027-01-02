@@ -5068,7 +5068,7 @@
       "id": "c-20270102-0943-me3",
       "createdAt": "2027-01-02T02:43:20.265Z",
       "planFor": "2027-01-11",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "tampilan": "panel",
       "source": "ai",
@@ -5103,7 +5103,10 @@
         "feed": "public/posts/c-20270102-0943-me3.png",
         "story": "public/stories/c-20270102-0943-me3.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-05T06:00:00.000Z",
+        "story": "2027-01-05T06:30:00.000Z"
+      },
       "published": {},
       "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
       "photoFile": "membaca-quran.jpg",
@@ -5116,7 +5119,8 @@
       "storagePaths": [
         "items/c-20270102-0943-me3/posts/c-20270102-0943-me3.png",
         "items/c-20270102-0943-me3/stories/c-20270102-0943-me3.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T02:55:11.341Z"
     },
     {
       "id": "c-20270102-0943-lem",
@@ -5166,7 +5170,7 @@
       "storagePaths": [],
       "mediaDeletedAt": "2027-01-02T02:54:40.204Z",
       "mediaDeletedReason": "dibatalkan",
-      "note": "Direvisi: pakai huruf hijaiyah dari pustaka"
+      "note": "Direvisi menjadi c-20270102-0955-5ix"
     },
     {
       "id": "c-20270102-0944-xiw",
@@ -5425,6 +5429,49 @@
         "items/c-20270102-0944-shn/stories/c-20270102-0944-shn.mp4"
       ],
       "approvedAt": "2027-01-02T02:51:29.666Z"
+    },
+    {
+      "id": "c-20270102-0955-5ix",
+      "createdAt": "2027-01-02T02:55:21.894Z",
+      "planFor": "2027-01-12",
+      "status": "review",
+      "mode": "single",
+      "tampilan": "lengkung",
+      "source": "ai",
+      "category": "Makhraj",
+      "style": "singkat",
+      "title": "Beda Qaf dan Kaf?",
+      "points": [
+        "Qaf keluar dari pangkal lidah bagian belakang.",
+        "Kaf keluar dari pangkal lidah agak depan.",
+        "Qaf berbunyi tebal, sedangkan Kaf lebih tipis."
+      ],
+      "caption": "Ayah dan Bunda, yuk latih makhraj anak agar bacaan Al-Qur'an semakin fasih. Bergabunglah bersama kelas tartil online untuk anak TK-SMP di Ruang Tartil. Mana huruf yang paling sulit diucapkan anak?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, latih makhraj Qaf dan Kaf bersama Ruang Tartil!",
+      "storyLines": [
+        "Ayo Ayah Bunda, latih makhraj anak hari ini.",
+        "Huruf Qaf dari pangkal lidah belakang.",
+        "Huruf Kaf dari pangkal lidah agak depan.",
+        "Bedakan tebal tipisnya dengan tepat.",
+        "Yuk, belajar mengaji di Ruang Tartil!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270102-0943-lem",
+      "brief": {
+        "topik": "tempat keluarnya huruf ba",
+        "arahan": ""
+      }
     }
   ]
 }
