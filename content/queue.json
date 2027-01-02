@@ -4141,9 +4141,25 @@
         "Sementara Syin diucapkan dari tengah lidah ke atas.",
         "Yuk belajar makhraj yang tepat bersama Ruang Tartil!"
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270102-0930-eet.png",
+        "story": "public/stories/c-20270102-0930-eet.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
+      "photoFile": "membaca-quran.jpg",
+      "renderedAt": "2027-01-02T02:32:12.439Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0930-eet/posts/c-20270102-0930-eet.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0930-eet/stories/c-20270102-0930-eet.png"
+      },
+      "storagePaths": [
+        "items/c-20270102-0930-eet/posts/c-20270102-0930-eet.png",
+        "items/c-20270102-0930-eet/stories/c-20270102-0930-eet.png"
+      ]
     }
   ]
 }
