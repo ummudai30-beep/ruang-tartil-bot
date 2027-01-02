@@ -4367,7 +4367,7 @@
       "id": "c-20270102-0942-nek",
       "createdAt": "2027-01-02T02:42:17.723Z",
       "planFor": "2027-01-09",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "tampilan": "malam",
       "source": "pustaka",
@@ -4405,7 +4405,10 @@
         "feed": "public/posts/c-20270102-0942-nek.png",
         "story": "public/stories/c-20270102-0942-nek.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-06T03:05:00.000Z",
+        "story": "2027-01-06T03:35:00.000Z"
+      },
       "published": {},
       "photoCredit": "",
       "photoFile": "",
@@ -4418,7 +4421,8 @@
       "storagePaths": [
         "items/c-20270102-0942-nek/posts/c-20270102-0942-nek.png",
         "items/c-20270102-0942-nek/stories/c-20270102-0942-nek.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T03:01:13.198Z"
     },
     {
       "id": "c-20270102-0942-etu",
@@ -4468,7 +4472,7 @@
       "storagePaths": [],
       "mediaDeletedAt": "2027-01-02T03:00:48.870Z",
       "mediaDeletedReason": "dibatalkan",
-      "note": "Sedang direvisi editor"
+      "note": "Direvisi menjadi c-20270102-1001-lrr"
     },
     {
       "id": "c-20270102-0942-mlg",
@@ -5563,6 +5567,49 @@
         "items/c-20270102-0957-27u/posts/c-20270102-0957-27u.png",
         "items/c-20270102-0957-27u/stories/c-20270102-0957-27u.png"
       ]
+    },
+    {
+      "id": "c-20270102-1001-lrr",
+      "createdAt": "2027-01-02T03:01:13.563Z",
+      "planFor": "2027-01-10",
+      "status": "review",
+      "mode": "single",
+      "tampilan": "kutipan",
+      "source": "ai",
+      "category": "Makhraj",
+      "style": "singkat",
+      "title": "Tempat Keluar Huruf Ba",
+      "points": [
+        "Ba keluar dari dua bibir yang tertutup rapat.",
+        "Ucapkan dengan menempelkan bibir atas dan bawah.",
+        "Pastikan suara mengalir jelas saat melafalkannya."
+      ],
+      "caption": "Kenali tempat keluar huruf Ba agar si kecil fasih sejak dini. Mari belajar bersama kelas tartil online untuk anak TK-SMP di Ruang Tartil. Yuk, ajak anak latihan sekarang!",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk belajar makhraj huruf Ba dengan benar bersama Ruang Tartil!",
+      "storyLines": [
+        "Kenali makhraj huruf Ba dengan mudah.",
+        "Ba keluar dari dua bibir yang rapat.",
+        "Tempelkan bibir atas dan bawah saat ucapkan.",
+        "Latih si kecil agar bacaannya makin fasih.",
+        "Yuk gabung di kelas Ruang Tartil sekarang!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270102-0942-etu",
+      "brief": {
+        "topik": "tempat keluarnya huruf ba",
+        "arahan": ""
+      }
     }
   ]
 }
