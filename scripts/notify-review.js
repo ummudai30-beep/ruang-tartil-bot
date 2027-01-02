@@ -4,10 +4,24 @@
 // file lokal seperti sebelumnya.
 const path = require('path');
 const { ROOT, loadQueue, loadPosts, composeCaption, normalizeMode, MODES, loadSchedule, formatWib } = require('../lib/common');
-const { styleLabel, carouselThemeFor } = require('../lib/style');
+const { styleLabel, visualThemeFor } = require('../lib/style');
 const telegram = require('../lib/telegram');
 
-const THEME_LABEL = { terang: 'Terang', navy: 'Navy', hijau: 'Hijau', foto: 'Foto' };
+const THEME_LABEL = {
+  terang: 'Terang',
+  navy: 'Navy',
+  hijau: 'Hijau',
+  foto: 'Foto',
+  krem: 'Krem',
+  senja: 'Senja',
+  panel: 'Panel',
+  bingkai: 'Bingkai',
+  kutipan: 'Kutipan',
+  lengkung: 'Lengkung',
+  polaroid: 'Polaroid',
+  kartu: 'Kartu',
+  malam: 'Malam',
+};
 
 // Daftar tautan media Supabase untuk pratinjau.
 function mediaLinks(item, mode, slides) {
@@ -71,8 +85,13 @@ async function main() {
         ]
       : [];
 
+  const visualName = visualThemeFor(item, { mode, arab: Boolean(item.arab) });
   const themeLine =
-    mode === 'carousel' ? [`🎞️ Tema carousel: ${THEME_LABEL[carouselThemeFor(item.style)] || '-'}`] : [];
+    mode === 'carousel'
+      ? [`🎞️ Tema carousel: ${THEME_LABEL[visualName] || '-'}`]
+      : visualName
+        ? [`🖼️ Tema tampilan: ${THEME_LABEL[visualName] || visualName}`]
+        : [];
 
   const storyDelay = loadSchedule().storyDelta;
   const storyNote =

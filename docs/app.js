@@ -18,7 +18,12 @@
     ['langkah', 'Langkah demi Langkah'], ['kuis', 'Kuis Mini'], ['nasihat', 'Nasihat Hangat'],
     ['sorot', 'Sorot Inti'],
   ];
-  var THEMES = ['Terang', 'Navy', 'Hijau', 'Foto'];
+  var THEMES = ['Terang', 'Navy', 'Hijau', 'Foto', 'Krem', 'Senja'];
+  var VISUAL_LABEL = {
+    terang: 'Terang', navy: 'Navy', hijau: 'Hijau', foto: 'Foto', krem: 'Krem', senja: 'Senja',
+    panel: 'Panel', bingkai: 'Bingkai', kutipan: 'Kutipan', lengkung: 'Lengkung', polaroid: 'Polaroid',
+    kartu: 'Kartu', malam: 'Malam',
+  };
   var THEME_OPTIONS = ['Tajwid Dasar', 'Huruf Hijaiyah', 'Makhraj', 'Mad', 'Waqaf', 'Adab', 'Ayat Pilihan', 'Latihan', 'Tips', 'Motivasi', 'Fakta Singkat', 'Branding'];
   var MODE_LABEL = {
     single: 'Single (gambar)', carousel: 'Carousel', motion: 'Motion (video pendek)', cerita: 'Cerita (video bernarasi)',
@@ -183,8 +188,11 @@
     chips.push('<span class="chip">🎛️ ' + esc(MODE_LABEL[item.mode] || item.mode || '-') + '</span>');
     if (item.category) chips.push('<span class="chip">🎨 Tema: ' + esc(item.category) + '</span>');
     if (item.style) chips.push('<span class="chip">🖋️ Gaya: ' + esc(styleLabel(item.style) || item.style) + '</span>');
-    if ((item.mode === 'carousel' || (item.images && item.images.mode === 'carousel')) && item.style) {
-      chips.push('<span class="chip">🎞️ Tema slide: ' + esc(carouselTheme(item.style)) + '</span>');
+    if (item.mode === 'carousel' || (item.images && item.images.mode === 'carousel')) {
+      var slideTheme = item.tampilan ? (VISUAL_LABEL[item.tampilan] || item.tampilan) : (item.style ? carouselTheme(item.style) : '');
+      if (slideTheme) chips.push('<span class="chip">🎞️ Tema slide: ' + esc(slideTheme) + '</span>');
+    } else if (item.tampilan) {
+      chips.push('<span class="chip">🖼️ Tema tampilan: ' + esc(VISUAL_LABEL[item.tampilan] || item.tampilan) + '</span>');
     }
     if (item.ideaFrom) chips.push('<span class="chip">🧠 ' + esc(item.ideaFrom) + '</span>');
     if (item.status === 'scheduled' && item.schedule) {

@@ -21,7 +21,14 @@ const {
   uniqueTitle,
 } = require('../lib/common');
 const { asPlanner, asEditor, aiEnabled, pickLibraryItem, libraryDraft, arabCategories } = require('../lib/ai');
-const { pickStyle, compositionKey, applyLibraryStyle } = require('../lib/style');
+const {
+  pickStyle,
+  compositionKey,
+  applyLibraryStyle,
+  pickVisualTheme,
+  visualSlotFor,
+  visualThemeFor,
+} = require('../lib/style');
 const telegram = require('../lib/telegram');
 const weekPlan = require('../lib/week-plan');
 
@@ -249,12 +256,32 @@ async function planOne(opts) {
   console.log(`[Editor/${mode}] selesai: ${edited.title}`);
 
   // 3. Simpan ke antrean
+  const itemDay = base ? base.planFor || dayKey : dayKey;
+  const itemIsArab = Boolean(edited.arab || draft.arab || (base && base.arab));
+  const dayItems = queue.items.filter(
+    (i) => i.id !== id && i.source !== 'foto' && !i.revisionOf && (i.planFor || wibDate(i.createdAt)) === itemDay
+  );
+  const usedImage = dayItems.filter((i) => !isVideoMode(normalizeMode(i.mode)));
+  const usedVisual = usedImage
+    .map((i) => visualThemeFor(i, { mode: normalizeMode(i.mode), arab: Boolean(i.arab) }))
+    .filter(Boolean);
+  // Tema tampilan (rupa gambar) dipilih per konten: tiap hari konten gambar
+  // memakai tema tampilan berbeda, bergiliran mulus antar hari.
+  const tampilan = base
+    ? visualThemeFor(base, { mode: chosenMode, arab: itemIsArab })
+    : pickVisualTheme({
+        dayKey: itemDay,
+        usedThemes: usedVisual,
+        usedSlots: usedImage.map(visualSlotFor),
+        info: { mode: chosenMode, arab: itemIsArab },
+      });
   const item = {
     id,
     createdAt: new Date().toISOString(),
-    planFor: base ? base.planFor || dayKey : dayKey,
+    planFor: itemDay,
     status: 'review',
     mode: chosenMode,
+    tampilan: tampilan || undefined,
     source: draft.source,
     libraryId: draft.libraryId || undefined,
     category: draft.category,

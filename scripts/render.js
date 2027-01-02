@@ -21,7 +21,7 @@ const { renderMotionFeed, renderMotionStory } = require('../lib/motion');
 const { renderMotionCerita } = require('../lib/motion-story');
 const { renderPhotoPost, renderPhotoSlide, renderPhotoStory } = require('../lib/photo');
 const { fetchPhoto } = require('../lib/stock');
-const { carouselThemeFor } = require('../lib/style');
+const { visualThemeFor } = require('../lib/style');
 const supabase = require('../lib/supabase');
 
 function toRel(absPath) {
@@ -111,10 +111,10 @@ async function renderSingle(item, config, photoOptions = {}) {
     : await fetchPhoto(item, photoOptions);
   item.photoCredit = credit || '';
   item.photoFile = file || '';
-  await renderFeed(item, config, feedAbs, { photo });
+  await renderFeed(item, config, feedAbs, { photo, layout: item.tampilan });
   console.log(`Feed  : ${toRel(feedAbs)}${item.arab ? ' (tata letak Arab)' : photo ? ' (foto latar)' : ''}`);
 
-  await renderStory(item, config, storyAbs, { photo });
+  await renderStory(item, config, storyAbs, { photo, layout: item.tampilan });
   console.log(`Cerita: ${toRel(storyAbs)}`);
 
   return { mode: 'single', feed: toRel(feedAbs), story: toRel(storyAbs) };
@@ -123,7 +123,7 @@ async function renderSingle(item, config, photoOptions = {}) {
 async function renderCarousel(item, config, photoOptions = {}) {
   // Tema terang tidak memakai foto sama sekali, jadi tidak perlu mengambil foto
   // atau menulis baris kredit di caption.
-  const pakaiFoto = carouselThemeFor(item.style) !== 'terang';
+  const pakaiFoto = visualThemeFor(item, { mode: 'carousel' }) !== 'terang';
   const { image: photo, credit, file } = pakaiFoto
     ? await fetchPhoto(item, photoOptions)
     : { image: null, credit: '', file: '' };
