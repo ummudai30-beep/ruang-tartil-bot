@@ -1316,7 +1316,7 @@
       "id": "c-20270101-1906-9pw",
       "createdAt": "2027-01-01T12:06:57.051Z",
       "planFor": "2027-01-03",
-      "status": "scheduled",
+      "status": "published",
       "mode": "cerita",
       "source": "ai",
       "category": "Branding",
@@ -1366,6 +1366,10 @@
           "id": "1648743883241724",
           "permalink": "/reel/1648743883241724/",
           "at": "2027-01-02T00:13:39.944Z"
+        },
+        "story": {
+          "id": "17990020095132787",
+          "at": "2027-01-02T06:18:21.793Z"
         }
       },
       "brief": {
@@ -1384,7 +1388,8 @@
         "items/c-20270101-1906-9pw/posts/c-20270101-1906-9pw.mp4",
         "items/c-20270101-1906-9pw/stories/c-20270101-1906-9pw.mp4"
       ],
-      "approvedAt": "2027-01-01T13:37:45.692Z"
+      "approvedAt": "2027-01-01T13:37:45.692Z",
+      "publishedAt": "2027-01-02T06:18:21.793Z"
     },
     {
       "id": "c-20270101-1906-zdg",
@@ -1739,7 +1744,7 @@
       "id": "c-20270101-1921-3jf",
       "createdAt": "2027-01-01T12:21:25.042Z",
       "planFor": "2027-01-04",
-      "status": "scheduled",
+      "status": "published",
       "mode": "single",
       "source": "ai",
       "category": "Tajwid Dasar",
@@ -1777,7 +1782,22 @@
         "feed": "2027-01-02T03:02:00.000Z",
         "story": "2027-01-02T03:32:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18135850282849248",
+          "permalink": "https://www.instagram.com/p/Dhrt0UejngT/",
+          "at": "2027-01-02T06:18:36.274Z"
+        },
+        "facebook": {
+          "id": "122101221009605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122101221027605882",
+          "at": "2027-01-02T06:18:42.353Z"
+        },
+        "story": {
+          "id": "18184253065483741",
+          "at": "2027-01-02T06:18:57.776Z"
+        }
+      },
       "brief": {
         "topik": "Memahami Hukum Bacaan Idgham Bighunnah",
         "arahan": ""
@@ -1793,7 +1813,8 @@
         "items/c-20270101-1921-3jf/posts/c-20270101-1921-3jf.png",
         "items/c-20270101-1921-3jf/stories/c-20270101-1921-3jf.png"
       ],
-      "approvedAt": "2027-01-01T13:39:18.510Z"
+      "approvedAt": "2027-01-01T13:39:18.510Z",
+      "publishedAt": "2027-01-02T06:18:57.776Z"
     },
     {
       "id": "c-20270101-1921-6q5",
@@ -2010,7 +2031,18 @@
         "feed": "2027-01-02T06:05:00.000Z",
         "story": "2027-01-02T06:35:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18130257532983672",
+          "permalink": "https://www.instagram.com/p/Dhrt99PldFv/",
+          "at": "2027-01-02T06:19:55.234Z"
+        },
+        "facebook": {
+          "id": "1545557305316101_122101222347605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122101222347605882",
+          "at": "2027-01-02T06:20:06.239Z"
+        }
+      },
       "brief": {
         "topik": "Tanda Waqaf Lazim Dan Artinya",
         "arahan": ""
