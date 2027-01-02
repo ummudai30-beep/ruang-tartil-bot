@@ -1188,7 +1188,16 @@ async function main() {
   } catch {
     // tidak wajib
   }
-  console.log('Bot berhenti sementara. Akan dilanjutkan jadwal workflow berikutnya.');
+  console.log('Bot berhenti sementara. Meneruskan ke giliran berikutnya.');
+  // Picu sendiri giliran bot berikutnya supaya tidak ada jeda menunggu jadwal
+  // GitHub (jadwal bisa tertunda lebih dari 1 jam). Bila gagal, jadwal tetap
+  // menjadi cadangan.
+  try {
+    await gh.dispatchWorkflow('telegram-bot.yml');
+    console.log('Giliran bot berikutnya sudah dipicu.');
+  } catch (err) {
+    console.error('Gagal memicu giliran berikutnya:', err.message);
+  }
 }
 
 main().catch((err) => {

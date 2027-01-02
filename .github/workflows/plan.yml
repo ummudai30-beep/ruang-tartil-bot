@@ -69,6 +69,15 @@ jobs:
 
       - name: Simpan konten ke repo
         run: |
+          if [ ! -f meta.json ]; then
+            echo "Tidak ada konten baru untuk disimpan."
+            exit 0
+          fi
+          ITEM_IDS="$(node -p "(require('./meta.json').itemIds || []).join(',')")"
+          if [ -z "$ITEM_IDS" ]; then
+            echo "Tidak ada konten baru untuk disimpan."
+            exit 0
+          fi
           git config user.name "ruang-tartil-bot"
           git config user.email "actions@users.noreply.github.com"
           ITEM_ID="$(node -p "require('./meta.json').itemId")"
@@ -93,7 +102,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ITEM_IDS="$(node -p "(require('./meta.json').itemIds || [require('./meta.json').itemId]).join(',')")"
+          if [ ! -f meta.json ]; then
+            echo "Tidak ada konten baru untuk dirender."
+            exit 0
+          fi
+          ITEM_IDS="$(node -p "(require('./meta.json').itemIds || []).join(',')")"
+          if [ -z "$ITEM_IDS" ]; then
+            echo "Tidak ada konten baru untuk dirender."
+            exit 0
+          fi
           echo "Render untuk: $ITEM_IDS"
           gh workflow run render.yml --ref "${{ github.ref_name }}" -f item_ids="$ITEM_IDS"
 

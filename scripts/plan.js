@@ -365,6 +365,10 @@ async function main() {
   const fromSchedule = String(process.env.EVENT_NAME || '') === 'schedule';
   if (fromSchedule && !revisionOf && planActive && !plan.slots.some((s) => s.status === 'pending')) {
     console.log('Semua slot rencana mingguan sudah dibuat. Giliran otomatis menunggu rencana baru.');
+    fs.writeFileSync(
+      path.join(ROOT, 'meta.json'),
+      JSON.stringify({ itemId: '', itemIds: [] }, null, 2) + '\n'
+    );
     return;
   }
 
