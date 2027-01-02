@@ -2694,7 +2694,7 @@
       "id": "c-20270101-1923-c3t",
       "createdAt": "2027-01-01T12:23:02.585Z",
       "planFor": "2027-01-07",
-      "status": "review",
+      "status": "rejected",
       "mode": "carousel",
       "source": "ai",
       "category": "Mad",
@@ -2742,27 +2742,12 @@
       },
       "photoCredit": "",
       "renderedAt": "2027-01-01T12:42:19.764Z",
-      "media": {
-        "mode": "carousel",
-        "carousel": [
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-1-cover.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-2-poin-1.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-3-poin-2.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-4-poin-3.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-5-penutup.png"
-        ],
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-1-cover.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1923-c3t/stories/c-20270101-1923-c3t.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-1-cover.png",
-        "items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-2-poin-1.png",
-        "items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-3-poin-2.png",
-        "items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-4-poin-3.png",
-        "items/c-20270101-1923-c3t/posts/c-20270101-1923-c3t-5-penutup.png",
-        "items/c-20270101-1923-c3t/stories/c-20270101-1923-c3t.png"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T02:01:09.436Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T02:01:08.420Z"
     },
     {
       "id": "c-20270101-1923-cpp",
