@@ -5598,14 +5598,30 @@
         "Latih si kecil agar bacaannya makin fasih.",
         "Yuk gabung di kelas Ruang Tartil sekarang!"
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270102-1001-lrr.png",
+        "story": "public/stories/c-20270102-1001-lrr.png"
+      },
       "schedule": null,
       "published": {},
       "revisionOf": "c-20270102-0942-etu",
       "brief": {
         "topik": "tempat keluarnya huruf ba",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "photoFile": "quran-calligraphy.jpg",
+      "renderedAt": "2027-01-02T03:02:07.913Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-1001-lrr/posts/c-20270102-1001-lrr.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-1001-lrr/stories/c-20270102-1001-lrr.png"
+      },
+      "storagePaths": [
+        "items/c-20270102-1001-lrr/posts/c-20270102-1001-lrr.png",
+        "items/c-20270102-1001-lrr/stories/c-20270102-1001-lrr.png"
+      ]
     }
   ]
 }
