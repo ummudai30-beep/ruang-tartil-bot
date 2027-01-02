@@ -149,11 +149,12 @@ Setiap konten baru memakai gaya tulisan yang berbeda secara otomatis (bergiliran
 
 ### Topik huruf hijaiyah dan ayat Al-Qur'an
 
-Pustaka konten (`content/posts.json`) sudah memuat topik bertulisan Arab: **Huruf Hijaiyah** (28 huruf hijaiyah, 6 huruf yang tidak bisa bersambung, cara huruf bersambung, pasangan huruf yang sering tertukar, tiga harakat dasar, huruf mad, huruf dari bibir, sukun dan tasydid, serta cara membaca huruf yang sering sulit) dan **Ayat Pilihan** (QS. Al-Fatihah, QS. Al-'Asr, QS. Al-Ikhlas, QS. Al-Falaq). Topik ini muncul otomatis saat giliran konten pustaka di mode tanpa AI.
+Pustaka konten (`content/posts.json`) sudah memuat topik bertulisan Arab: **Huruf Hijaiyah** (28 huruf hijaiyah, 6 huruf yang tidak bisa bersambung, cara huruf bersambung, pasangan huruf yang sering tertukar, tiga harakat dasar, huruf mad, huruf dari bibir, sukun dan tasydid, serta cara membaca huruf yang sering sulit) dan **Ayat Pilihan** (QS. Al-Fatihah dan seluruh surat Juz 30, dari QS. An-Nas sampai QS. An-Naba, satu item per surat; urutan pustaka dimulai dari An-Nas ke belakang). Topik ini muncul otomatis saat giliran konten pustaka di mode tanpa AI.
 
 - Teks Arab ditampilkan dengan font **Amiri** (gratis, lisensi SIL OFL) di kartu putih, lalu judul dan poin berbahasa Indonesia. Huruf Latin tetap memakai Poppins.
 - Topik bertulisan Arab selalu memakai tata letak khusus Arab dan mode `single` (gambar feed + cerita), walaupun mode aktif carousel atau video. Foto latar tidak dipakai supaya teks Arab tetap jelas.
 - Teks ayat diambil dari mushaf digital edisi sederhana (quran-simple, riwayat Hafs) lewat api.alquran.cloud. Jangan mengubah tulisan Arab di `content/posts.json`; bila ingin menambah ayat, salin teksnya dari mushaf tepercaya lalu periksa ulang.
+- Surat yang panjang tidak muat utuh di satu gambar. Untuk surat itu, gambar memuat ayat-ayat awal saja dan `arabNote` menyebut rentangnya (misalnya `QS. An-Naba 1–17`). Jumlah ayat surat tetap disebut di poin. Saat ini 22 surat ditulis utuh dan 16 surat ditulis sebagian (ayat awal).
 - Mode AI tetap diminta menulis dengan huruf Latin dan tidak membuat ayat sendiri, supaya tidak ada teks Arab yang keliru.
 
 ### Foto latar bawaan
