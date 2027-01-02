@@ -4602,7 +4602,7 @@
       "id": "c-20270102-0942-kgy",
       "createdAt": "2027-01-02T02:43:03.081Z",
       "planFor": "2027-01-10",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "tampilan": "lengkung",
       "source": "ai",
@@ -4637,7 +4637,10 @@
         "feed": "public/posts/c-20270102-0942-kgy.png",
         "story": "public/stories/c-20270102-0942-kgy.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-05T14:01:00.000Z",
+        "story": "2027-01-05T14:31:00.000Z"
+      },
       "published": {},
       "photoCredit": "",
       "photoFile": "quran-terengganu.jpg",
@@ -4650,7 +4653,8 @@
       "storagePaths": [
         "items/c-20270102-0942-kgy/posts/c-20270102-0942-kgy.png",
         "items/c-20270102-0942-kgy/stories/c-20270102-0942-kgy.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T02:58:11.771Z"
     },
     {
       "id": "c-20270102-0943-s2s",
