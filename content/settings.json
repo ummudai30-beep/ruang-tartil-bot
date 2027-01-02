@@ -15,18 +15,16 @@
     "tokenSince": "2027-01-01T00:23:06.649Z",
     "weeklyReportWeek": "2026-12-28"
   },
-  "themes": [
-    "Makhraj"
-  ],
+  "themes": [],
   "focus": {
     "aktif": true,
-    "sumber": "manual",
+    "sumber": "ai",
     "topik": "tempat keluarnya huruf ba",
     "arahan": ""
   },
   "tampilan": {
     "single": "",
     "carousel": "",
-    "arab": "malam"
+    "arab": ""
   }
 }
