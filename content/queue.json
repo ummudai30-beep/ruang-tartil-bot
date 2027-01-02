@@ -4928,7 +4928,7 @@
       "id": "c-20270102-0943-ws8",
       "createdAt": "2027-01-02T02:43:15.076Z",
       "planFor": "2027-01-11",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "tampilan": "polaroid",
       "source": "ai",
@@ -4963,7 +4963,10 @@
         "feed": "public/posts/c-20270102-0943-ws8.png",
         "story": "public/stories/c-20270102-0943-ws8.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-06T14:05:00.000Z",
+        "story": "2027-01-06T14:35:00.000Z"
+      },
       "published": {},
       "photoCredit": "",
       "photoFile": "ngaji-masjid.jpg",
@@ -4976,7 +4979,8 @@
       "storagePaths": [
         "items/c-20270102-0943-ws8/posts/c-20270102-0943-ws8.png",
         "items/c-20270102-0943-ws8/stories/c-20270102-0943-ws8.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T03:09:54.730Z"
     },
     {
       "id": "c-20270102-0943-y1r",
