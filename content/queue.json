@@ -4774,7 +4774,7 @@
       "id": "c-20270102-0943-n8r",
       "createdAt": "2027-01-02T02:43:10.320Z",
       "planFor": "2027-01-11",
-      "status": "review",
+      "status": "revisi",
       "mode": "single",
       "tampilan": "navy",
       "source": "ai",
@@ -4814,15 +4814,11 @@
       "photoCredit": "",
       "photoFile": "quran-calligraphy.jpg",
       "renderedAt": "2027-01-02T02:47:40.828Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0943-n8r/posts/c-20270102-0943-n8r.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0943-n8r/stories/c-20270102-0943-n8r.png"
-      },
-      "storagePaths": [
-        "items/c-20270102-0943-n8r/posts/c-20270102-0943-n8r.png",
-        "items/c-20270102-0943-n8r/stories/c-20270102-0943-n8r.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-02T02:56:38.983Z",
+      "mediaDeletedReason": "dibatalkan",
+      "note": "Direvisi: gunakan huruf hijaiyah"
     },
     {
       "id": "c-20270102-0943-ixd",
