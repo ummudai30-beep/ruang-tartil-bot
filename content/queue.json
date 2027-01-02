@@ -4486,7 +4486,7 @@
       "id": "c-20270102-0942-mlg",
       "createdAt": "2027-01-02T02:42:22.441Z",
       "planFor": "2027-01-10",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "tampilan": "foto",
       "source": "ai",
@@ -4528,7 +4528,10 @@
         ],
         "story": "public/stories/c-20270102-0942-mlg.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-06T08:53:00.000Z",
+        "story": "2027-01-06T09:23:00.000Z"
+      },
       "published": {},
       "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
       "photoFile": "membaca-quran.jpg",
@@ -4552,7 +4555,8 @@
         "items/c-20270102-0942-mlg/posts/c-20270102-0942-mlg-4-poin-3.png",
         "items/c-20270102-0942-mlg/posts/c-20270102-0942-mlg-5-penutup.png",
         "items/c-20270102-0942-mlg/stories/c-20270102-0942-mlg.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T03:05:08.481Z"
     },
     {
       "id": "c-20270102-0942-jeh",
