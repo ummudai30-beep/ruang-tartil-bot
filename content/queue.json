@@ -4824,7 +4824,7 @@
       "id": "c-20270102-0943-ixd",
       "createdAt": "2027-01-02T02:43:12.428Z",
       "planFor": "2027-01-11",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "tampilan": "krem",
       "source": "ai",
@@ -4866,7 +4866,10 @@
         ],
         "story": "public/stories/c-20270102-0943-ixd.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-05T08:58:00.000Z",
+        "story": "2027-01-05T09:28:00.000Z"
+      },
       "published": {},
       "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
       "photoFile": "quran-kayu.jpg",
@@ -4890,7 +4893,8 @@
         "items/c-20270102-0943-ixd/posts/c-20270102-0943-ixd-4-poin-3.png",
         "items/c-20270102-0943-ixd/posts/c-20270102-0943-ixd-5-penutup.png",
         "items/c-20270102-0943-ixd/stories/c-20270102-0943-ixd.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T02:55:58.121Z"
     },
     {
       "id": "c-20270102-0943-ws8",
@@ -4950,7 +4954,7 @@
       "id": "c-20270102-0943-y1r",
       "createdAt": "2027-01-02T02:43:16.931Z",
       "planFor": "2027-01-11",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "tampilan": "malam",
       "source": "pustaka",
@@ -4988,7 +4992,10 @@
         "feed": "public/posts/c-20270102-0943-y1r.png",
         "story": "public/stories/c-20270102-0943-y1r.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-05T06:03:00.000Z",
+        "story": "2027-01-05T06:33:00.000Z"
+      },
       "published": {},
       "photoCredit": "",
       "photoFile": "",
@@ -5001,7 +5008,8 @@
       "storagePaths": [
         "items/c-20270102-0943-y1r/posts/c-20270102-0943-y1r.png",
         "items/c-20270102-0943-y1r/stories/c-20270102-0943-y1r.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T02:55:34.305Z"
     },
     {
       "id": "c-20270102-0943-0jj",
