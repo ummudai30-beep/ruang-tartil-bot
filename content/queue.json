@@ -4062,6 +4062,44 @@
       "mediaDeletedAt": "2027-01-02T02:25:53.506Z",
       "mediaDeletedReason": "dibatalkan",
       "rejectedAt": "2027-01-02T02:25:52.923Z"
+    },
+    {
+      "id": "c-20270102-0927-c1w",
+      "createdAt": "2027-01-02T02:27:41.881Z",
+      "planFor": "2027-01-02",
+      "status": "review",
+      "mode": "single",
+      "tampilan": "panel",
+      "source": "ai",
+      "category": "Tips",
+      "style": "checklist",
+      "title": "Membangun Kebiasaan Mengaji Setiap Hari",
+      "points": [
+        "✅ Tentukan waktu khusus setelah salat atau sebelum tidur bersama anak.",
+        "✅ Mulai dengan durasi singkat sepuluh menit agar anak tidak bosan.",
+        "✅ Berikan apresiasi hangat setiap kali anak selesai membaca Al-Qur'an."
+      ],
+      "caption": "Membangun kebiasaan mengaji harian si kecil ternyata bisa dimulai dengan langkah kecil yang menyenangkan. Dampingi proses belajarnya dengan penuh kasih di rumah bersama kelas tartil online untuk anak TK-SMP dari Ruang Tartil. Yuk, mulai kebiasaan baik ini bersama buah hati hari ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk dampingi buah hati belajar Al-Qur'an dengan suasana menyenangkan di rumah.",
+      "storyLines": [
+        "Ayah Bunda, yuk bangun kebiasaan ngaji yang seru di rumah.",
+        "Pilih waktu khusus setelah salat supaya anak lebih mudah ingat.",
+        "Mulai sepuluh menit saja sehari agar anak tidak merasa lelah.",
+        "Jangan lupa beri pujian hangat saat anak selesai membaca ya.",
+        "Yuk daftarkan buah hati di Ruang Tartil untuk belajar online."
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
