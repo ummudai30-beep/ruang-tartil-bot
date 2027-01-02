@@ -4420,7 +4420,7 @@
       "id": "c-20270102-0942-etu",
       "createdAt": "2027-01-02T02:42:20.382Z",
       "planFor": "2027-01-10",
-      "status": "review",
+      "status": "revisi",
       "mode": "single",
       "tampilan": "kutipan",
       "source": "ai",
@@ -4460,15 +4460,11 @@
       "photoCredit": "",
       "photoFile": "quran-mik.jpg",
       "renderedAt": "2027-01-02T02:45:13.231Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0942-etu/posts/c-20270102-0942-etu.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0942-etu/stories/c-20270102-0942-etu.png"
-      },
-      "storagePaths": [
-        "items/c-20270102-0942-etu/posts/c-20270102-0942-etu.png",
-        "items/c-20270102-0942-etu/stories/c-20270102-0942-etu.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-02T03:00:48.870Z",
+      "mediaDeletedReason": "dibatalkan",
+      "note": "Sedang direvisi editor"
     },
     {
       "id": "c-20270102-0942-mlg",
