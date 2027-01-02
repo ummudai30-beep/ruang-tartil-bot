@@ -5523,14 +5523,30 @@
         "Latihan rutin bikin makhraj anak makin jelas.",
         "Yuk, dampingi buah hati belajar mengaji!"
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270102-0957-27u.png",
+        "story": "public/stories/c-20270102-0957-27u.png"
+      },
       "schedule": null,
       "published": {},
       "revisionOf": "c-20270102-0943-n8r",
       "brief": {
         "topik": "tempat keluarnya huruf ba",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "photoFile": "quran-terengganu.jpg",
+      "renderedAt": "2027-01-02T02:57:55.784Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0957-27u/posts/c-20270102-0957-27u.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0957-27u/stories/c-20270102-0957-27u.png"
+      },
+      "storagePaths": [
+        "items/c-20270102-0957-27u/posts/c-20270102-0957-27u.png",
+        "items/c-20270102-0957-27u/stories/c-20270102-0957-27u.png"
+      ]
     }
   ]
 }
