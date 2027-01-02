@@ -1946,7 +1946,7 @@
       "id": "c-20270101-1921-xfn",
       "createdAt": "2027-01-01T12:21:30.897Z",
       "planFor": "2027-01-04",
-      "status": "review",
+      "status": "rejected",
       "mode": "single",
       "source": "ai",
       "category": "Latihan",
@@ -1988,16 +1988,12 @@
       },
       "photoCredit": "",
       "renderedAt": "2027-01-01T12:35:19.138Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-xfn/posts/c-20270101-1921-xfn.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-xfn/stories/c-20270101-1921-xfn.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1921-xfn/posts/c-20270101-1921-xfn.png",
-        "items/c-20270101-1921-xfn/stories/c-20270101-1921-xfn.png"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T01:33:49.154Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T01:33:48.395Z"
     },
     {
       "id": "c-20270101-1921-af7",
