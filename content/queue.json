@@ -1852,7 +1852,7 @@
       "id": "c-20270101-1921-lqd",
       "createdAt": "2027-01-01T12:21:28.897Z",
       "planFor": "2027-01-04",
-      "status": "review",
+      "status": "rejected",
       "mode": "carousel",
       "source": "ai",
       "category": "Branding",
@@ -1901,27 +1901,12 @@
       },
       "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
       "renderedAt": "2027-01-01T12:35:13.998Z",
-      "media": {
-        "mode": "carousel",
-        "carousel": [
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-1-cover.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-2-poin-1.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-3-poin-2.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-4-poin-3.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-5-penutup.png"
-        ],
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-1-cover.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1921-lqd/stories/c-20270101-1921-lqd.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-1-cover.png",
-        "items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-2-poin-1.png",
-        "items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-3-poin-2.png",
-        "items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-4-poin-3.png",
-        "items/c-20270101-1921-lqd/posts/c-20270101-1921-lqd-5-penutup.png",
-        "items/c-20270101-1921-lqd/stories/c-20270101-1921-lqd.png"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T01:59:39.338Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T01:59:38.662Z"
     },
     {
       "id": "c-20270101-1921-xfn",
