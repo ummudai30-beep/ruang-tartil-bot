@@ -461,6 +461,9 @@
     $('f-arahan').disabled = auto;
     $('f-topik').placeholder = auto ? 'Diisi otomatis oleh AI sesuai tema' : 'Tulis topik yang ingin dibahas';
     $('f-arahan').placeholder = auto ? 'Opsional: catatan nada/gaya untuk AI (boleh kosong)' : 'Mis. untuk orang tua anak TK, nada hangat, tekankan contoh sehari-hari, hindari istilah rumit...';
+    // Bila pengguna menulis topik atau arahan manual, fokus otomatis dipakai
+    // supaya arahannya tidak terlupa saat menyimpan.
+    if (!auto && (topik.trim() || arahan.trim())) $('f-aktif').checked = true;
     $('c-topik').textContent = topik.length + '/120';
     $('c-arahan').textContent = arahan.length + '/800';
     $('focus-warn').hidden = !(!auto && $('f-aktif').checked && !topik.trim());
