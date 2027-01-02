@@ -5358,7 +5358,7 @@
       "id": "c-20270102-0944-shn",
       "createdAt": "2027-01-02T02:44:08.454Z",
       "planFor": "2027-01-12",
-      "status": "review",
+      "status": "scheduled",
       "mode": "cerita",
       "source": "ai",
       "category": "Branding",
@@ -5394,7 +5394,10 @@
         "story": "public/stories/c-20270102-0944-shn.mp4",
         "storyVideo": "public/stories/c-20270102-0944-shn.mp4"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-05T00:08:00.000Z",
+        "story": "2027-01-05T00:38:00.000Z"
+      },
       "published": {},
       "photoFile": "",
       "renderedAt": "2027-01-02T02:50:12.964Z",
@@ -5408,7 +5411,8 @@
       "storagePaths": [
         "items/c-20270102-0944-shn/posts/c-20270102-0944-shn.mp4",
         "items/c-20270102-0944-shn/stories/c-20270102-0944-shn.mp4"
-      ]
+      ],
+      "approvedAt": "2027-01-02T02:51:29.666Z"
     }
   ]
 }
