@@ -4363,7 +4363,7 @@
       "id": "c-20270102-0942-nek",
       "createdAt": "2027-01-02T02:42:17.723Z",
       "planFor": "2027-01-09",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "tampilan": "malam",
       "source": "pustaka",
@@ -4401,7 +4401,10 @@
         "feed": "public/posts/c-20270102-0942-nek.png",
         "story": "public/stories/c-20270102-0942-nek.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-06T03:05:00.000Z",
+        "story": "2027-01-06T03:35:00.000Z"
+      },
       "published": {},
       "photoCredit": "",
       "photoFile": "",
@@ -4414,7 +4417,8 @@
       "storagePaths": [
         "items/c-20270102-0942-nek/posts/c-20270102-0942-nek.png",
         "items/c-20270102-0942-nek/stories/c-20270102-0942-nek.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T03:01:13.198Z"
     },
     {
       "id": "c-20270102-0942-etu",
