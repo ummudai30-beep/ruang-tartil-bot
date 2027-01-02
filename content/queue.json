@@ -5580,7 +5580,7 @@
       "id": "c-20270102-1001-lrr",
       "createdAt": "2027-01-02T03:01:13.563Z",
       "planFor": "2027-01-10",
-      "status": "review",
+      "status": "rejected",
       "mode": "single",
       "tampilan": "kutipan",
       "source": "ai",
@@ -5625,15 +5625,11 @@
       "photoCredit": "",
       "photoFile": "quran-calligraphy.jpg",
       "renderedAt": "2027-01-02T03:02:07.913Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-1001-lrr/posts/c-20270102-1001-lrr.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-1001-lrr/stories/c-20270102-1001-lrr.png"
-      },
-      "storagePaths": [
-        "items/c-20270102-1001-lrr/posts/c-20270102-1001-lrr.png",
-        "items/c-20270102-1001-lrr/stories/c-20270102-1001-lrr.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-02T03:04:19.524Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T03:04:18.467Z"
     }
   ]
 }
