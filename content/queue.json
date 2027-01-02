@@ -4049,7 +4049,7 @@
       "id": "c-20270102-0108-m20",
       "createdAt": "2027-01-01T18:08:36.858Z",
       "planFor": "2027-01-06",
-      "status": "review",
+      "status": "rejected",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -4088,16 +4088,12 @@
       "revisionOf": "c-20270101-1922-zk0",
       "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
       "renderedAt": "2027-01-01T18:09:23.072Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0108-m20/posts/c-20270102-0108-m20.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0108-m20/stories/c-20270102-0108-m20.png"
-      },
-      "storagePaths": [
-        "items/c-20270102-0108-m20/posts/c-20270102-0108-m20.png",
-        "items/c-20270102-0108-m20/stories/c-20270102-0108-m20.png"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T01:33:02.337Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T01:33:01.474Z"
     }
   ]
 }
