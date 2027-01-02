@@ -4014,7 +4014,7 @@
       "id": "c-20270102-0923-6xq",
       "createdAt": "2027-01-02T02:23:43.649Z",
       "planFor": "2027-01-02",
-      "status": "review",
+      "status": "rejected",
       "mode": "carousel",
       "tampilan": "senja",
       "source": "ai",
@@ -4061,26 +4061,11 @@
       "photoCredit": "Foto: Dr. Ondřej Havelka / Wikimedia Commons (CC BY 4.0)",
       "photoFile": "ngaji-anak.jpg",
       "renderedAt": "2027-01-02T02:24:22.896Z",
-      "media": {
-        "mode": "carousel",
-        "carousel": [
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-1-cover.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-2-poin-1.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-3-poin-2.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-4-poin-3.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-5-penutup.png"
-        ],
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-1-cover.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0923-6xq/stories/c-20270102-0923-6xq.png"
-      },
-      "storagePaths": [
-        "items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-1-cover.png",
-        "items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-2-poin-1.png",
-        "items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-3-poin-2.png",
-        "items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-4-poin-3.png",
-        "items/c-20270102-0923-6xq/posts/c-20270102-0923-6xq-5-penutup.png",
-        "items/c-20270102-0923-6xq/stories/c-20270102-0923-6xq.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-02T02:25:53.506Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T02:25:52.923Z"
     }
   ]
 }
