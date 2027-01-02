@@ -5521,7 +5521,7 @@
       "id": "c-20270102-0957-27u",
       "createdAt": "2027-01-02T02:57:06.508Z",
       "planFor": "2027-01-11",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "tampilan": "navy",
       "source": "ai",
@@ -5556,7 +5556,10 @@
         "feed": "public/posts/c-20270102-0957-27u.png",
         "story": "public/stories/c-20270102-0957-27u.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-06T12:08:00.000Z",
+        "story": "2027-01-06T12:38:00.000Z"
+      },
       "published": {},
       "revisionOf": "c-20270102-0943-n8r",
       "brief": {
@@ -5574,7 +5577,8 @@
       "storagePaths": [
         "items/c-20270102-0957-27u/posts/c-20270102-0957-27u.png",
         "items/c-20270102-0957-27u/stories/c-20270102-0957-27u.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T03:08:58.208Z"
     },
     {
       "id": "c-20270102-1001-lrr",
