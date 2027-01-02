@@ -77,7 +77,7 @@
               <h2>Arahkan konten berikutnya</h2>
               <span class="badge">diskusi &amp; fokus</span>
             </div>
-            <p class="muted">Atur mode postingan, tema yang dijadwalkan, dan sumber topik. Pilih <b>Otomatis dari AI</b> bila tidak ingin mengisi topik manual: AI memilih topik sesuai tema yang Anda centang. Perencana &amp; editor AI (atau pemilih pustaka) akan mengikuti pengaturan ini. Arahan ini juga menjadi bahan diskusi saat menekan <b>Revisi</b>.</p>
+            <p class="muted">Atur mode postingan, tema konten yang dijadwalkan, tema tampilan gambar, dan sumber topik. Pilih <b>Otomatis dari AI</b> bila tidak ingin mengisi topik manual: AI memilih topik sesuai tema yang Anda centang. Perencana &amp; editor AI (atau pemilih pustaka) akan mengikuti pengaturan ini. Arahan ini juga menjadi bahan diskusi saat menekan <b>Revisi</b>.</p>
             <div class="form-grid">
               <label>Mode postingan
                 <select id="f-mode">
@@ -98,9 +98,42 @@
                 <input id="f-auto" type="checkbox"> Persetujuan otomatis (langsung jadwalkan setelah render)
               </label>
               <div class="full">
-                <div class="field-label">Tema konten yang dijadwalkan <span class="muted">(kosongkan semua = semua tema dipakai; maksimal 6 tema konten berbeda tiap hari. Tema tampilan gambar diatur otomatis: 6 tata letak single dan 6 tema carousel, berbeda tiap konten dalam sehari)</span></div>
+                <div class="field-label">Tema konten yang dijadwalkan <span class="muted">(kosongkan semua = semua tema dipakai; maksimal 6 tema konten berbeda tiap hari)</span></div>
                 <div id="f-tema-list" class="theme-list"></div>
               </div>
+              <label class="full">Tema tampilan gambar — single (feed)
+                <span class="muted">Kosongkan = otomatis bergiliran tiap hari; pilihan manual dipakai untuk semua konten single berikutnya.</span>
+                <select id="f-tampilan-single">
+                  <option value="">Otomatis — bergiliran tiap hari</option>
+                  <option value="panel">Panel — foto penuh, kartu judul putih di tepi</option>
+                  <option value="bingkai">Bingkai — foto berbingkai membulat, daftar bernomor</option>
+                  <option value="kutipan">Kutipan — foto gelap, judul besar dan satu poin inti</option>
+                  <option value="navy">Papan Navy — latar biru tua penuh, foto berbingkai putih</option>
+                  <option value="lengkung">Lengkung — panggung biru tua berbentuk lengkung</option>
+                  <option value="polaroid">Polaroid — latar krem, foto dalam bingkai polaroid</option>
+                </select>
+              </label>
+              <label class="full">Tema tampilan gambar — carousel
+                <span class="muted">Kosongkan = otomatis bergiliran tiap hari; pilihan manual dipakai untuk semua konten carousel berikutnya.</span>
+                <select id="f-tampilan-carousel">
+                  <option value="">Otomatis — bergiliran tiap hari</option>
+                  <option value="terang">Terang — latar terang, tanpa foto</option>
+                  <option value="navy">Navy — latar biru tua penuh, kartu kaca</option>
+                  <option value="hijau">Hijau — latar hijau lembut, kartu putih</option>
+                  <option value="foto">Foto — foto penuh, gradasi gelap</option>
+                  <option value="krem">Krem — latar krem hangat, kartu putih datar</option>
+                  <option value="senja">Senja — latar ungu senja, kartu kaca</option>
+                </select>
+              </label>
+              <label class="full">Tema tampilan gambar — topik Arab (Huruf Hijaiyah, Ayat Pilihan)
+                <span class="muted">Kosongkan = otomatis bergiliran tiap hari; pilihan manual dipakai untuk semua konten topik Arab berikutnya.</span>
+                <select id="f-tampilan-arab">
+                  <option value="">Otomatis — bergiliran tiap hari</option>
+                  <option value="kartu">Kartu</option>
+                  <option value="malam">Malam</option>
+                  <option value="krem">Krem</option>
+                </select>
+              </label>
               <label class="full">
                 <span class="label-row"><span>Topik fokus <span class="muted">(mis. "hukum nun sukun", "adab membaca Al-Qur'an")</span></span><span class="counter" id="c-topik">0/120</span></span>
                 <input id="f-topik" type="text" maxlength="120" placeholder="Tulis topik yang ingin dibahas">

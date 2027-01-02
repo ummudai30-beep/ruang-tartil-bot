@@ -26,6 +26,7 @@ const {
   compositionKey,
   applyLibraryStyle,
   pickVisualTheme,
+  manualVisualTheme,
   visualSlotFor,
   visualThemeFor,
 } = require('../lib/style');
@@ -265,15 +266,18 @@ async function planOne(opts) {
   const usedVisual = usedImage
     .map((i) => visualThemeFor(i, { mode: normalizeMode(i.mode), arab: Boolean(i.arab) }))
     .filter(Boolean);
-  // Tema tampilan (rupa gambar) dipilih per konten: tiap hari konten gambar
-  // memakai tema tampilan berbeda, bergiliran mulus antar hari.
+  // Tema tampilan (rupa gambar): pilihan manual dari panel dipakai lebih dulu
+  // (bila cocok dengan mode konten); selain itu bergiliran otomatis per hari.
+  const visualInfo = { mode: chosenMode, arab: itemIsArab };
+  const manualTampilan = base ? '' : manualVisualTheme(settings && settings.tampilan, visualInfo);
   const tampilan = base
-    ? visualThemeFor(base, { mode: chosenMode, arab: itemIsArab })
-    : pickVisualTheme({
+    ? visualThemeFor(base, visualInfo)
+    : manualTampilan ||
+      pickVisualTheme({
         dayKey: itemDay,
         usedThemes: usedVisual,
         usedSlots: usedImage.map(visualSlotFor),
-        info: { mode: chosenMode, arab: itemIsArab },
+        info: visualInfo,
       });
   const item = {
     id,

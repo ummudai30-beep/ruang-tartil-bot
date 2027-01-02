@@ -14,6 +14,7 @@ const {
   normalizeThemes,
   computeSchedule,
 } = require('../lib/common');
+const { FEED_LAYOUTS, CAROUSEL_THEMES, ARAB_LAYOUTS } = require('../lib/style');
 const supabase = require('../lib/supabase');
 const telegram = require('../lib/telegram');
 const weekPlan = require('../lib/week-plan');
@@ -79,11 +80,21 @@ async function main() {
         arahan: String(f.arahan || '').trim().slice(0, 800),
       };
     }
+    if (payload.tampilan !== undefined) {
+      const t = payload.tampilan || {};
+      settings.tampilan = {
+        single: FEED_LAYOUTS.includes(t.single) ? t.single : '',
+        carousel: CAROUSEL_THEMES.includes(t.carousel) ? t.carousel : '',
+        arab: ARAB_LAYOUTS.includes(t.arab) ? t.arab : '',
+      };
+    }
     if (typeof payload.autoApprove === 'boolean') settings.autoApprove = payload.autoApprove;
     saveSettings(settings);
     settingsChanged = true;
     console.log(
       `Pengaturan disimpan (mode: ${settings.mode}, tema: ${(settings.themes || []).join(', ') || 'semua'}, ` +
+        `tampilan: single=${settings.tampilan?.single || 'otomatis'}, ` +
+        `carousel=${settings.tampilan?.carousel || 'otomatis'}, arab=${settings.tampilan?.arab || 'otomatis'}, ` +
         `sumber topik: ${settings.focus?.sumber || 'manual'}).`
     );
   } else if (action === 'plan_week') {

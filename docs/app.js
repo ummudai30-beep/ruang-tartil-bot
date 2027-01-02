@@ -390,6 +390,11 @@
       mode: s.mode || 'single',
       autoApprove: s.autoApprove === true,
       themes: Array.isArray(s.themes) ? s.themes.slice().sort() : [],
+      tampilan: {
+        single: (s.tampilan && s.tampilan.single) || '',
+        carousel: (s.tampilan && s.tampilan.carousel) || '',
+        arab: (s.tampilan && s.tampilan.arab) || '',
+      },
       focus: {
         aktif: f.aktif !== false,
         sumber: f.sumber === 'ai' ? 'ai' : 'manual',
@@ -417,6 +422,11 @@
       mode: $('f-mode').value,
       autoApprove: $('f-auto').checked,
       themes: themes,
+      tampilan: {
+        single: $('f-tampilan-single').value,
+        carousel: $('f-tampilan-carousel').value,
+        arab: $('f-tampilan-arab').value,
+      },
       focus: {
         aktif: $('f-aktif').checked,
         sumber: $('f-sumber').value,
@@ -430,7 +440,10 @@
     if (!a || !b) return false;
     var at = (a.themes || []).slice().sort().join('|');
     var bt = (b.themes || []).slice().sort().join('|');
+    var av = a.tampilan || {}, bv = b.tampilan || {};
     return a.mode === b.mode && a.autoApprove === b.autoApprove && at === bt &&
+      (av.single || '') === (bv.single || '') && (av.carousel || '') === (bv.carousel || '') &&
+      (av.arab || '') === (bv.arab || '') &&
       a.focus.aktif === b.focus.aktif && a.focus.sumber === b.focus.sumber &&
       a.focus.topik === b.focus.topik && a.focus.arahan === b.focus.arahan;
   }
@@ -475,6 +488,10 @@
     $('f-topik').value = f.topik || '';
     $('f-arahan').value = f.arahan || '';
     $('f-aktif').checked = f.aktif !== false;
+    var tv = settings.tampilan || {};
+    $('f-tampilan-single').value = tv.single || '';
+    $('f-tampilan-carousel').value = tv.carousel || '';
+    $('f-tampilan-arab').value = tv.arab || '';
     var chosen = Array.isArray(settings.themes) ? settings.themes : [];
     document.querySelectorAll('#f-tema-list input[type="checkbox"]').forEach(function (c) {
       c.checked = chosen.indexOf(c.value) >= 0;
@@ -715,7 +732,7 @@
     });
 
     buildThemeList();
-    ['f-mode', 'f-auto', 'f-sumber', 'f-topik', 'f-arahan', 'f-aktif'].forEach(function (id) {
+    ['f-mode', 'f-auto', 'f-sumber', 'f-topik', 'f-arahan', 'f-aktif', 'f-tampilan-single', 'f-tampilan-carousel', 'f-tampilan-arab'].forEach(function (id) {
       $(id).addEventListener('input', updateFocusHints);
       $(id).addEventListener('change', updateFocusHints);
     });
