@@ -5172,7 +5172,7 @@
       "id": "c-20270102-0944-xiw",
       "createdAt": "2027-01-02T02:44:04.512Z",
       "planFor": "2027-01-12",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "tampilan": "senja",
       "source": "ai",
@@ -5214,7 +5214,10 @@
         ],
         "story": "public/stories/c-20270102-0944-xiw.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-05T02:59:00.000Z",
+        "story": "2027-01-05T03:29:00.000Z"
+      },
       "published": {},
       "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
       "photoFile": "quran-kayu.jpg",
@@ -5238,7 +5241,8 @@
         "items/c-20270102-0944-xiw/posts/c-20270102-0944-xiw-4-poin-3.png",
         "items/c-20270102-0944-xiw/posts/c-20270102-0944-xiw-5-penutup.png",
         "items/c-20270102-0944-xiw/stories/c-20270102-0944-xiw.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T02:54:10.997Z"
     },
     {
       "id": "c-20270102-0944-61b",
