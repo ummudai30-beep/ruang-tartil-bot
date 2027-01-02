@@ -1496,7 +1496,7 @@
       "id": "c-20270101-1907-45e",
       "createdAt": "2027-01-01T12:07:03.600Z",
       "planFor": "2027-01-03",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "source": "ai",
       "category": "Branding",
@@ -1537,7 +1537,10 @@
         ],
         "story": "public/stories/c-20270101-1907-45e.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-04T14:05:00.000Z",
+        "story": "2027-01-04T14:35:00.000Z"
+      },
       "published": {},
       "brief": {
         "topik": "Kenapa Memilih Bimbingan Belajar Ruang Tartil",
@@ -1565,7 +1568,8 @@
         "items/c-20270101-1907-45e/posts/c-20270101-1907-45e-5-penutup.png",
         "items/c-20270101-1907-45e/stories/c-20270101-1907-45e.png"
       ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "approvedAt": "2027-01-02T02:38:46.610Z"
     },
     {
       "id": "c-20270101-1907-b16",
