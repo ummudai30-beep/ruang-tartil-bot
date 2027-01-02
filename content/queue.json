@@ -2454,7 +2454,7 @@
       "id": "c-20270101-1922-lry",
       "createdAt": "2027-01-01T12:22:19.859Z",
       "planFor": "2027-01-06",
-      "status": "review",
+      "status": "rejected",
       "mode": "single",
       "source": "ai",
       "category": "Makhraj",
@@ -2496,16 +2496,12 @@
       },
       "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
       "renderedAt": "2027-01-01T12:39:09.223Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-lry/posts/c-20270101-1922-lry.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-lry/stories/c-20270101-1922-lry.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1922-lry/posts/c-20270101-1922-lry.png",
-        "items/c-20270101-1922-lry/stories/c-20270101-1922-lry.png"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T02:22:13.063Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T02:22:12.398Z"
     },
     {
       "id": "c-20270101-1922-jfc",
