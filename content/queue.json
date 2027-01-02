@@ -1070,7 +1070,7 @@
       "id": "c-20270101-1906-ok0",
       "createdAt": "2027-01-01T12:06:48.305Z",
       "planFor": "2027-01-02",
-      "status": "review",
+      "status": "rejected",
       "mode": "carousel",
       "source": "ai",
       "category": "Tajwid Dasar",
@@ -1119,27 +1119,12 @@
       },
       "photoCredit": "",
       "renderedAt": "2027-01-01T12:07:58.080Z",
-      "media": {
-        "mode": "carousel",
-        "carousel": [
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-1-cover.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-2-poin-1.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-3-poin-2.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-4-poin-3.png",
-          "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-5-penutup.png"
-        ],
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-1-cover.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1906-ok0/stories/c-20270101-1906-ok0.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-1-cover.png",
-        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-2-poin-1.png",
-        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-3-poin-2.png",
-        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-4-poin-3.png",
-        "items/c-20270101-1906-ok0/posts/c-20270101-1906-ok0-5-penutup.png",
-        "items/c-20270101-1906-ok0/stories/c-20270101-1906-ok0.png"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T01:58:30.448Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T01:58:29.664Z"
     },
     {
       "id": "c-20270101-1906-6qd",
