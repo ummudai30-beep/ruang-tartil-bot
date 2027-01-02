@@ -4110,6 +4110,44 @@
         "items/c-20270102-0927-c1w/posts/c-20270102-0927-c1w.png",
         "items/c-20270102-0927-c1w/stories/c-20270102-0927-c1w.png"
       ]
+    },
+    {
+      "id": "c-20270102-0930-eet",
+      "createdAt": "2027-01-02T02:30:55.675Z",
+      "planFor": "2027-01-02",
+      "status": "review",
+      "mode": "single",
+      "tampilan": "panel",
+      "source": "ai",
+      "category": "Makhraj",
+      "style": "mitos",
+      "title": "Beda Huruf Sin dan Syin",
+      "points": [
+        "Mitos: Huruf Sin dan Syin diucapkan dari tempat yang sama.",
+        "Fakta: Sin keluar dari ujung lidah dengan desisan tipis.",
+        "Fakta: Syin keluar dari tengah lidah menempel ke langit-langit."
+      ],
+      "caption": "Banyak yang mengira huruf Sin dan Syin diucapkan dengan cara yang sama. Padahal, makhraj yang tepat membuat bacaan Al-Qur'an anak jauh lebih fasih di kelas tartil online Ruang Tartil. Yuk, bantu buah hati meluruskan bacaannya sejak dini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline",
+        "#AnakMengaji"
+      ],
+      "storyText": "Jangan sampai keliru ucapkan huruf Sin dan Syin saat mengaji ya.",
+      "storyLines": [
+        "Banyak yang mengira huruf Sin dan Syin itu sama.",
+        "Padahal keduanya punya tempat keluar yang berbeda.",
+        "Huruf Sin keluar dari ujung lidah dengan desisan tipis.",
+        "Sementara Syin diucapkan dari tengah lidah ke atas.",
+        "Yuk belajar makhraj yang tepat bersama Ruang Tartil!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {}
     }
   ]
 }
