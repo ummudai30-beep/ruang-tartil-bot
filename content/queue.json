@@ -5462,7 +5462,7 @@
       "id": "c-20270102-0955-5ix",
       "createdAt": "2027-01-02T02:55:21.894Z",
       "planFor": "2027-01-12",
-      "status": "review",
+      "status": "rejected",
       "mode": "single",
       "tampilan": "lengkung",
       "source": "ai",
@@ -5507,15 +5507,11 @@
       "photoCredit": "",
       "photoFile": "quran-mik.jpg",
       "renderedAt": "2027-01-02T02:56:14.137Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0955-5ix/posts/c-20270102-0955-5ix.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0955-5ix/stories/c-20270102-0955-5ix.png"
-      },
-      "storagePaths": [
-        "items/c-20270102-0955-5ix/posts/c-20270102-0955-5ix.png",
-        "items/c-20270102-0955-5ix/stories/c-20270102-0955-5ix.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-02T03:04:44.675Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T03:04:43.825Z"
     },
     {
       "id": "c-20270102-0957-27u",
