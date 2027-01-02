@@ -3934,7 +3934,7 @@
       "id": "c-20270102-0104-0hb",
       "createdAt": "2027-01-01T18:04:01.178Z",
       "planFor": "2027-01-06",
-      "status": "review",
+      "status": "rejected",
       "mode": "cerita",
       "source": "ai",
       "category": "Waqaf",
@@ -3974,18 +3974,12 @@
       "published": {},
       "revisionOf": "c-20270101-1922-9h2",
       "renderedAt": "2027-01-01T18:07:31.885Z",
-      "media": {
-        "mode": "cerita",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4",
-        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
-        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4"
-      },
-      "storagePaths": [
-        "items/c-20270102-0104-0hb/posts/c-20270102-0104-0hb.mp4",
-        "items/c-20270102-0104-0hb/stories/c-20270102-0104-0hb.mp4"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T01:58:01.064Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T01:58:00.193Z"
     },
     {
       "id": "c-20270102-0104-mkn",
