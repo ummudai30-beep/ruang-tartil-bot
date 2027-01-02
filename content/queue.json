@@ -2221,7 +2221,7 @@
       "id": "c-20270101-1922-zdu",
       "createdAt": "2027-01-01T12:22:08.888Z",
       "planFor": "2027-01-05",
-      "status": "review",
+      "status": "rejected",
       "mode": "cerita",
       "source": "ai",
       "category": "Branding",
@@ -2264,18 +2264,12 @@
         "arahan": ""
       },
       "renderedAt": "2027-01-01T12:38:50.519Z",
-      "media": {
-        "mode": "cerita",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-zdu/posts/c-20270101-1922-zdu.mp4",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-zdu/stories/c-20270101-1922-zdu.mp4",
-        "feedVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-zdu/posts/c-20270101-1922-zdu.mp4",
-        "storyVideo": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-zdu/stories/c-20270101-1922-zdu.mp4"
-      },
-      "storagePaths": [
-        "items/c-20270101-1922-zdu/posts/c-20270101-1922-zdu.mp4",
-        "items/c-20270101-1922-zdu/stories/c-20270101-1922-zdu.mp4"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T02:27:57.441Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T02:27:56.915Z"
     },
     {
       "id": "c-20270101-1922-3yv",
