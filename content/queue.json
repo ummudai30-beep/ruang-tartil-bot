@@ -5118,7 +5118,7 @@
       "id": "c-20270102-0943-lem",
       "createdAt": "2027-01-02T02:44:02.702Z",
       "planFor": "2027-01-12",
-      "status": "review",
+      "status": "revisi",
       "mode": "single",
       "tampilan": "lengkung",
       "source": "ai",
@@ -5158,15 +5158,11 @@
       "photoCredit": "Foto: Vyacheslav Argenberg / Wikimedia Commons (CC BY 4.0)",
       "photoFile": "membaca-quran.jpg",
       "renderedAt": "2027-01-02T02:47:55.588Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0943-lem/posts/c-20270102-0943-lem.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0943-lem/stories/c-20270102-0943-lem.png"
-      },
-      "storagePaths": [
-        "items/c-20270102-0943-lem/posts/c-20270102-0943-lem.png",
-        "items/c-20270102-0943-lem/stories/c-20270102-0943-lem.png"
-      ]
+      "media": null,
+      "storagePaths": [],
+      "mediaDeletedAt": "2027-01-02T02:54:40.204Z",
+      "mediaDeletedReason": "dibatalkan",
+      "note": "Direvisi: pakai huruf hijaiyah dari pustaka"
     },
     {
       "id": "c-20270102-0944-xiw",
