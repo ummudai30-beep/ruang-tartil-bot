@@ -4237,7 +4237,7 @@
       "id": "c-20270102-0942-p05",
       "createdAt": "2027-01-02T02:42:13.178Z",
       "planFor": "2027-01-09",
-      "status": "review",
+      "status": "scheduled",
       "mode": "single",
       "tampilan": "navy",
       "source": "ai",
@@ -4272,7 +4272,10 @@
         "feed": "public/posts/c-20270102-0942-p05.png",
         "story": "public/stories/c-20270102-0942-p05.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-06T02:50:00.000Z",
+        "story": "2027-01-06T03:20:00.000Z"
+      },
       "published": {},
       "photoCredit": "",
       "photoFile": "quran-mik.jpg",
@@ -4285,7 +4288,8 @@
       "storagePaths": [
         "items/c-20270102-0942-p05/posts/c-20270102-0942-p05.png",
         "items/c-20270102-0942-p05/stories/c-20270102-0942-p05.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T03:02:16.532Z"
     },
     {
       "id": "c-20270102-0942-0b5",
