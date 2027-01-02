@@ -5464,14 +5464,30 @@
         "Bedakan tebal tipisnya dengan tepat.",
         "Yuk, belajar mengaji di Ruang Tartil!"
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270102-0955-5ix.png",
+        "story": "public/stories/c-20270102-0955-5ix.png"
+      },
       "schedule": null,
       "published": {},
       "revisionOf": "c-20270102-0943-lem",
       "brief": {
         "topik": "tempat keluarnya huruf ba",
         "arahan": ""
-      }
+      },
+      "photoCredit": "",
+      "photoFile": "quran-mik.jpg",
+      "renderedAt": "2027-01-02T02:56:14.137Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0955-5ix/posts/c-20270102-0955-5ix.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0955-5ix/stories/c-20270102-0955-5ix.png"
+      },
+      "storagePaths": [
+        "items/c-20270102-0955-5ix/posts/c-20270102-0955-5ix.png",
+        "items/c-20270102-0955-5ix/stories/c-20270102-0955-5ix.png"
+      ]
     }
   ]
 }
