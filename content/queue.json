@@ -1575,7 +1575,7 @@
       "id": "c-20270101-1907-b16",
       "createdAt": "2027-01-01T12:07:06.773Z",
       "planFor": "2027-01-03",
-      "status": "review",
+      "status": "rejected",
       "mode": "single",
       "source": "ai",
       "category": "Huruf Hijaiyah",
@@ -1617,16 +1617,12 @@
       },
       "photoCredit": "",
       "renderedAt": "2027-01-01T12:14:44.334Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-b16/posts/c-20270101-1907-b16.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1907-b16/stories/c-20270101-1907-b16.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1907-b16/posts/c-20270101-1907-b16.png",
-        "items/c-20270101-1907-b16/stories/c-20270101-1907-b16.png"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T01:58:47.090Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T01:58:46.577Z"
     },
     {
       "id": "c-20270101-1907-vu6",
