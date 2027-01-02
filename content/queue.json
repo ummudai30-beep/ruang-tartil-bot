@@ -4291,7 +4291,7 @@
       "id": "c-20270102-0942-0b5",
       "createdAt": "2027-01-02T02:42:15.617Z",
       "planFor": "2027-01-09",
-      "status": "review",
+      "status": "scheduled",
       "mode": "carousel",
       "tampilan": "krem",
       "source": "ai",
@@ -4333,7 +4333,10 @@
         ],
         "story": "public/stories/c-20270102-0942-0b5.png"
       },
-      "schedule": null,
+      "schedule": {
+        "feed": "2027-01-06T02:54:00.000Z",
+        "story": "2027-01-06T03:24:00.000Z"
+      },
       "published": {},
       "photoCredit": "",
       "photoFile": "quran-reading.jpg",
@@ -4357,7 +4360,8 @@
         "items/c-20270102-0942-0b5/posts/c-20270102-0942-0b5-4-poin-3.png",
         "items/c-20270102-0942-0b5/posts/c-20270102-0942-0b5-5-penutup.png",
         "items/c-20270102-0942-0b5/stories/c-20270102-0942-0b5.png"
-      ]
+      ],
+      "approvedAt": "2027-01-02T03:01:51.674Z"
     },
     {
       "id": "c-20270102-0942-nek",
