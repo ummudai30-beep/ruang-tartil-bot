@@ -4814,7 +4814,7 @@
       "storagePaths": [],
       "mediaDeletedAt": "2027-01-02T02:56:38.983Z",
       "mediaDeletedReason": "dibatalkan",
-      "note": "Direvisi: gunakan huruf hijaiyah"
+      "note": "Direvisi menjadi c-20270102-0957-27u"
     },
     {
       "id": "c-20270102-0943-ixd",
@@ -5488,6 +5488,49 @@
         "items/c-20270102-0955-5ix/posts/c-20270102-0955-5ix.png",
         "items/c-20270102-0955-5ix/stories/c-20270102-0955-5ix.png"
       ]
+    },
+    {
+      "id": "c-20270102-0957-27u",
+      "createdAt": "2027-01-02T02:57:06.508Z",
+      "planFor": "2027-01-11",
+      "status": "review",
+      "mode": "single",
+      "tampilan": "navy",
+      "source": "ai",
+      "category": "Makhraj",
+      "style": "singkat",
+      "title": "Cara Ucapkan Huruf Ba",
+      "points": [
+        "Tempat keluar huruf Ba ada pada kedua bibir.",
+        "Rapatkan bibir dengan kuat saat melafalkan huruf Ba.",
+        "Pastikan suara terpantul jelas saat sukun."
+      ],
+      "caption": "Melafalkan huruf Ba dengan benar dimulai dari merapatkan kedua bibir secara pas. Yuk, latih bacaan anak makin fasih bersama kelas tartil online untuk anak TK–SMP di Ruang Tartil. Apakah si kecil sudah lancar melafalkan huruf ini?",
+      "hashtags": [
+        "#RuangTartil",
+        "#WadahBelajarAlQuran",
+        "#BelajarAlQuran",
+        "#Tartil",
+        "#Tajwid",
+        "#BacaAlQuran",
+        "#KelasOnline"
+      ],
+      "storyText": "Yuk, bantu anak lancar ucapkan huruf Ba di Ruang Tartil.",
+      "storyLines": [
+        "Pernah dengar anak kurang pas ucapkan huruf Ba?",
+        "Huruf Ba keluar dari dua bibir yang rapat.",
+        "Rapatkan bibir dengan kuat saat melafalkannya.",
+        "Latihan rutin bikin makhraj anak makin jelas.",
+        "Yuk, dampingi buah hati belajar mengaji!"
+      ],
+      "images": null,
+      "schedule": null,
+      "published": {},
+      "revisionOf": "c-20270102-0943-n8r",
+      "brief": {
+        "topik": "tempat keluarnya huruf ba",
+        "arahan": ""
+      }
     }
   ]
 }
