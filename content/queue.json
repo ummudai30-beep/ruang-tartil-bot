@@ -1371,7 +1371,18 @@
         "feed": "2027-01-02T00:12:00.000Z",
         "story": "2027-01-02T00:42:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18081117944475443",
+          "permalink": "https://www.instagram.com/reel/DhrD_GphR0I/",
+          "at": "2027-01-02T00:13:26.713Z"
+        },
+        "facebook": {
+          "id": "1648743883241724",
+          "permalink": "/reel/1648743883241724/",
+          "at": "2027-01-02T00:13:39.944Z"
+        }
+      },
       "brief": {
         "topik": "Cerita Seru Belajar Bersama Guru Sabar",
         "arahan": ""
