@@ -2285,7 +2285,7 @@
       "id": "c-20270101-1922-3yv",
       "createdAt": "2027-01-01T12:22:10.910Z",
       "planFor": "2027-01-05",
-      "status": "review",
+      "status": "rejected",
       "mode": "single",
       "source": "ai",
       "category": "Ayat Pilihan",
@@ -2327,16 +2327,12 @@
       },
       "photoCredit": "Foto: שלמה רודד / Wikimedia Commons (CC BY 2.5)",
       "renderedAt": "2027-01-01T12:38:55.152Z",
-      "media": {
-        "mode": "single",
-        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-3yv/posts/c-20270101-1922-3yv.png",
-        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270101-1922-3yv/stories/c-20270101-1922-3yv.png"
-      },
-      "storagePaths": [
-        "items/c-20270101-1922-3yv/posts/c-20270101-1922-3yv.png",
-        "items/c-20270101-1922-3yv/stories/c-20270101-1922-3yv.png"
-      ],
-      "reviewRemindedAt": "2027-01-01T23:01:36.846Z"
+      "media": null,
+      "storagePaths": [],
+      "reviewRemindedAt": "2027-01-01T23:01:36.846Z",
+      "mediaDeletedAt": "2027-01-02T02:24:07.801Z",
+      "mediaDeletedReason": "dibatalkan",
+      "rejectedAt": "2027-01-02T02:24:06.351Z"
     },
     {
       "id": "c-20270101-1922-pxl",
