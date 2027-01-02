@@ -4097,9 +4097,25 @@
         "Jangan lupa beri pujian hangat saat anak selesai membaca ya.",
         "Yuk daftarkan buah hati di Ruang Tartil untuk belajar online."
       ],
-      "images": null,
+      "images": {
+        "mode": "single",
+        "feed": "public/posts/c-20270102-0927-c1w.png",
+        "story": "public/stories/c-20270102-0927-c1w.png"
+      },
       "schedule": null,
-      "published": {}
+      "published": {},
+      "photoCredit": "",
+      "photoFile": "quran-reading.jpg",
+      "renderedAt": "2027-01-02T02:28:49.893Z",
+      "media": {
+        "mode": "single",
+        "feed": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0927-c1w/posts/c-20270102-0927-c1w.png",
+        "story": "https://ceaylahayiqxvepnzqut.supabase.co/storage/v1/object/public/konten/items/c-20270102-0927-c1w/stories/c-20270102-0927-c1w.png"
+      },
+      "storagePaths": [
+        "items/c-20270102-0927-c1w/posts/c-20270102-0927-c1w.png",
+        "items/c-20270102-0927-c1w/stories/c-20270102-0927-c1w.png"
+      ]
     }
   ]
 }
