@@ -3716,7 +3716,7 @@
       "id": "c-20270101-2038-ag8",
       "createdAt": "2027-01-01T13:38:41.581Z",
       "planFor": "2027-01-03",
-      "status": "review",
+      "status": "rejected",
       "mode": "cerita",
       "source": "ai",
       "category": "Mad",
@@ -3748,7 +3748,8 @@
       "images": null,
       "schedule": null,
       "published": {},
-      "revisionOf": "c-20270101-1906-zdg"
+      "revisionOf": "c-20270101-1906-zdg",
+      "rejectedAt": "2027-01-02T01:59:55.774Z"
     },
     {
       "id": "c-20270101-2040-ruw",
