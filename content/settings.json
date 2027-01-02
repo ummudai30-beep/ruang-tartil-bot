@@ -1,5 +1,5 @@
 {
-  "mode": "carousel",
+  "mode": "single",
   "autoApprove": false,
   "profile": {
     "handle": "@ruangtartil_official",
@@ -14,5 +14,19 @@
   "meta": {
     "tokenSince": "2027-01-01T00:23:06.649Z",
     "weeklyReportWeek": "2026-12-28"
+  },
+  "themes": [
+    "Makhraj"
+  ],
+  "focus": {
+    "aktif": false,
+    "sumber": "manual",
+    "topik": "tempat keluarnya huruf ba",
+    "arahan": ""
+  },
+  "tampilan": {
+    "single": "",
+    "carousel": "",
+    "arab": "malam"
   }
 }
