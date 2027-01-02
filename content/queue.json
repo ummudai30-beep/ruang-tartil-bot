@@ -1986,7 +1986,7 @@
       "id": "c-20270101-1921-af7",
       "createdAt": "2027-01-01T12:21:32.656Z",
       "planFor": "2027-01-05",
-      "status": "scheduled",
+      "status": "published",
       "mode": "carousel",
       "source": "ai",
       "category": "Waqaf",
@@ -2041,6 +2041,10 @@
           "id": "1545557305316101_122101222347605882",
           "permalink": "https://www.facebook.com/122099509635605882/posts/122101222347605882",
           "at": "2027-01-02T06:20:06.239Z"
+        },
+        "story": {
+          "id": "18085865672759223",
+          "at": "2027-01-02T13:58:08.465Z"
         }
       },
       "brief": {
@@ -2069,7 +2073,8 @@
         "items/c-20270101-1921-af7/posts/c-20270101-1921-af7-5-penutup.png",
         "items/c-20270101-1921-af7/stories/c-20270101-1921-af7.png"
       ],
-      "approvedAt": "2027-01-01T13:40:25.014Z"
+      "approvedAt": "2027-01-01T13:40:25.014Z",
+      "publishedAt": "2027-01-02T13:58:08.465Z"
     },
     {
       "id": "c-20270101-1921-sym",
@@ -2179,7 +2184,7 @@
       "id": "c-20270101-1922-w59",
       "createdAt": "2027-01-01T12:22:06.363Z",
       "planFor": "2027-01-05",
-      "status": "scheduled",
+      "status": "published",
       "mode": "carousel",
       "source": "ai",
       "category": "Motivasi",
@@ -2224,7 +2229,22 @@
         "feed": "2027-01-02T08:51:00.000Z",
         "story": "2027-01-02T09:21:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18084679019409354",
+          "permalink": "https://www.instagram.com/p/DhsihQBD2Ey/",
+          "at": "2027-01-02T13:59:07.023Z"
+        },
+        "facebook": {
+          "id": "1545557305316101_122101540881605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122101540881605882",
+          "at": "2027-01-02T13:59:26.148Z"
+        },
+        "story": {
+          "id": "17965014723016304",
+          "at": "2027-01-02T13:59:40.487Z"
+        }
+      },
       "brief": {
         "topik": "Semangat Menghafal Al-Qur'an Setiap Hari",
         "arahan": ""
@@ -2251,7 +2271,8 @@
         "items/c-20270101-1922-w59/posts/c-20270101-1922-w59-5-penutup.png",
         "items/c-20270101-1922-w59/stories/c-20270101-1922-w59.png"
       ],
-      "approvedAt": "2027-01-01T13:41:35.526Z"
+      "approvedAt": "2027-01-01T13:41:35.526Z",
+      "publishedAt": "2027-01-02T13:59:40.487Z"
     },
     {
       "id": "c-20270101-1922-zdu",
@@ -3782,7 +3803,7 @@
       "id": "c-20270101-2041-t5o",
       "createdAt": "2027-01-01T13:41:28.085Z",
       "planFor": "2027-01-05",
-      "status": "scheduled",
+      "status": "published",
       "mode": "single",
       "source": "ai",
       "category": "Branding",
@@ -3820,7 +3841,22 @@
         "feed": "2027-01-02T11:56:00.000Z",
         "story": "2027-01-02T12:26:00.000Z"
       },
-      "published": {},
+      "published": {
+        "feed": {
+          "id": "18144817018633860",
+          "permalink": "https://www.instagram.com/p/DhsinNDj0uV/",
+          "at": "2027-01-02T13:59:56.768Z"
+        },
+        "facebook": {
+          "id": "122101541949605882",
+          "permalink": "https://www.facebook.com/122099509635605882/posts/122101541985605882",
+          "at": "2027-01-02T14:00:02.838Z"
+        },
+        "story": {
+          "id": "18115681625225157",
+          "at": "2027-01-02T14:00:17.452Z"
+        }
+      },
       "revisionOf": "c-20270101-1921-sym",
       "photoCredit": "",
       "renderedAt": "2027-01-01T13:42:50.996Z",
@@ -3833,7 +3869,8 @@
         "items/c-20270101-2041-t5o/posts/c-20270101-2041-t5o.png",
         "items/c-20270101-2041-t5o/stories/c-20270101-2041-t5o.png"
       ],
-      "approvedAt": "2027-01-01T16:24:48.318Z"
+      "approvedAt": "2027-01-01T16:24:48.318Z",
+      "publishedAt": "2027-01-02T14:00:17.452Z"
     },
     {
       "id": "c-20270102-0052-m05",
