@@ -19,7 +19,7 @@
     "Makhraj"
   ],
   "focus": {
-    "aktif": false,
+    "aktif": true,
     "sumber": "manual",
     "topik": "tempat keluarnya huruf ba",
     "arahan": ""

@@ -53,6 +53,8 @@
       "id": "04-mengenal-makhraj",
       "category": "Makhraj",
       "title": "Mengenal Makhraj Huruf",
+      "arab": "مَخَارِجُ الْحُرُوفِ",
+      "arabNote": "Tempat keluarnya huruf",
       "points": [
         "Makhraj adalah tempat keluarnya huruf.",
         "Ada 5 kelompok: rongga mulut, tenggorokan, lidah, bibir, dan rongga hidung.",
@@ -185,12 +187,53 @@
       "id": "16-makhraj-tenggorokan",
       "category": "Makhraj",
       "title": "Makhraj Huruf Tenggorokan",
+      "arab": "ء   ه   ع   ح   غ   خ",
+      "arabNote": "Enam huruf dari tenggorokan",
       "points": [
         "Pangkal tenggorokan: hamzah dan ha.",
         "Tengah tenggorokan: 'ain dan ha.",
         "Ujung tenggorokan: ghain dan kha."
       ],
       "caption": "Enam huruf halqi keluar dari tenggorokan. Dengar contohnya dengan teliti, lalu tirukan pelan-pelan."
+    },
+    {
+      "id": "makhraj-huruf-ba",
+      "category": "Makhraj",
+      "title": "Tempat Keluar Huruf Ba",
+      "arab": "بَ",
+      "arabNote": "Ba keluar dari dua bibir",
+      "points": [
+        "Tempat keluarnya huruf ba ada di dua bibir.",
+        "Rapatkan dua bibir, lalu lepaskan ringan saat mengucapkan ba.",
+        "Latih ba bersama mim dan wau agar makhraj bibir terbiasa."
+      ],
+      "caption": "Huruf ba termasuk huruf bibir. Rapatkan dua bibir, lalu lepaskan pelan saat mengucapkan ba agar bunyinya tepat."
+    },
+    {
+      "id": "makhraj-huruf-tengah-lidah",
+      "category": "Makhraj",
+      "title": "Makhraj Huruf Tengah Lidah",
+      "arab": "جَ   شَ   يَ",
+      "arabNote": "Tiga huruf dari tengah lidah",
+      "points": [
+        "Jim, syin, dan ya keluar dari tengah lidah.",
+        "Tengah lidah menempel ke langit-langit mulut.",
+        "Latih ketiganya pelan agar makhraj tidak bergeser ke ujung lidah."
+      ],
+      "caption": "Tengah lidah menjadi tempat keluar huruf jim, syin, dan ya. Ucapkan pelan-pelan sambil merasakan lidah menempel ke langit-langit."
+    },
+    {
+      "id": "makhraj-huruf-ujung-lidah",
+      "category": "Makhraj",
+      "title": "Makhraj Huruf Ujung Lidah",
+      "arab": "لَ   نَ   رَ",
+      "arabNote": "Tiga huruf dari ujung lidah",
+      "points": [
+        "Lam, nun, dan ra keluar dari ujung lidah.",
+        "Ujung lidah menyentuh gusi depan atas.",
+        "Ra dibaca dengan getaran ringan di ujung lidah."
+      ],
+      "caption": "Lam, nun, dan ra keluar dari ujung lidah yang menyentuh gusi depan atas. Latih pelan-pelan agar bunyi nun dan ra tetap jelas."
     },
     {
       "id": "17-ikhfa-haqiqi",
